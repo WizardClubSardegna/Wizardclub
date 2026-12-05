@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Benvenuti maghetti — Wizard Club Sardinia</title>
+  <title>Benvenuti — Wizard Club Sardinia</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -45,7 +45,6 @@
       touch-action: pan-y;
     }
 
-    /* Video natalizio a schermo intero sullo sfondo */
     .bg-video-wrap {
       position: fixed;
       inset: 0;
@@ -72,7 +71,6 @@
         linear-gradient(180deg, rgba(7, 38, 23, 0.28) 0%, rgba(5, 22, 14, 0.46) 100%);
     }
 
-    /* Neve che cade */
     .snow-layer {
       position: fixed;
       inset: 0;
@@ -102,26 +100,14 @@
     .snowflake.s10 { left: 90%; width: 6px; height: 6px; animation-duration: 9.2s; animation-delay: -5.5s; }
 
     @keyframes snowFall {
-      0% {
-        transform: translate3d(0, -12px, 0);
-        opacity: 0;
-      }
-      12% {
-        opacity: 0.95;
-      }
-      88% {
-        opacity: 0.85;
-      }
-      100% {
-        transform: translate3d(20px, 105vh, 0);
-        opacity: 0;
-      }
+      0% { transform: translate3d(0, -12px, 0); opacity: 0; }
+      12% { opacity: 0.95; }
+      88% { opacity: 0.85; }
+      100% { transform: translate3d(20px, 105vh, 0); opacity: 0; }
     }
 
-    /* Albero di Natale geometrico illuminato in basso a destra */
     .xmas-tree-corner {
-
-position: fixed;
+      position: fixed;
       right: 10px;
       bottom: 8px;
       width: 78px;
@@ -237,7 +223,6 @@ position: fixed;
       overflow: hidden;
     }
 
-    /* Filo di lucine natalizie in alto */
     .xmas-lights {
       display: flex;
       justify-content: space-around;
@@ -264,7 +249,7 @@ position: fixed;
       animation-delay: 0.45s;
     }
 
-.bulb.blue {
+    .bulb.blue {
       background: #7dd3fc;
       box-shadow: 0 0 10px #38bdf8, 0 0 18px rgba(56, 189, 248, 0.8);
       animation-delay: 0.9s;
@@ -277,14 +262,8 @@ position: fixed;
     }
 
     @keyframes twinkle {
-      0% {
-        opacity: 0.5;
-        transform: scale(0.9);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1.15);
-      }
+      0% { opacity: 0.5; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.15); }
     }
 
     .welcome-relief {
@@ -302,14 +281,8 @@ position: fixed;
     }
 
     @keyframes welcomePop {
-      0% {
-        opacity: 0;
-        transform: translateY(-14px) scale(0.92);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(-14px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .wizard-stage {
@@ -373,34 +346,18 @@ position: fixed;
     }
 
     @keyframes introEntrance {
-      0% {
-        opacity: 0;
-        transform: scale(0.76) rotate(-6deg);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) rotate(0deg);
-      }
+      0% { opacity: 0; transform: scale(0.76) rotate(-6deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
     }
 
     @keyframes spinRing {
-      0% {
-        transform: rotate(0deg);
-      }
-      100% {
-        transform: rotate(360deg);
-      }
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
 
     @keyframes pulseGlow {
-      0%, 100% {
-        transform: scale(0.97);
-        opacity: 0.78;
-      }
-      50% {
-        transform: scale(1.06);
-        opacity: 1;
-      }
+      0%, 100% { transform: scale(0.97); opacity: 0.78; }
+      50% { transform: scale(1.06); opacity: 1; }
     }
 
     .wizard-fallback {
@@ -435,7 +392,7 @@ position: fixed;
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
-.yellow-menu-btn:active {
+    .yellow-menu-btn:active {
       transform: translateY(3px);
       box-shadow:
         0 2px 0 #8a5306,
@@ -612,7 +569,7 @@ position: fixed;
   </div>
   <div class="bg-video-scrim" aria-hidden="true"></div>
 
-<div class="snow-layer" aria-hidden="true">
+  <div class="snow-layer" aria-hidden="true">
     <span class="snowflake s1"></span>
     <span class="snowflake s2"></span>
     <span class="snowflake s3"></span>
@@ -675,7 +632,7 @@ position: fixed;
             <source src="video_1.mp4" type="video/mp4" />
           </video>
           <div id="wizard-fallback" class="wizard-fallback" style="display:none;">
-            Video non caricato. Controlla che il file <strong>.mp4</strong> sia nella cartella principale di <code>Miniapp-2</code> su GitHub e che GitHub Pages sia aggiornato.
+            Video non caricato. Controlla che il file <strong>.mp4</strong> sia nella cartella principale del repository su GitHub e che GitHub Pages sia aggiornato.
           </div>
         </div>
       </div>
@@ -733,231 +690,4 @@ position: fixed;
           },
           {
             title: "Bolivia",
-
-desc: "Selezione Bolivia. Prezzo in privato",
-            media: ""
-          }
-        ],
-        WID: [
-          {
-            title: "WID",
-            desc: "usa e spagna e Canada. Prezzo in privato",
-            media: ""
-          },
-          {
-            title: "USA",
-            desc: "Selezione USA. Prezzo in privato",
-            media: ""
-          },
-          {
-            title: "Spagna",
-            desc: "Selezione Spagna. Prezzo in privato",
-            media: ""
-          },
-          {
-            title: "Canada",
-            desc: "Selezione Canada. Prezzo in privato",
-            media: ""
-          }
-        ],
-        ASH: [
-          {
-            title: "ASH",
-            desc: "curato nei minimi dettagli. Prezzo in privato",
-            media: ""
-          },
-          {
-            title: "Marocco",
-            desc: "Selezione Marocco. Prezzo in privato",
-            media: ""
-          },
-          {
-            title: "India",
-            desc: "Selezione India. Prezzo in privato",
-            media: ""
-          },
-          {
-            title: "Olanda",
-            desc: "Selezione Olanda. Prezzo in privato",
-            media: ""
-          },
-          {
-            title: "California",
-            desc: "Selezione California. Prezzo in privato",
-            media: ""
-          }
-        ]
-      };
-
-      let currentSection = "BAIDA";
-
-      const wizardBox = document.getElementById("wizard-box");
-      const wizardVideo = document.getElementById("wizard-video");
-      const bgXmasVideo = document.getElementById("bg-xmas-video");
-      const wizardFallback = document.getElementById("wizard-fallback");
-      const openMenuBtn = document.getElementById("open-menu-btn");
-      const menuPanel = document.getElementById("menu-panel");
-      const sectionTabs = document.getElementById("section-tabs");
-      const sectionTitle = document.getElementById("section-title");
-      const sectionCount = document.getElementById("section-count");
-      const productsList = document.getElementById("products-list");
-
-      function playAllVideos() {
-        [wizardVideo, bgXmasVideo].forEach((vid) => {
-          if (!vid) return;
-          vid.muted = true;
-          vid.play().catch(() => {});
-        });
-      }
-
-      if (wizardVideo || bgXmasVideo) {
-        playAllVideos();
-        window.addEventListener("load", playAllVideos);
-        document.addEventListener("touchstart", playAllVideos, { passive: true });
-        if (wizardBox) {
-          wizardBox.addEventListener("click", playAllVideos);
-        }
-
-        if (wizardVideo) {
-          const sources = Array.from(wizardVideo.querySelectorAll("source"));
-          const lastSource = sources[sources.length - 1];
-          if (lastSource) {
-            lastSource.addEventListener("error", () => {
-              if (wizardVideo.networkState === HTMLMediaElement.NETWORK_NO_SOURCE || wizardVideo.error) {
-                wizardVideo.style.display = "none";
-                if (wizardFallback) wizardFallback.style.display = "block";
-              }
-            });
-          }
-        }
-      }
-
-      if (openMenuBtn && menuPanel) {
-        openMenuBtn.addEventListener("click", () => {
-          menuPanel.classList.toggle("open");
-          if (menuPanel.classList.contains("open")) {
-            menuPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }
-        });
-      }
-
-      function isVideoFile(path) {
-        return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(path.trim());
-      }
-
-      function renderMedia(container, item) {
-        const src = (item.media || "").trim();
-        container.innerHTML = "";
-
-        if (!src) {
-          container.innerHTML = 
-            <div class="media-placeholder">
-              <span class="slot-tag">MEDIA</span>
-              <span>Spazio foto o video pronto per <strong>${item.title}</strong></span>
-            </div>
-          ;
-          return;
-        }
-
-if (isVideoFile(src)) {
-          const videoEl = document.createElement("video");
-          videoEl.src = src;
-          videoEl.controls = true;
-          videoEl.playsInline = true;
-          videoEl.preload = "metadata";
-          videoEl.muted = true;
-          videoEl.loop = true;
-
-          videoEl.addEventListener("error", () => {
-            container.innerHTML = 
-              <div class="media-placeholder">
-                <span class="slot-tag">VIDEO</span>
-                <span>Video non trovato: <strong>${src}</strong></span>
-              </div>
-            ;
-          });
-
-          container.appendChild(videoEl);
-        } else {
-          const imgEl = document.createElement("img");
-          imgEl.src = src;
-          imgEl.alt = item.title;
-
-          imgEl.addEventListener("error", () => {
-            container.innerHTML = 
-              <div class="media-placeholder">
-                <span class="slot-tag">FOTO</span>
-                <span>Foto non trovata: <strong>${src}</strong></span>
-              </div>
-            ;
-          });
-
-          container.appendChild(imgEl);
-        }
-      }
-
-      function renderTabs() {
-        sectionTabs.innerHTML = "";
-        Object.keys(STORE_SECTIONS).forEach((secName) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = sec-tab ${secName === currentSection ? "active" : ""};
-          btn.textContent = secName;
-          btn.addEventListener("click", () => {
-            currentSection = secName;
-            renderTabs();
-            renderProducts();
-          });
-          sectionTabs.appendChild(btn);
-        });
-      }
-
-      function renderProducts() {
-        const items = STORE_SECTIONS[currentSection] || [];
-        sectionTitle.textContent = currentSection;
-        sectionCount.textContent = ${items.length} ${items.length === 1 ? "scheda" : "schede"};
-        productsList.innerHTML = "";
-
-        items.forEach((item) => {
-          const card = document.createElement("article");
-          card.className = "product-card";
-
-          const mediaBox = document.createElement("div");
-          mediaBox.className = "media-box";
-          renderMedia(mediaBox, item);
-
-          const body = document.createElement("div");
-          body.className = "product-body";
-          body.innerHTML = 
-            <h3 class="product-title">${item.title}</h3>
-            <p class="product-desc">${item.desc}</p>
-            <button class="select-btn" type="button">Chiedi prezzo in privato</button>
-          ;
-
-          const selectBtn = body.querySelector(".select-btn");
-          selectBtn.addEventListener("click", () => {
-            const payload = {
-              sezione: currentSection,
-              scheda: item.title,
-              descrizione: item.desc
-            };
-
-            if (tg && typeof tg.sendData === "function" && tg.initData) {
-              tg.sendData(JSON.stringify(payload));
-            } else {
-              alert(${currentSection} — ${item.title}: ${item.desc});
-            }
-          });
-
-          card.appendChild(mediaBox);
-          card.appendChild(body);
-          productsList.appendChild(card);
-        });
-      }
-
-      renderTabs();
-      renderProducts();
-    })();
-  </script>
-</body>
-</html>
+            
