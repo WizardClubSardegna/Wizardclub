@@ -44,6 +44,119 @@
       z-index: -2;
     }
 
+    /* SCHERMATA DI ACCESSO */
+
+    .schermata-accesso {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        linear-gradient(rgba(8,5,17,.88), rgba(8,5,17,.96));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .schermata-accesso.nascosta {
+      display: none;
+    }
+
+    .riquadro-accesso {
+      width: 100%;
+      max-width: 390px;
+      padding: 35px 24px;
+      text-align: center;
+      border: 2px solid #d6b36e;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #28172d, #100b1b);
+      box-shadow: 0 0 35px rgba(220,174,85,.3);
+      animation: apparizione .5s ease;
+    }
+
+    .lucchetto {
+      font-size: 55px;
+      margin-bottom: 15px;
+      text-shadow: 0 0 18px #e6bd70;
+    }
+
+    .titolo-accesso {
+      color: #f6d98b;
+      font-size: 30px;
+      margin-bottom: 12px;
+      text-shadow: 0 0 15px #d9a83e;
+    }
+
+    .testo-accesso {
+      color: #ead9b5;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .campo-password {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 5px 12px;
+      border: 1px solid #d6b36e;
+      border-radius: 30px;
+      background: rgba(255,255,255,.08);
+    }
+
+    .campo-password input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px 5px;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: white;
+      font-size: 20px;
+      text-align: center;
+      letter-spacing: 5px;
+    }
+
+    .campo-password input::placeholder {
+      color: #b9a98e;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .mostra-password {
+      padding: 8px;
+      border: none;
+      background: transparent;
+      color: #f6d98b;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .pulsante-accesso {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #e5c27c;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #a20e20, #650614);
+      color: #fff3d4;
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(200,30,45,.4);
+    }
+
+    .errore-password {
+      min-height: 24px;
+      margin-top: 15px;
+      color: #ff7777;
+      font-size: 14px;
+    }
+
     /* STRUTTURA PRINCIPALE */
 
     main {
@@ -61,24 +174,21 @@
       color: #f6d98b;
       font-size: clamp(32px, 7vw, 58px);
       letter-spacing: 3px;
-      text-shadow:
-        0 0 7px #f4d78a,
-        0 0 17px #d9a83e,
-        0 0 35px #b98728;
+      text-shadow: 0 0 7px #f4d78a,
+                   0 0 17px #d9a83e,
+                   0 0 35px #b98728;
       animation: luce 3s ease-in-out infinite alternate;
     }
 
     @keyframes luce {
       from {
-        text-shadow:
-          0 0 6px #f4d78a,
-          0 0 15px #d9a83e;
+        text-shadow: 0 0 6px #f4d78a,
+                     0 0 15px #d9a83e;
       }
       to {
-        text-shadow:
-          0 0 12px #fff0bd,
-          0 0 27px #e8bd61,
-          0 0 45px #c38d2d;
+        text-shadow: 0 0 12px #fff0bd,
+                     0 0 27px #e8bd61,
+                     0 0 45px #c38d2d;
       }
     }
 
@@ -89,8 +199,8 @@
       max-width: 650px;
       margin: 0 auto 30px;
       border-radius: 20px;
-      border: 2px solid rgba(226, 190, 112, 0.65);
-      box-shadow: 0 0 25px rgba(220, 174, 85, 0.25);
+      border: 2px solid rgba(226,190,112,.65);
+      box-shadow: 0 0 25px rgba(220,174,85,.25);
       overflow: hidden;
       background: #000;
     }
@@ -127,14 +237,14 @@
       font-weight: bold;
       letter-spacing: 3px;
       cursor: pointer;
-      box-shadow: 0 0 20px rgba(200, 30, 45, 0.5);
-      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 0 20px rgba(200,30,45,.5);
+      transition: transform .25s, box-shadow .25s;
       isolation: isolate;
     }
 
     .pulsante-menu:hover {
       transform: scale(1.05);
-      box-shadow: 0 0 30px rgba(255, 190, 100, 0.5);
+      box-shadow: 0 0 30px rgba(255,190,100,.5);
     }
 
     .testo-menu {
@@ -161,7 +271,8 @@
       font-size: var(--size);
       line-height: 1;
       opacity: var(--opacity);
-      text-shadow: 0 0 3px white, 0 0 7px rgba(220,245,255,.9);
+      text-shadow: 0 0 3px white,
+                   0 0 7px rgba(220,245,255,.9);
       filter: blur(var(--blur));
       animation: nevicata-reale var(--duration) linear var(--delay) infinite;
       will-change: transform;
@@ -169,19 +280,19 @@
 
     @keyframes nevicata-reale {
       0% {
-        transform: translate3d(0, -15px, 0) rotate(0);
+        transform: translate3d(0,-15px,0) rotate(0);
       }
       25% {
-        transform: translate3d(var(--vento1), 25px, 0) rotate(90deg);
+        transform: translate3d(var(--vento1),25px,0) rotate(90deg);
       }
       50% {
-        transform: translate3d(var(--vento2), 55px, 0) rotate(180deg);
+        transform: translate3d(var(--vento2),55px,0) rotate(180deg);
       }
       75% {
-        transform: translate3d(var(--vento3), 85px, 0) rotate(270deg);
+        transform: translate3d(var(--vento3),85px,0) rotate(270deg);
       }
       100% {
-        transform: translate3d(var(--vento4), 125px, 0) rotate(360deg);
+        transform: translate3d(var(--vento4),125px,0) rotate(360deg);
       }
     }
 
@@ -192,9 +303,9 @@
       width: 100%;
       margin: 30px auto;
       padding: 25px 20px;
-      border: 1px solid rgba(221, 185, 112, 0.45);
+      border: 1px solid rgba(221,185,112,.45);
       border-radius: 22px;
-      background: rgba(12, 8, 22, 0.88);
+      background: rgba(12,8,22,.88);
       box-shadow: 0 0 25px rgba(0,0,0,.35);
       animation: apparizione .4s ease;
     }
@@ -216,9 +327,9 @@
 
     .titolo-sezione {
       color: #f0d18a;
-      font-size: clamp(25px, 5vw, 35px);
+      font-size: clamp(25px,5vw,35px);
       margin-bottom: 20px;
-      text-shadow: 0 0 12px rgba(231, 184, 90, .45);
+      text-shadow: 0 0 12px rgba(231,184,90,.45);
     }
 
     .descrizione-intro {
@@ -231,7 +342,7 @@
 
     .categoria-griglia {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3,1fr);
       gap: 16px;
       margin-top: 20px;
     }
@@ -244,7 +355,7 @@
       padding: 20px 10px;
       border: 1px solid #cba65e;
       border-radius: 16px;
-      background: linear-gradient(145deg, rgba(91, 48, 77, .85), rgba(24, 15, 37, .95));
+      background: linear-gradient(145deg,rgba(91,48,77,.85),rgba(24,15,37,.95));
       color: #f5d994;
       font-size: 24px;
       font-weight: bold;
@@ -255,15 +366,15 @@
 
     .categoria:hover {
       transform: translateY(-4px);
-      background: linear-gradient(145deg, #79425e, #30203d);
-      box-shadow: 0 0 18px rgba(229, 190, 112, .25);
+      background: linear-gradient(145deg,#79425e,#30203d);
+      box-shadow: 0 0 18px rgba(229,190,112,.25);
     }
 
     /* SEZIONI PRODOTTI */
 
     .lista-sezioni {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2,1fr);
       gap: 15px;
       margin-top: 20px;
     }
@@ -272,7 +383,7 @@
       padding: 19px 12px;
       border: 1px solid #cba65e;
       border-radius: 15px;
-      background: rgba(74, 42, 67, .7);
+      background: rgba(74,42,67,.7);
       color: #f6dda5;
       font-family: inherit;
       font-size: 18px;
@@ -281,7 +392,7 @@
     }
 
     .voce-sezione:hover {
-      background: rgba(119, 70, 91, .85);
+      background: rgba(119,70,91,.85);
       transform: translateY(-3px);
     }
 
@@ -309,7 +420,7 @@
 
     .galleria {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2,1fr);
       gap: 13px;
       margin: 20px 0;
     }
@@ -322,7 +433,7 @@
       flex-direction: column;
       gap: 10px;
       padding: 15px;
-      border: 1px dashed rgba(230, 194, 123, .65);
+      border: 1px dashed rgba(230,194,123,.65);
       border-radius: 15px;
       background: rgba(255,255,255,.035);
       color: #cbbd9e;
@@ -352,7 +463,7 @@
       padding: 15px 12px;
       border: 1px solid #d6b36e;
       border-radius: 30px;
-      background: linear-gradient(135deg, #7d1731, #431126);
+      background: linear-gradient(135deg,#7d1731,#431126);
       color: #fff0cd;
       font-family: inherit;
       font-size: 15px;
@@ -363,7 +474,7 @@
     }
 
     .azione:hover {
-      background: linear-gradient(135deg, #a52b49, #641a37);
+      background: linear-gradient(135deg,#a52b49,#641a37);
       transform: scale(1.02);
     }
 
@@ -373,7 +484,7 @@
       display: inline-block;
       margin: 22px auto 0;
       padding: 11px 22px;
-      border: 1px solid rgba(224, 192, 130, .65);
+      border: 1px solid rgba(224,192,130,.65);
       border-radius: 30px;
       background: rgba(255,255,255,.07);
       color: #f3dcae;
@@ -386,7 +497,7 @@
       background: rgba(255,255,255,.15);
     }
 
-    /* FOOTER FISSO */
+    /* FOOTER */
 
     footer {
       position: fixed;
@@ -398,16 +509,16 @@
       color: #e7d6a8;
       font-size: 17px;
       text-align: center;
-      background: rgba(8, 6, 17, .75);
+      background: rgba(8,6,17,.75);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      text-shadow: 0 0 8px rgba(255, 215, 130, .5);
-      border-top: 1px solid rgba(214, 173, 85, .25);
+      text-shadow: 0 0 8px rgba(255,215,130,.5);
+      border-top: 1px solid rgba(214,173,85,.25);
     }
 
     /* RESPONSIVE */
 
-    @media (max-width: 650px) {
+    @media (max-width:650px) {
       main {
         padding: 20px 13px 145px;
       }
@@ -455,6 +566,7 @@
 <body>
 
   <!-- VIDEO DI SFONDO -->
+
   <video class="sfondo-video"
          autoplay muted loop playsinline
          preload="auto"
@@ -464,9 +576,56 @@
 
   <div class="sfondo-overlay"></div>
 
+  <!-- SCHERMATA ACCESSO -->
+
+  <div class="schermata-accesso" id="schermataAccesso">
+
+    <form class="riquadro-accesso" onsubmit="verificaPassword(event)">
+
+      <div class="lucchetto">🔐</div>
+
+      <h1 class="titolo-accesso">BENVENUTI MAGHETTI</h1>
+
+      <p class="testo-accesso">
+        Inserisci il codice di accesso per entrare
+        nel nostro mondo magico ✨
+      </p>
+
+      <div class="campo-password">
+
+        <input
+          type="password"
+          id="passwordAccesso"
+          placeholder="Inserisci il codice"
+          inputmode="numeric"
+          autocomplete="off"
+          required
+          aria-label="Codice di accesso">
+
+        <button
+          type="button"
+          class="mostra-password"
+          onclick="mostraPassword()"
+          aria-label="Mostra o nascondi codice">
+          👁️
+        </button>
+
+      </div>
+
+      <button class="pulsante-accesso" type="submit">
+        ✦ ACCEDI ✦
+      </button>
+
+      <p class="errore-password" id="errorePassword" aria-live="polite"></p>
+
+    </form>
+
+  </div>
+
   <main>
 
     <!-- HOME -->
+
     <section id="home">
 
       <h1 class="titolo">BENVENUTI MAGHETTI ✨</h1>
@@ -500,6 +659,7 @@
     </section>
 
     <!-- SCHERMATA CATEGORIE -->
+
     <section class="schermata" id="schermataCategorie">
 
       <h2 class="titolo-sezione">IL NOSTRO MENÙ ✨</h2>
@@ -531,6 +691,7 @@
     </section>
 
     <!-- SCHERMATA SEZIONI -->
+
     <section class="schermata" id="schermataSezioni">
 
       <h2 class="titolo-sezione" id="titoloCategoria"></h2>
@@ -548,6 +709,7 @@
     </section>
 
     <!-- SCHERMATA PRODOTTO -->
+
     <section class="schermata" id="schermataProdotto">
 
       <div class="scheda-prodotto">
@@ -598,15 +760,134 @@
 
   </main>
 
-  <!-- FOOTER SEMPRE VISIBILE -->
+  <!-- FOOTER -->
+
   <footer>
     ✨ Benvenuti nel mondo dei Maghetti ✨
   </footer>
 
   <script>
-    /* DATI DELLE SEZIONI */
+
+    /* =================================
+       CODICE DI ACCESSO
+       ================================= */
+
+    // CAMBIA QUI IL CODICE OGNI SETTIMANA
+
+    const CODICE_ACCESSO = "1234567890";
+
+    let accessoAutorizzato = false;
+
+    function verificaPassword(event) {
+
+      event.preventDefault();
+
+      const campo = document.getElementById("passwordAccesso");
+      const errore = document.getElementById("errorePassword");
+
+      if (campo.value === CODICE_ACCESSO) {
+
+        accessoAutorizzato = true;
+
+        document.getElementById("schermataAccesso")
+          .classList.add("nascosta");
+
+        campo.value = "";
+        errore.textContent = "";
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+
+        const video = document.querySelector(".video-benvenuto video");
+
+        if (video) {
+          video.play().catch(() => {});
+        }
+
+      } else {
+
+        errore.textContent = "❌ Codice errato. Riprova!";
+
+        campo.value = "";
+        campo.focus();
+
+      }
+    }
+
+    /* MOSTRA / NASCONDI PASSWORD */
+
+    function mostraPassword() {
+
+      const campo = document.getElementById("passwordAccesso");
+
+      if (campo.type === "password") {
+        campo.type = "text";
+      } else {
+        campo.type = "password";
+      }
+
+    }
+
+    /* BLOCCO AUTOMATICO ALL'USCITA */
+
+    function bloccaAccesso() {
+
+      if (!accessoAutorizzato) return;
+
+      accessoAutorizzato = false;
+
+      // Chiude tutte le schermate aperte
+
+      schermate.forEach(nome => {
+        document.getElementById(nome).classList.remove("visibile");
+      });
+
+      // Ripristina il menu
+
+      document.getElementById("pulsanteMenu")
+        .setAttribute("aria-expanded", "false");
+
+      categoriaCorrente = "";
+      sezioneCorrente = null;
+
+      // Torna alla home
+
+      window.scrollTo(0, 0);
+
+      // Mostra nuovamente il blocco di accesso
+
+      document.getElementById("schermataAccesso")
+        .classList.remove("nascosta");
+
+      document.getElementById("passwordAccesso").value = "";
+      document.getElementById("errorePassword").textContent = "";
+
+    }
+
+    // Quando la miniapp passa in background
+
+    document.addEventListener("visibilitychange", () => {
+
+      if (document.visibilityState === "hidden") {
+        bloccaAccesso();
+      }
+
+    });
+
+    // Quando la pagina viene abbandonata
+
+    window.addEventListener("pagehide", () => {
+      bloccaAccesso();
+    });
+
+    /* =================================
+       DATI DELLE SEZIONI
+       ================================= */
 
     const categorie = {
+
       BAIDA: [
         {
           titolo: "BAIDA – SEZIONE 1",
@@ -639,6 +920,7 @@
           descrizione: "Questa è la terza sezione HASI. Lo spazio è predisposto per la descrizione e la galleria."
         }
       ]
+
     };
 
     let categoriaCorrente = "";
@@ -653,6 +935,9 @@
     ];
 
     function mostraSchermata(id) {
+
+      if (!accessoAutorizzato) return;
+
       schermate.forEach(nome => {
         document.getElementById(nome).classList.remove("visibile");
       });
@@ -666,15 +951,22 @@
           block: "start"
         });
       }, 80);
+
     }
 
+    /* APERTURA E CHIUSURA MENU */
+
     function apriMenu() {
+
+      if (!accessoAutorizzato) return;
+
       const menu = document.getElementById("schermataCategorie");
       const pulsante = document.getElementById("pulsanteMenu");
 
       const giaAperto = menu.classList.contains("visibile");
 
       if (giaAperto) {
+
         schermate.forEach(nome => {
           document.getElementById(nome).classList.remove("visibile");
         });
@@ -687,23 +979,31 @@
         });
 
       } else {
+
         mostraSchermata("schermataCategorie");
         pulsante.setAttribute("aria-expanded", "true");
+
       }
+
     }
 
     /* APERTURA CATEGORIA */
 
     function apriCategoria(nome) {
+
+      if (!accessoAutorizzato || !categorie[nome]) return;
+
       categoriaCorrente = nome;
 
       document.getElementById("titoloCategoria").textContent =
         "✧ " + nome + " ✧";
 
       const contenitore = document.getElementById("listaSezioni");
+
       contenitore.innerHTML = "";
 
       categorie[nome].forEach((sezione, indice) => {
+
         const pulsante = document.createElement("button");
 
         pulsante.className = "voce-sezione";
@@ -715,17 +1015,24 @@
         });
 
         contenitore.appendChild(pulsante);
+
       });
 
       mostraSchermata("schermataSezioni");
+
     }
 
     /* APERTURA SCHEDA PRODOTTO */
 
     function apriProdotto(indice) {
-      sezioneCorrente = indice;
 
-      const prodotto = categorie[categoriaCorrente][indice];
+      if (!accessoAutorizzato) return;
+
+      const prodotto = categorie[categoriaCorrente]?.[indice];
+
+      if (!prodotto) return;
+
+      sezioneCorrente = indice;
 
       document.getElementById("titoloProdotto").textContent =
         prodotto.titolo;
@@ -734,11 +1041,15 @@
         prodotto.descrizione;
 
       mostraSchermata("schermataProdotto");
+
     }
 
     /* NAVIGAZIONE INDIETRO */
 
     function tornaHome() {
+
+      if (!accessoAutorizzato) return;
+
       schermate.forEach(nome => {
         document.getElementById(nome).classList.remove("visibile");
       });
@@ -750,43 +1061,55 @@
         top: 0,
         behavior: "smooth"
       });
+
     }
 
     function tornaCategorie() {
+      if (!accessoAutorizzato) return;
       mostraSchermata("schermataCategorie");
     }
 
     function tornaSezioni() {
+      if (!accessoAutorizzato) return;
       mostraSchermata("schermataSezioni");
     }
 
     /* PULSANTI AZIONE */
 
     function azioneMenu(azione) {
+
+      if (!accessoAutorizzato) return;
+
       alert(
         azione +
         "\n\nQuesta funzione è predisposta e potrà essere collegata al prodotto, a un contatto privato o al sistema di ordini."
       );
+
     }
 
-    /* NEVE NEL PULSANTE MENÙ */
+    /* NEVE NEL PULSANTE MENU */
 
     function creaNeve() {
+
       const contenitore = document.getElementById("neveMenu");
       const numeroFiocchi = 140;
       const simboli = ["•", "❄", "❅"];
 
       for (let i = 0; i < numeroFiocchi; i++) {
+
         const fiocco = document.createElement("span");
 
         fiocco.className = "fiocco";
+
         fiocco.textContent =
           simboli[Math.floor(Math.random() * simboli.length)];
 
         const dimensione = 3 + Math.random() * 10;
         const durata = 2.5 + Math.random() * 4;
         const ritardo = -Math.random() * durata;
-        const vento = () => (Math.random() * 30 - 15).toFixed(1) + "px";
+
+        const vento = () =>
+          (Math.random() * 30 - 15).toFixed(1) + "px";
 
         fiocco.style.setProperty("--x", Math.random() * 100 + "%");
         fiocco.style.setProperty("--size", dimensione + "px");
@@ -801,10 +1124,15 @@
         fiocco.style.setProperty("--vento4", vento());
 
         contenitore.appendChild(fiocco);
+
       }
+
     }
 
+    /* AVVIO */
+
     creaNeve();
+
   </script>
 
 </body>
