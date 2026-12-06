@@ -9,10 +9,10 @@
     :root {
       --green-deep: #072617;
       --green-mid: #0e472b;
-      --card-top: rgba(16, 59, 37, 0.64);
-      --card-bottom: rgba(8, 30, 19, 0.72);
-      --card-inner: rgba(13, 46, 29, 0.84);
-      --slot-bg: rgba(7, 25, 16, 0.82);
+      --card-top: rgba(16, 59, 37, 0.68);
+      --card-bottom: rgba(8, 30, 19, 0.78);
+      --card-inner: rgba(13, 46, 29, 0.88);
+      --slot-bg: rgba(7, 25, 16, 0.85);
       --gold: #ffd166;
       --gold-bright: #fff0a8;
       --gold-deep: #9c660c;
@@ -36,15 +36,14 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: linear-gradient(180deg, var(--green-mid) 0%, var(--green-deep) 100%);
       color: var(--text);
-      min-height: 175vh;
-      padding: 24px 14px 240px;
+      min-height: 100vh;
+      padding: 24px 14px 120px;
       position: relative;
       overflow-x: hidden;
-      overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
     }
 
+    /* 1. VIDEO DI SFONDO */
     .bg-video-wrap {
       position: fixed;
       inset: 0;
@@ -58,7 +57,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: brightness(0.8) saturate(1.16);
+      filter: brightness(0.75) saturate(1.15);
     }
 
     .bg-video-scrim {
@@ -68,14 +67,15 @@
       pointer-events: none;
       background:
         radial-gradient(circle at 50% 8%, rgba(255, 224, 130, 0.14), transparent 46%),
-        linear-gradient(180deg, rgba(7, 38, 23, 0.28) 0%, rgba(5, 22, 14, 0.46) 100%);
+        linear-gradient(180deg, rgba(7, 38, 23, 0.32) 0%, rgba(5, 22, 14, 0.55) 100%);
     }
 
+    /* NEVE */
     .snow-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 6;
+      z-index: 5;
       overflow: hidden;
     }
 
@@ -106,6 +106,7 @@
       100% { transform: translate3d(20px, 105vh, 0); opacity: 0; }
     }
 
+    /* ALBERELLO IN BASSO A DESTRA */
     .xmas-tree-corner {
       position: fixed;
       right: 10px;
@@ -198,11 +199,12 @@
       100% { opacity: 1; transform: scale(1.25); }
     }
 
+    /* CONTENITORE PRINCIPALE */
     .container {
       position: relative;
       z-index: 2;
       max-width: 480px;
-      margin: 0 auto 420px;
+      margin: 0 auto;
     }
 
     .main-page {
@@ -210,8 +212,8 @@
       background:
         radial-gradient(circle at 50% 0%, rgba(255, 240, 168, 0.14), transparent 55%),
         linear-gradient(180deg, var(--card-top) 0%, var(--card-bottom) 100%);
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       border: 1.5px solid var(--border);
       border-radius: 26px;
       padding: 28px 16px 32px;
@@ -238,28 +240,10 @@
       animation: twinkle 1.6s ease-in-out infinite alternate;
     }
 
-    .bulb.gold {
-      background: #ffe07d;
-      box-shadow: 0 0 10px #ffd166, 0 0 18px rgba(255, 209, 102, 0.8);
-    }
-
-    .bulb.red {
-      background: #ff5c6c;
-      box-shadow: 0 0 10px #ff3b4e, 0 0 18px rgba(255, 59, 78, 0.8);
-      animation-delay: 0.45s;
-    }
-
-    .bulb.blue {
-      background: #7dd3fc;
-      box-shadow: 0 0 10px #38bdf8, 0 0 18px rgba(56, 189, 248, 0.8);
-      animation-delay: 0.9s;
-    }
-
-    .bulb.amber {
-      background: #fdba74;
-      box-shadow: 0 0 10px #fb923c, 0 0 18px rgba(251, 146, 60, 0.8);
-      animation-delay: 1.3s;
-    }
+    .bulb.gold  { background: #ffe07d; box-shadow: 0 0 10px #ffd166, 0 0 18px rgba(255, 209, 102, 0.8); }
+    .bulb.red   { background: #ff5c6c; box-shadow: 0 0 10px #ff3b4e, 0 0 18px rgba(255, 59, 78, 0.8); animation-delay: 0.45s; }
+    .bulb.blue  { background: #7dd3fc; box-shadow: 0 0 10px #38bdf8, 0 0 18px rgba(56, 189, 248, 0.8); animation-delay: 0.9s; }
+    .bulb.amber { background: #fdba74; box-shadow: 0 0 10px #fb923c, 0 0 18px rgba(251, 146, 60, 0.8); animation-delay: 1.3s; }
 
     @keyframes twinkle {
       0% { opacity: 0.5; transform: scale(0.9); }
@@ -285,6 +269,7 @@
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    /* 2. VIDEO COPERTINA / MEDAGLIONE CENTRALE */
     .wizard-stage {
       position: relative;
       width: 248px;
@@ -333,7 +318,6 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      animation: introEntrance 1s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .wizard-box video,
@@ -343,11 +327,6 @@
       object-fit: cover;
       border-radius: 50%;
       display: block;
-    }
-
-    @keyframes introEntrance {
-      0% { opacity: 0; transform: scale(0.76) rotate(-6deg); }
-      100% { opacity: 1; transform: scale(1) rotate(0deg); }
     }
 
     @keyframes spinRing {
@@ -365,7 +344,7 @@
       font-size: 0.76rem;
       padding: 14px;
       line-height: 1.4;
-      word-break: break-word;
+      display: none;
     }
 
     .scroll-hint {
@@ -403,7 +382,7 @@
       display: none;
       margin-top: 20px;
       text-align: left;
-      background: rgba(6, 28, 17, 0.86);
+      background: rgba(6, 28, 17, 0.88);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 14px;
@@ -466,7 +445,7 @@
     }
 
     .product-card {
-      background: linear-gradient(180deg, rgba(19, 66, 43, 0.88) 0%, rgba(11, 41, 26, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(19, 66, 43, 0.9) 0%, rgba(11, 41, 26, 0.94) 100%);
       border: 1px solid rgba(255, 224, 130, 0.34);
       border-radius: 16px;
       overflow: hidden;
@@ -475,8 +454,7 @@
 
     .media-box {
       width: 100%;
-      min-height: 175px;
-      max-height: 250px;
+      height: 185px;
       background: var(--slot-bg);
       border-bottom: 1px solid rgba(255, 224, 130, 0.24);
       display: flex;
@@ -491,7 +469,6 @@
     .media-box video {
       width: 100%;
       height: 100%;
-      max-height: 250px;
       object-fit: cover;
       display: block;
     }
@@ -553,9 +530,10 @@
   </style>
 </head>
 <body>
+  <!-- VIDEO 1: SFONDO -->
   <div class="bg-video-wrap" aria-hidden="true">
     <video
-      id="bg-xmas-video"
+      id="bg-video"
       class="bg-video"
       autoplay
       muted
@@ -569,6 +547,7 @@
   </div>
   <div class="bg-video-scrim" aria-hidden="true"></div>
 
+  <!-- NEVE -->
   <div class="snow-layer" aria-hidden="true">
     <span class="snowflake s1"></span>
     <span class="snowflake s2"></span>
@@ -582,6 +561,7 @@
     <span class="snowflake s10"></span>
   </div>
 
+  <!-- ALBERELLO -->
   <div class="xmas-tree-corner" aria-hidden="true">
     <span class="tree-star"></span>
     <div class="tree-tier t1">
@@ -599,6 +579,7 @@
     <div class="tree-trunk"></div>
   </div>
 
+  <!-- CONTENUTO PRINCIPALE -->
   <div class="container">
     <main class="main-page">
       <div class="xmas-lights" aria-hidden="true">
@@ -616,12 +597,13 @@
 
       <h1 class="welcome-relief">Benvenuti</h1>
 
+      <!-- VIDEO 2: COPERTINA / MEDAGLIONE -->
       <div class="wizard-stage">
         <div class="arcane-ring"></div>
         <div class="arcane-glow"></div>
-        <div class="wizard-box" id="wizard-box">
+        <div class="wizard-box" id="wizard-box" title="Tocca per riavviare il video di copertina">
           <video
-            id="wizard-video"
+            id="cover-video"
             autoplay
             muted
             loop
@@ -631,8 +613,8 @@
             <source src="kling_20261205_VIDEO_Image1Usa__5248_0.mp4" type="video/mp4" />
             <source src="video_1.mp4" type="video/mp4" />
           </video>
-          <div id="wizard-fallback" class="wizard-fallback" style="display:none;">
-            Video non caricato. Controlla che il file <strong>.mp4</strong> sia nella cartella principale del repository su GitHub e che GitHub Pages sia aggiornato.
+          <div id="cover-fallback" class="wizard-fallback">
+            Video di copertina non trovato su GitHub. Controlla nome file e cartella.
           </div>
         </div>
       </div>
@@ -666,28 +648,158 @@
         } catch (_) {}
       }
 
+      // Percorso del video di copertina da usare anche dentro le schede (se vuoi)
+      const COVER_VIDEO_SRC = "kling_20261205_VIDEO_Image1Usa__5248_0.mp4";
+
+      // Se vuoi che tutte le schede usino il video di copertina, imposta USE_COVER_VIDEO_IN_CARDS = true
+      const USE_COVER_VIDEO_IN_CARDS = false;
+
       const STORE_SECTIONS = {
         BAIDA: [
-          {
-            title: "BAIDA",
-            desc: "odore di vernice e top prezzo. Prezzo in privato",
-            media: ""
-          },
-          {
-            title: "Sud America",
-            desc: "Selezione Sud America. Prezzo in privato",
-            media: ""
-          },
-          {
-            title: "Messico",
-            desc: "Selezione Messico. Prezzo in privato",
-            media: ""
-          },
-          {
-            title: "Colombia",
-            desc: "Selezione Colombia. Prezzo in privato",
-            media: ""
-          },
-          {
-            title: "Bolivia",
-            
+          { title: "BAIDA", desc: "Odore di vernice e top prezzo. Prezzo in privato", media: "" },
+          { title: "Sud America", desc: "Selezione Sud America. Prezzo in privato", media: "" },
+          { title: "Messico", desc: "Selezione Messico. Prezzo in privato", media: "" },
+          { title: "Colombia", desc: "Selezione Colombia. Prezzo in privato", media: "" },
+          { title: "Bolivia", desc: "Selezione Bolivia. Prezzo in privato", media: "" }
+        ],
+        EXTRA: [
+          { title: "Speciale 1", desc: "Edizione limitata. Prezzo in privato", media: "" },
+          { title: "Speciale 2", desc: "Edizione limitata. Prezzo in privato", media: "" }
+        ],
+        INFO: [
+          { title: "Wizard Club Sardinia", desc: "Contatta l'assistenza o seleziona una voce per inviare richiesta.", media: "" }
+        ]
+      };
+
+      const openMenuBtn = document.getElementById("open-menu-btn");
+      const menuPanel = document.getElementById("menu-panel");
+      const sectionTabs = document.getElementById("section-tabs");
+      const sectionTitle = document.getElementById("section-title");
+      const sectionCount = document.getElementById("section-count");
+      const productsList = document.getElementById("products-list");
+
+      const bgVideo = document.getElementById("bg-video");
+      const coverVideo = document.getElementById("cover-video");
+      const coverFallback = document.getElementById("cover-fallback");
+      const wizardBox = document.getElementById("wizard-box");
+
+      let activeSection = Object.keys(STORE_SECTIONS)[0];
+
+      // Forza autoplay in modo sicuro su mobile/Telegram
+      function forcePlay(videoEl) {
+        if (!videoEl) return;
+        videoEl.muted = true;
+        const promise = videoEl.play();
+        if (promise && typeof promise.catch === "function") {
+          promise.catch(() => {});
+        }
+      }
+
+      forcePlay(bgVideo);
+      forcePlay(coverVideo);
+
+      document.addEventListener("touchstart", () => {
+        forcePlay(bgVideo);
+        forcePlay(coverVideo);
+      }, { once: true, passive: true });
+
+      if (coverVideo) {
+        coverVideo.addEventListener("error", () => {
+          coverVideo.style.display = "none";
+          if (coverFallback) coverFallback.style.display = "block";
+        });
+      }
+
+      if (wizardBox && coverVideo) {
+        wizardBox.addEventListener("click", () => {
+          coverVideo.currentTime = 0;
+          forcePlay(coverVideo);
+        });
+      }
+
+      function renderMedia(item) {
+        const src = item.media || (USE_COVER_VIDEO_IN_CARDS ? COVER_VIDEO_SRC : "");
+        if (!src) {
+          return `
+            <div class="media-placeholder">
+              <span class="slot-tag">COPERTINA</span>
+              <div>${item.title}</div>
+            </div>
+          `;
+        }
+
+        const isVideo = /\.(mp4|webm|mov)(\?.*)?$/i.test(src);
+        if (isVideo) {
+          return `
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="${src}" type="video/mp4" />
+            </video>
+          `;
+        }
+
+        return `<img src="${src}" alt="${item.title}" loading="lazy" />`;
+      }
+
+      function renderTabs() {
+        sectionTabs.innerHTML = "";
+        Object.keys(STORE_SECTIONS).forEach((sec) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sec-tab" + (sec === activeSection ? " active" : "");
+          btn.textContent = sec;
+          btn.addEventListener("click", () => {
+            activeSection = sec;
+            renderTabs();
+            renderProducts();
+          });
+          sectionTabs.appendChild(btn);
+        });
+      }
+
+      function renderProducts() {
+        const items = STORE_SECTIONS[activeSection] || [];
+        sectionTitle.textContent = activeSection;
+        sectionCount.textContent = `${items.length} ${items.length === 1 ? "scheda" : "schede"}`;
+
+        productsList.innerHTML = items.map((item) => `
+          <article class="product-card">
+            <div class="media-box">${renderMedia(item)}</div>
+            <div class="product-body">
+              <div class="product-title">${item.title}</div>
+              <p class="product-desc">${item.desc}</p>
+              <button type="button" class="select-btn" data-section="${activeSection}" data-title="${item.title}">
+                Seleziona
+              </button>
+            </div>
+          </article>
+        `).join("");
+
+        productsList.querySelectorAll(".select-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const payload = JSON.stringify({
+              action: "select_item",
+              section: btn.dataset.section,
+              item: btn.dataset.title
+            });
+
+            if (tg && typeof tg.sendData === "function") {
+              tg.sendData(payload);
+            } else {
+              alert(`Selezionato: ${btn.dataset.title} (${btn.dataset.section})`);
+            }
+          });
+        });
+      }
+
+      openMenuBtn.addEventListener("click", () => {
+        const isOpen = menuPanel.classList.toggle("open");
+        if (isOpen) {
+          renderTabs();
+          renderProducts();
+          menuPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
