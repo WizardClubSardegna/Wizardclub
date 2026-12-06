@@ -2,477 +2,452 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benvenuti Maghetti</title>
 
-<title>Benvenuti Maghetti</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    color: white;
-    background: #100e1c;
-    overflow-x: hidden;
-}
-
-/* VIDEO DI SFONDO */
-.bg-video {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -3;
-    filter: brightness(35%);
-}
-
-.overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(8, 5, 20, .5);
-    z-index: -2;
-    pointer-events: none;
-}
-
-/* SCHERMATA INIZIALE */
-header {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 25px;
-}
-
-.hero {
-    width: 100%;
-    max-width: 1000px;
-}
-
-/* TITOLO ANIMATO */
-h1 {
-    font-family: Georgia, serif;
-    font-size: clamp(45px, 8vw, 85px);
-    color: #f6cb68;
-    margin-bottom: 30px;
-    animation: luce 3s infinite alternate;
-}
-
-@keyframes luce {
-    from {
-        text-shadow: 0 0 10px gold;
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    to {
-        text-shadow: 0 0 35px orange,
-                     0 0 60px gold;
+
+    html {
+      scroll-behavior: smooth;
     }
-}
 
-/* VIDEO DI BENVENUTO */
-.maghetto {
-    width: 100%;
-    max-width: 650px;
-    margin: auto;
-    border-radius: 25px;
-    overflow: hidden;
-    border: 2px solid #f6cb68;
-    box-shadow: 0 0 35px #d69a36;
-    animation: galleggia 4s infinite ease-in-out;
-}
-
-.maghetto video {
-    width: 100%;
-    display: block;
-    object-fit: cover;
-}
-
-@keyframes galleggia {
-    0%, 100% {
-        transform: translateY(0);
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: #080611;
     }
-    50% {
-        transform: translateY(-12px);
+
+    /* VIDEO DI SFONDO */
+    .video-sfondo {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
     }
-}
 
-/* PULSANTE ROSSO CON NEVE */
-.btn {
-    position: relative;
-    display: inline-block;
-    margin-top: 35px;
-    padding: 18px 55px;
-    background: linear-gradient(135deg, #ff3030, #a00000);
-    color: white;
-    font-weight: bold;
-    font-size: 21px;
-    border-radius: 50px;
-    cursor: pointer;
-    border: 2px solid #ff7777;
-    overflow: hidden;
-    isolation: isolate;
-    box-shadow: 0 0 25px #ff000099;
-    transition: .3s;
-}
-
-.btn:hover {
-    transform: scale(1.08);
-    box-shadow: 0 0 35px red;
-}
-
-/* NEVE NEL PULSANTE */
-.btn::before {
-    content: "❄  ❅  ❄  ❆  ❄  ❅";
-    position: absolute;
-    top: -30px;
-    left: 0;
-    width: 100%;
-    color: white;
-    font-size: 13px;
-    letter-spacing: 8px;
-    white-space: nowrap;
-    z-index: -1;
-    animation: nevicata 3s linear infinite;
-    pointer-events: none;
-}
-
-.btn::after {
-    content: "❅  ❄  ❆  ❅  ❄";
-    position: absolute;
-    top: -40px;
-    left: 15px;
-    width: 100%;
-    color: white;
-    font-size: 10px;
-    letter-spacing: 12px;
-    z-index: -1;
-    animation: nevicata 4s linear infinite;
-    pointer-events: none;
-}
-
-@keyframes nevicata {
-    0% {
-        transform: translateY(0);
+    .sfondo-scuro {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 3, 15, 0.70);
+      z-index: -1;
     }
-    100% {
+
+    /* CONTENUTO PRINCIPALE */
+    .contenitore {
+      width: 100%;
+      min-height: 100vh;
+      padding: 35px 18px 60px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(32px, 7vw, 65px);
+      color: #ffe7a0;
+      letter-spacing: 3px;
+      margin: 20px 0 30px;
+      text-shadow:
+        0 0 5px #fff0b0,
+        0 0 15px #e6b94f,
+        0 0 30px #d69a20;
+      animation: luce 2.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes luce {
+      from {
+        text-shadow:
+          0 0 5px #fff0b0,
+          0 0 12px #e6b94f;
+      }
+      to {
+        text-shadow:
+          0 0 10px white,
+          0 0 25px #ffd45e,
+          0 0 45px #d69a20;
+      }
+    }
+
+    /* VIDEO DI BENVENUTO */
+    .video-benvenuto {
+      display: block;
+      width: min(850px, 95%);
+      max-height: 480px;
+      object-fit: contain;
+      margin: 0 auto 30px;
+      border: 3px solid #d6ad55;
+      border-radius: 18px;
+      box-shadow: 0 0 25px rgba(255, 207, 100, 0.45);
+      background: #080611;
+    }
+
+    /* PULSANTE MENU */
+    .btn-menu {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: inline-block;
+      min-width: 190px;
+      padding: 17px 35px;
+      border: 2px solid #ffb6b6;
+      border-radius: 40px;
+      background: linear-gradient(135deg, #c90020, #790015);
+      color: white;
+      font-size: 23px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 0, 40, 0.55);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-menu:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 30px rgba(255, 0, 40, 0.85);
+    }
+
+    .btn-label {
+      position: relative;
+      z-index: 2;
+    }
+
+    .neve {
+      position: absolute;
+      top: -30px;
+      left: 0;
+      width: 100%;
+      color: white;
+      font-size: 17px;
+      letter-spacing: 8px;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 1;
+      animation: nevicata 3s linear infinite;
+    }
+
+    .neve.seconda {
+      animation-duration: 4s;
+      animation-delay: -1.5s;
+      font-size: 13px;
+    }
+
+    @keyframes nevicata {
+      from {
+        transform: translateY(-10px);
+      }
+      to {
         transform: translateY(100px);
+      }
     }
-}
 
-/* MENU A COMPARSA */
-#menu {
-    display: none;
-    max-width: 1100px;
-    margin: auto;
-    padding: 55px 20px 70px;
-    opacity: 0;
-}
+    /* MENU PRINCIPALE */
+    #menu {
+      display: none;
+      width: min(650px, 95%);
+      margin: 35px auto 0;
+      padding: 25px 20px;
+      border: 2px solid #d6ad55;
+      border-radius: 20px;
+      background: rgba(12, 8, 25, 0.94);
+      box-shadow: 0 0 30px rgba(214, 173, 85, 0.3);
+    }
 
-#menu.aperto {
-    display: block;
-    animation: comparsa .7s ease forwards;
-}
+    #menu.aperto {
+      display: block;
+      animation: apparizione 0.5s ease;
+    }
 
-@keyframes comparsa {
-    from {
+    @keyframes apparizione {
+      from {
         opacity: 0;
-        transform: translateY(35px);
-    }
-    to {
+        transform: translateY(15px);
+      }
+      to {
         opacity: 1;
         transform: translateY(0);
-    }
-}
-
-/* TITOLO MENU */
-h2 {
-    text-align: center;
-    font-family: Georgia, serif;
-    font-size: clamp(30px, 5vw, 45px);
-    margin-bottom: 40px;
-    color: #f6cb68;
-    animation: luce 3s infinite alternate;
-}
-
-/* TRE CATEGORIE */
-.sezioni {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-}
-
-/* RIQUADRI */
-.categoria {
-    background: rgba(15, 12, 30, .9);
-    border: 1px solid #d6a64d;
-    border-radius: 22px;
-    padding: 28px 20px;
-    text-align: center;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 10px 35px #0006;
-    transition: .3s;
-}
-
-.categoria:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 0 30px #d69a36;
-}
-
-h3 {
-    color: #f6cb68;
-    font-family: Georgia, serif;
-    font-size: 32px;
-    margin-bottom: 22px;
-}
-
-/* PULSANTI SOTTOSEZIONI */
-.voce {
-    display: block;
-    width: 100%;
-    padding: 15px;
-    margin-top: 12px;
-    border-radius: 13px;
-    background: rgba(255,255,255,.08);
-    color: white;
-    border: 1px solid #ffffff30;
-    transition: .3s;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-.voce:hover {
-    background: #d69a36;
-    color: black;
-}
-
-/* SOTTOSEZIONI */
-.sotto-menu {
-    display: none;
-    margin-top: 12px;
-    padding: 12px;
-    border-radius: 12px;
-    background: rgba(0,0,0,.35);
-}
-
-.sotto-menu.aperto {
-    display: block;
-    animation: comparsa .4s ease;
-}
-
-.sotto-menu p {
-    padding: 12px;
-    border-bottom: 1px solid #ffffff25;
-    color: #f6cb68;
-}
-
-.sotto-menu p:last-child {
-    border-bottom: none;
-}
-
-/* FOOTER */
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #e0c88f;
-}
-
-/* SMARTPHONE */
-@media(max-width: 750px) {
-    .sezioni {
-        grid-template-columns: 1fr;
+      }
     }
 
-    header {
-        padding: 30px 18px;
+    .titolo-menu {
+      color: #ffe7a0;
+      font-size: 28px;
+      margin-bottom: 20px;
+      letter-spacing: 3px;
     }
 
+    /* CATEGORIE */
     .categoria {
-        padding: 25px;
+      margin: 15px 0;
     }
-}
-</style>
+
+    .categoria h3 {
+      color: #ffe7a0;
+      font-size: 25px;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    .voce {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #d6ad55;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #281b3d, #100b20);
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .voce:hover {
+      background: linear-gradient(135deg, #60401e, #281b3d);
+      transform: scale(1.02);
+    }
+
+    /* SOTTOMENU */
+    .sotto-menu {
+      display: none;
+      padding: 12px 5px 5px;
+      animation: apparizione 0.3s ease;
+    }
+
+    .sotto-menu.aperto {
+      display: block;
+    }
+
+    .azione {
+      display: block;
+      width: 100%;
+      margin: 9px 0;
+      padding: 14px 10px;
+      border: 1px solid #e6c77a;
+      border-radius: 10px;
+      background: rgba(214, 173, 85, 0.12);
+      color: #ffe7a0;
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .azione:hover {
+      color: #180e20;
+      background: #ffe7a0;
+      transform: scale(1.02);
+    }
+
+    /* PIEDE PAGINA */
+    footer {
+      margin-top: 45px;
+      color: #e7d6a8;
+      font-size: 14px;
+      opacity: 0.85;
+    }
+
+    /* TELEFONI */
+    @media (max-width: 600px) {
+      .contenitore {
+        padding: 20px 12px 40px;
+      }
+
+      h1 {
+        letter-spacing: 1px;
+        margin-top: 25px;
+      }
+
+      .video-benvenuto {
+        width: 100%;
+        max-height: 350px;
+      }
+
+      #menu {
+        padding: 20px 12px;
+      }
+
+      .titolo-menu {
+        font-size: 23px;
+      }
+
+      .categoria h3 {
+        font-size: 22px;
+      }
+
+      .azione {
+        font-size: 13px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- VIDEO DI SFONDO -->
-<video class="bg-video"
-       autoplay
-       muted
-       loop
-       playsinline>
+  <!-- VIDEO DI SFONDO -->
+  <video class="video-sfondo" autoplay muted loop playsinline>
+    <source src="VID_20261205_210307_281.mp4" type="video/mp4">
+  </video>
 
-    <source
-        src="VID_20261205_210307_281.mp4"
-        type="video/mp4">
+  <div class="sfondo-scuro"></div>
 
-</video>
+  <main class="contenitore">
 
-<div class="overlay"></div>
+    <!-- TITOLO -->
+    <h1>BENVENUTI MAGHETTI ✨</h1>
 
+    <!-- VIDEO DI BENVENUTO -->
+    <video
+      class="video-benvenuto"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      controls
+    >
+      <source src="VID_20261205_210307_502.mp4" type="video/mp4">
+      Il tuo browser non supporta il video.
+    </video>
 
-<!-- SCHERMATA BENVENUTO -->
-<header>
+    <!-- PULSANTE MENU -->
+    <button
+      class="btn-menu"
+      id="pulsanteMenu"
+      onclick="apriMenu()"
+      aria-expanded="false"
+      aria-controls="menu"
+    >
+      <span class="btn-label">✦ MENÙ ✦</span>
+      <span class="neve" aria-hidden="true">❄ ❅ ❄ ❆ ❄ ❅</span>
+      <span class="neve seconda" aria-hidden="true">❅ ❄ ❆ ❅ ❄</span>
+    </button>
 
-    <div class="hero">
+    <!-- MENU -->
+    <section id="menu">
 
-        <h1>
-            BENVENUTI<br>
-            MAGHETTI ✨
-        </h1>
+      <h2 class="titolo-menu">IL NOSTRO MENÙ</h2>
 
-        <!-- VIDEO DI BENVENUTO SEMPRE IN LOOP -->
-        <div class="maghetto">
+      <!-- BAIDA -->
+      <div class="categoria">
+        <h3>BAIDA</h3>
 
-            <video
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="auto">
-
-                <source
-                    src="VID_20261205_210307_502.mp4"
-                    type="video/mp4">
-
-                Il browser non supporta questo video.
-
-            </video>
-
-        </div>
-
-        <!-- PULSANTE APRI / CHIUDI -->
         <button
-            class="btn"
-            onclick="apriMenu()"
-            aria-expanded="false"
-            aria-controls="menu"
-            id="pulsanteMenu">
-
-            ✦ MENÙ ✦
-
+          class="voce"
+          onclick="apriSotto('baida', this)"
+          aria-expanded="false"
+        >
+          ✦ BAIDA +
         </button>
 
-    </div>
+        <div class="sotto-menu" id="baida">
+          <a class="azione" href="#" onclick="azioneMenu(event, 'Visualizza prodotto - BAIDA')">
+            VISUALIZZA PRODOTTO
+          </a>
 
-</header>
+          <a class="azione" href="#" onclick="azioneMenu(event, 'Informazioni in privato - BAIDA')">
+            INFORMAZIONI IN PRIVATO
+          </a>
 
-
-<!-- MENU PRINCIPALE -->
-<main id="menu">
-
-    <h2>IL MENÙ DEI MAGHETTI</h2>
-
-    <div class="sezioni">
-
-        <!-- BAIDA -->
-        <div class="categoria">
-
-            <h3>BAIDA</h3>
-
-            <button class="voce"
-                    onclick="apriSotto('baida', this)"
-                    aria-expanded="false">
-
-                ✦ BAIDA +
-
-            </button>
-
-            <div class="sotto-menu" id="baida">
-                <p>Novità</p>
-                <p>In evidenza</p>
-                <p>Esplora tutto</p>
-            </div>
-
+          <a class="azione" href="#" onclick="azioneMenu(event, 'Ordina ora - BAIDA')">
+            ORDINA ORA
+          </a>
         </div>
+      </div>
 
+      <!-- WEEDA -->
+      <div class="categoria">
+        <h3>WEEDA</h3>
 
-        <!-- WEEDA -->
-        <div class="categoria">
+        <button
+          class="voce"
+          onclick="apriSotto('weeda', this)"
+          aria-expanded="false"
+        >
+          ✦ WEEDA +
+        </button>
 
-            <h3>WEEDA</h3>
+        <div class="sotto-menu" id="weeda">
+          <a class="azione" href="#" onclick="azioneMenu(event, 'Visualizza prodotto - WEEDA')">
+            VISUALIZZA PRODOTTO
+          </a>
 
-            <button class="voce"
-                    onclick="apriSotto('weeda', this)"
-                    aria-expanded="false">
+          <a class="azione" href="#" onclick="azioneMenu(event, 'Informazioni in privato - WEEDA')">
+            INFORMAZIONI IN PRIVATO
+          </a>
 
-                ✦ WEEDA +
-
-            </button>
-
-            <div class="sotto-menu" id="weeda">
-                <p>Novità</p>
-                <p>In evidenza</p>
-                <p>Esplora tutto</p>
-            </div>
-
+          <a class="azione" href="#" onclick="azioneMenu(event, 'Ordina ora - WEEDA')">
+            ORDINA ORA
+          </a>
         </div>
+      </div>
 
+      <!-- HASI -->
+      <div class="categoria">
+        <h3>HASI</h3>
 
-        <!-- HASI -->
-        <div class="categoria">
+        <button
+          class="voce"
+          onclick="apriSotto('hasi', this)"
+          aria-expanded="false"
+        >
+          ✦ HASI +
+        </button>
 
-            <h3>HASI</h3>
+        <div class="sotto-menu" id="hasi">
+          <a class="azione" href="#" onclick="azioneMenu(event, 'Visualizza prodotto - HASI')">
+            VISUALIZZA PRODOTTO
+          </a>
 
-            <button class="voce"
-                    onclick="apriSotto('hasi', this)"
-                    aria-expanded="false">
+          <a class="azione" href="#" onclick="azioneMenu(event, 'Informazioni in privato - HASI')">
+            INFORMAZIONI IN PRIVATO
+          </a>
 
-                ✦ HASI +
-
-            </button>
-
-            <div class="sotto-menu" id="hasi">
-                <p>Novità</p>
-                <p>In evidenza</p>
-                <p>Esplora tutto</p>
-            </div>
-
+          <a class="azione" href="#" onclick="azioneMenu(event, 'Ordina ora - HASI')">
+            ORDINA ORA
+          </a>
         </div>
+      </div>
 
-    </div>
+    </section>
 
-</main>
+    <footer>
+      ✨ Benvenuti nel mondo Maghetti ✨
+    </footer>
 
+  </main>
 
-<footer>
-    ✨ BENVENUTI MAGHETTI ✨
-</footer>
+  <script>
+    let menuAperto = false;
 
+    // APRE E CHIUDE IL MENU PRINCIPALE
+    function apriMenu() {
+      const menu = document.getElementById("menu");
+      const pulsante = document.getElementById("pulsanteMenu");
 
-<script>
-
-/* STATO MENU */
-let menuAperto = false;
-
-/* APRI E CHIUDI CON LO STESSO PULSANTE */
-function apriMenu() {
-
-    const menu = document.getElementById("menu");
-    const pulsante = document.getElementById("pulsanteMenu");
-
-    if (!menuAperto) {
-
+      if (!menuAperto) {
         menu.classList.add("aperto");
         menuAperto = true;
 
         pulsante.setAttribute("aria-expanded", "true");
 
         setTimeout(() => {
-            menu.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
+          menu.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
         }, 100);
 
-    } else {
-
+      } else {
         menu.classList.remove("aperto");
         menuAperto = false;
 
@@ -481,50 +456,54 @@ function apriMenu() {
         chiudiSotto();
 
         window.scrollTo({
-            top: 0,
-            behavior: "smooth"
+          top: 0,
+          behavior: "smooth"
         });
-
+      }
     }
-}
 
+    // APRE UNA CATEGORIA ALLA VOLTA
+    function apriSotto(id, pulsante) {
+      const selezionato = document.getElementById(id);
+      const eraAperto = selezionato.classList.contains("aperto");
 
-/* APERTURA SOTTOSEZIONI */
-function apriSotto(id, pulsante) {
+      chiudiSotto();
 
-    const selezionato = document.getElementById(id);
-    const eraAperto = selezionato.classList.contains("aperto");
-
-    chiudiSotto();
-
-    if (!eraAperto) {
+      if (!eraAperto) {
         selezionato.classList.add("aperto");
         pulsante.setAttribute("aria-expanded", "true");
         pulsante.textContent = "✦ CHIUDI −";
+      }
     }
 
-}
-
-
-/* CHIUSURA SOTTOSEZIONI */
-function chiudiSotto() {
-
-    document.querySelectorAll(".sotto-menu").forEach(menu => {
+    // CHIUDE TUTTE LE CATEGORIE
+    function chiudiSotto() {
+      document.querySelectorAll(".sotto-menu").forEach(menu => {
         menu.classList.remove("aperto");
-    });
+      });
 
-    document.querySelectorAll(".categoria .voce").forEach(pulsante => {
+      document.querySelectorAll(".categoria .voce").forEach(pulsante => {
         pulsante.setAttribute("aria-expanded", "false");
 
-        const nome = pulsante.closest(".categoria")
-            .querySelector("h3").textContent;
+        const nome = pulsante
+          .closest(".categoria")
+          .querySelector("h3")
+          .textContent;
 
         pulsante.textContent = "✦ " + nome + " +";
-    });
+      });
+    }
 
-}
+    // AZIONI DA COLLEGARE AI TUOI PRODOTTI E CONTATTI
+    function azioneMenu(event, azione) {
+      event.preventDefault();
 
-</script>
+      alert(
+        azione +
+        "\n\nQuesta voce è pronta per essere collegata alla pagina prodotto, al contatto privato o all'ordine."
+      );
+    }
+  </script>
 
 </body>
 </html>
