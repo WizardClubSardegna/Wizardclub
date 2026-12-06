@@ -42,7 +42,7 @@
       z-index: -1;
     }
 
-    /* CONTENUTO PRINCIPALE */
+    /* CONTENUTO */
     .contenitore {
       width: 100%;
       min-height: 100vh;
@@ -50,6 +50,7 @@
       text-align: center;
     }
 
+    /* TITOLO DORATO */
     h1 {
       font-size: clamp(32px, 7vw, 65px);
       color: #ffe7a0;
@@ -64,15 +65,10 @@
 
     @keyframes luce {
       from {
-        text-shadow:
-          0 0 5px #fff0b0,
-          0 0 12px #e6b94f;
+        text-shadow: 0 0 5px #fff0b0, 0 0 12px #e6b94f;
       }
       to {
-        text-shadow:
-          0 0 10px white,
-          0 0 25px #ffd45e,
-          0 0 45px #d69a20;
+        text-shadow: 0 0 10px white, 0 0 25px #ffd45e, 0 0 45px #d69a20;
       }
     }
 
@@ -96,55 +92,108 @@
       overflow: hidden;
       display: inline-block;
       min-width: 190px;
-      padding: 17px 35px;
+      padding: 19px 35px;
       border: 2px solid #ffb6b6;
       border-radius: 40px;
-      background: linear-gradient(135deg, #c90020, #790015);
+      background: linear-gradient(135deg, #d50025, #850016 75%, #610010);
       color: white;
       font-size: 23px;
       font-weight: bold;
       letter-spacing: 2px;
       cursor: pointer;
-      box-shadow: 0 0 20px rgba(255, 0, 40, 0.55);
+      box-shadow:
+        0 0 15px rgba(255, 0, 40, 0.55),
+        inset 0 2px 8px rgba(255,255,255,0.2),
+        inset 0 -5px 10px rgba(0,0,0,0.25);
       transition: transform 0.3s, box-shadow 0.3s;
     }
 
     .btn-menu:hover {
       transform: scale(1.06);
-      box-shadow: 0 0 30px rgba(255, 0, 40, 0.85);
+      box-shadow:
+        0 0 28px rgba(255, 0, 40, 0.85),
+        inset 0 2px 8px rgba(255,255,255,0.25);
     }
 
     .btn-label {
       position: relative;
-      z-index: 2;
+      z-index: 3;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.6);
     }
 
+    /* NEVE REALISTICA */
     .neve {
       position: absolute;
-      top: -30px;
-      left: 0;
-      width: 100%;
-      color: white;
-      font-size: 17px;
-      letter-spacing: 8px;
-      white-space: nowrap;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
       pointer-events: none;
-      z-index: 1;
-      animation: nevicata 3s linear infinite;
+      border-radius: inherit;
     }
 
-    .neve.seconda {
-      animation-duration: 4s;
-      animation-delay: -1.5s;
-      font-size: 13px;
+    .fiocco {
+      position: absolute;
+      top: -12px;
+      left: var(--x);
+      color: #fff;
+      font-family: Arial, sans-serif;
+      font-size: var(--size);
+      line-height: 1;
+      opacity: var(--opacity);
+      text-shadow:
+        0 0 3px white,
+        0 0 6px rgba(210,240,255,0.8);
+      filter: blur(var(--blur));
+      animation:
+        caduta var(--duration) linear var(--delay) infinite,
+        oscillazione var(--sway) ease-in-out var(--delay) infinite alternate;
+      will-change: transform;
     }
 
-    @keyframes nevicata {
+    @keyframes caduta {
+      0% {
+        transform: translate3d(0, -15px, 0) rotate(0deg);
+      }
+      100% {
+        transform: translate3d(0, 95px, 0) rotate(360deg);
+      }
+    }
+
+    @keyframes oscillazione {
       from {
-        transform: translateY(-10px);
+        margin-left: -9px;
       }
       to {
-        transform: translateY(100px);
+        margin-left: 9px;
+      }
+    }
+
+    /* BAGLIORE LEGGERO DEL PULSANTE */
+    .btn-menu::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      top: -50%;
+      left: -70%;
+      width: 35%;
+      height: 200%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.18),
+        transparent
+      );
+      transform: rotate(25deg);
+      animation: riflesso 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes riflesso {
+      0%, 60% {
+        left: -70%;
+      }
+      100% {
+        left: 140%;
       }
     }
 
@@ -248,7 +297,6 @@
       transform: scale(1.02);
     }
 
-    /* PIEDE PAGINA */
     footer {
       margin-top: 45px;
       color: #e7d6a8;
@@ -256,7 +304,7 @@
       opacity: 0.85;
     }
 
-    /* TELEFONI */
+    /* VERSIONE MOBILE */
     @media (max-width: 600px) {
       .contenitore {
         padding: 20px 12px 40px;
@@ -288,6 +336,15 @@
         font-size: 13px;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fiocco,
+      .btn-menu::after,
+      h1 {
+        animation-duration: 0.01ms;
+        animation-iteration-count: 1;
+      }
+    }
   </style>
 </head>
 
@@ -302,10 +359,9 @@
 
   <main class="contenitore">
 
-    <!-- TITOLO -->
     <h1>BENVENUTI MAGHETTI ✨</h1>
 
-    <!-- VIDEO DI BENVENUTO -->
+    <!-- VIDEO DI BENVENUTO IN LOOP -->
     <video
       class="video-benvenuto"
       autoplay
@@ -319,7 +375,7 @@
       Il tuo browser non supporta il video.
     </video>
 
-    <!-- PULSANTE MENU -->
+    <!-- PULSANTE MENÙ CON NEVE -->
     <button
       class="btn-menu"
       id="pulsanteMenu"
@@ -328,8 +384,8 @@
       aria-controls="menu"
     >
       <span class="btn-label">✦ MENÙ ✦</span>
-      <span class="neve" aria-hidden="true">❄ ❅ ❄ ❆ ❄ ❅</span>
-      <span class="neve seconda" aria-hidden="true">❅ ❄ ❆ ❅ ❄</span>
+
+      <span class="neve" id="neve" aria-hidden="true"></span>
     </button>
 
     <!-- MENU -->
@@ -341,11 +397,7 @@
       <div class="categoria">
         <h3>BAIDA</h3>
 
-        <button
-          class="voce"
-          onclick="apriSotto('baida', this)"
-          aria-expanded="false"
-        >
+        <button class="voce" onclick="apriSotto('baida', this)" aria-expanded="false">
           ✦ BAIDA +
         </button>
 
@@ -353,11 +405,9 @@
           <a class="azione" href="#" onclick="azioneMenu(event, 'Visualizza prodotto - BAIDA')">
             VISUALIZZA PRODOTTO
           </a>
-
           <a class="azione" href="#" onclick="azioneMenu(event, 'Informazioni in privato - BAIDA')">
             INFORMAZIONI IN PRIVATO
           </a>
-
           <a class="azione" href="#" onclick="azioneMenu(event, 'Ordina ora - BAIDA')">
             ORDINA ORA
           </a>
@@ -368,11 +418,7 @@
       <div class="categoria">
         <h3>WEEDA</h3>
 
-        <button
-          class="voce"
-          onclick="apriSotto('weeda', this)"
-          aria-expanded="false"
-        >
+        <button class="voce" onclick="apriSotto('weeda', this)" aria-expanded="false">
           ✦ WEEDA +
         </button>
 
@@ -380,11 +426,9 @@
           <a class="azione" href="#" onclick="azioneMenu(event, 'Visualizza prodotto - WEEDA')">
             VISUALIZZA PRODOTTO
           </a>
-
           <a class="azione" href="#" onclick="azioneMenu(event, 'Informazioni in privato - WEEDA')">
             INFORMAZIONI IN PRIVATO
           </a>
-
           <a class="azione" href="#" onclick="azioneMenu(event, 'Ordina ora - WEEDA')">
             ORDINA ORA
           </a>
@@ -395,11 +439,7 @@
       <div class="categoria">
         <h3>HASI</h3>
 
-        <button
-          class="voce"
-          onclick="apriSotto('hasi', this)"
-          aria-expanded="false"
-        >
+        <button class="voce" onclick="apriSotto('hasi', this)" aria-expanded="false">
           ✦ HASI +
         </button>
 
@@ -407,11 +447,9 @@
           <a class="azione" href="#" onclick="azioneMenu(event, 'Visualizza prodotto - HASI')">
             VISUALIZZA PRODOTTO
           </a>
-
           <a class="azione" href="#" onclick="azioneMenu(event, 'Informazioni in privato - HASI')">
             INFORMAZIONI IN PRIVATO
           </a>
-
           <a class="azione" href="#" onclick="azioneMenu(event, 'Ordina ora - HASI')">
             ORDINA ORA
           </a>
@@ -427,9 +465,37 @@
   </main>
 
   <script>
+    /* CREA I FIOCCHI DI NEVE */
+    const contenitoreNeve = document.getElementById("neve");
+
+    for (let i = 0; i < 38; i++) {
+      const fiocco = document.createElement("span");
+      fiocco.className = "fiocco";
+
+      fiocco.textContent = Math.random() > 0.5 ? "❄" : "•";
+
+      const dimensione = (Math.random() * 9 + 3).toFixed(1);
+      const posizione = (Math.random() * 100).toFixed(1);
+      const durata = (Math.random() * 2.5 + 2).toFixed(2);
+      const oscillazione = (Math.random() * 1.5 + 1).toFixed(2);
+      const ritardo = (Math.random() * -5).toFixed(2);
+      const opacita = (Math.random() * 0.6 + 0.35).toFixed(2);
+      const sfocatura = Math.random() > 0.75 ? "1px" : "0px";
+
+      fiocco.style.setProperty("--size", dimensione + "px");
+      fiocco.style.setProperty("--x", posizione + "%");
+      fiocco.style.setProperty("--duration", durata + "s");
+      fiocco.style.setProperty("--sway", oscillazione + "s");
+      fiocco.style.setProperty("--delay", ritardo + "s");
+      fiocco.style.setProperty("--opacity", opacita);
+      fiocco.style.setProperty("--blur", sfocatura);
+
+      contenitoreNeve.appendChild(fiocco);
+    }
+
+    /* APRE E CHIUDE IL MENU PRINCIPALE */
     let menuAperto = false;
 
-    // APRE E CHIUDE IL MENU PRINCIPALE
     function apriMenu() {
       const menu = document.getElementById("menu");
       const pulsante = document.getElementById("pulsanteMenu");
@@ -462,7 +528,7 @@
       }
     }
 
-    // APRE UNA CATEGORIA ALLA VOLTA
+    /* APRE UNA SOLA CATEGORIA ALLA VOLTA */
     function apriSotto(id, pulsante) {
       const selezionato = document.getElementById(id);
       const eraAperto = selezionato.classList.contains("aperto");
@@ -476,7 +542,7 @@
       }
     }
 
-    // CHIUDE TUTTE LE CATEGORIE
+    /* CHIUDE TUTTE LE CATEGORIE */
     function chiudiSotto() {
       document.querySelectorAll(".sotto-menu").forEach(menu => {
         menu.classList.remove("aperto");
@@ -494,7 +560,7 @@
       });
     }
 
-    // AZIONI DA COLLEGARE AI TUOI PRODOTTI E CONTATTI
+    /* AZIONI DIMOSTRATIVE */
     function azioneMenu(event, azione) {
       event.preventDefault();
 
