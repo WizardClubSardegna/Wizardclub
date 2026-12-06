@@ -1,7 +1,343 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- VIDEO DI SFONDO AGGIORNATO -->
-<video class="bg-video" autoplay muted loop playsinline>
-    <source src="VID_20261205_210307_281.mp4" type="video/mp4">
+<title>Benvenuti Maghetti</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+    background: #100e1c;
+    overflow-x: hidden;
+}
+
+/* VIDEO DI SFONDO */
+.bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -3;
+    filter: brightness(35%);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 5, 20, 0.50);
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* SCHERMATA INIZIALE */
+header {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.hero {
+    width: 100%;
+    max-width: 1000px;
+}
+
+/* TITOLO ANIMATO */
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(45px, 8vw, 85px);
+    color: #f6cb68;
+    margin-bottom: 30px;
+    animation: luce 3s infinite alternate;
+}
+
+@keyframes luce {
+    from {
+        text-shadow: 0 0 10px gold;
+    }
+    to {
+        text-shadow: 0 0 35px orange,
+                     0 0 60px gold;
+    }
+}
+
+/* VIDEO DI BENVENUTO */
+.maghetto {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    border-radius: 25px;
+    overflow: hidden;
+    border: 2px solid #f6cb68;
+    box-shadow: 0 0 35px #d69a36;
+    animation: galleggia 4s infinite ease-in-out;
+}
+
+.maghetto video {
+    width: 100%;
+    display: block;
+}
+
+@keyframes galleggia {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* PULSANTE MENU */
+.btn {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 17px 50px;
+    background: linear-gradient(135deg, #ffe49b, #d69a36);
+    color: #17111c;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 20px;
+    border-radius: 50px;
+    transition: 0.3s;
+    box-shadow: 0 0 20px #d69a3666;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px gold;
+}
+
+/* MENU PRINCIPALE */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 70px 20px;
+}
+
+h2 {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 45px);
+    margin-bottom: 45px;
+    color: #f6cb68;
+    animation: luce 3s infinite alternate;
+}
+
+/* TRE CATEGORIE */
+.sezioni {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* RIQUADRI */
+.categoria {
+    background: rgba(15, 12, 30, 0.88);
+    border: 1px solid #d6a64d;
+    border-radius: 22px;
+    padding: 28px 20px;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 35px #0006;
+    transition: 0.3s;
+}
+
+.categoria:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 30px #d69a36;
+}
+
+h3 {
+    color: #f6cb68;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin-bottom: 22px;
+}
+
+/* SOTTOSEZIONI */
+.voce {
+    display: block;
+    padding: 16px;
+    margin-top: 13px;
+    border-radius: 13px;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    text-decoration: none;
+    border: 1px solid #ffffff30;
+    transition: 0.3s;
+}
+
+.voce:hover {
+    background: #d69a36;
+    color: black;
+    transform: scale(1.04);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #e0c88f;
+    background: rgba(0,0,0,0.4);
+}
+
+/* SMARTPHONE */
+@media(max-width: 750px) {
+    .sezioni {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 30px 18px;
+    }
+
+    .categoria {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO DI SFONDO: NUOVO VIDEO -->
+<video class="bg-video"
+       autoplay
+       muted
+       loop
+       playsinline>
+
+    <source src="VID_20261205_210307_281.mp4"
+            type="video/mp4">
+
 </video>
 
 <div class="overlay"></div>
+
+
+<!-- SCHERMATA DI BENVENUTO -->
+<header>
+
+    <div class="hero">
+
+        <h1>
+            BENVENUTI<br>
+            MAGHETTI ✨
+        </h1>
+
+        <!-- VIDEO DI BENVENUTO: NUOVO VIDEO -->
+        <div class="maghetto">
+
+            <video autoplay muted loop playsinline controls>
+
+                <source
+                    src="VID_20261205_210307_502.mp4"
+                    type="video/mp4">
+
+                Il browser non supporta questo video.
+
+            </video>
+
+        </div>
+
+        <a href="#menu" class="btn">
+            ✦ MENÙ ✦
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- MENU PRINCIPALE -->
+<main id="menu">
+
+    <h2>IL MENÙ DEI MAGHETTI</h2>
+
+    <div class="sezioni">
+
+        <!-- BAIDA -->
+        <div class="categoria">
+
+            <h3>BAIDA</h3>
+
+            <a href="#baida1" class="voce">
+                ✦ Novità
+            </a>
+
+            <a href="#baida2" class="voce">
+                ✦ In evidenza
+            </a>
+
+            <a href="#baida3" class="voce">
+                ✦ Esplora tutto
+            </a>
+
+        </div>
+
+
+        <!-- WEEDA -->
+        <div class="categoria">
+
+            <h3>WEEDA</h3>
+
+            <a href="#weeda1" class="voce">
+                ✦ Novità
+            </a>
+
+            <a href="#weeda2" class="voce">
+                ✦ In evidenza
+            </a>
+
+            <a href="#weeda3" class="voce">
+                ✦ Esplora tutto
+            </a>
+
+        </div>
+
+
+        <!-- HASI -->
+        <div class="categoria">
+
+            <h3>HASI</h3>
+
+            <a href="#hasi1" class="voce">
+                ✦ Novità
+            </a>
+
+            <a href="#hasi2" class="voce">
+                ✦ In evidenza
+            </a>
+
+            <a href="#hasi3" class="voce">
+                ✦ Esplora tutto
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- PIEDE DEL SITO -->
+<footer>
+    ✨ BENVENUTI MAGHETTI ✨
+</footer>
+
+</body>
+</html>
