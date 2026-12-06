@@ -2,1138 +2,704 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090611">
-  <title>Benvenuti Maghetti</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      min-height: 100vh;
-      font-family: Georgia, "Times New Roman", serif;
-      color: #f7edda;
-      background: #090611;
-      overflow-x: hidden;
-    }
-
-    /* VIDEO DI SFONDO */
-
-    .sfondo-video {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: -3;
-    }
-
-    .sfondo-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(8, 5, 17, 0.76);
-      z-index: -2;
-    }
-
-    /* SCHERMATA DI ACCESSO */
-
-    .schermata-accesso {
-      position: fixed;
-      inset: 0;
-      z-index: 2000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background:
-        linear-gradient(rgba(8,5,17,.88), rgba(8,5,17,.96));
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    .schermata-accesso.nascosta {
-      display: none;
-    }
-
-    .riquadro-accesso {
-      width: 100%;
-      max-width: 390px;
-      padding: 35px 24px;
-      text-align: center;
-      border: 2px solid #d6b36e;
-      border-radius: 24px;
-      background: linear-gradient(145deg, #28172d, #100b1b);
-      box-shadow: 0 0 35px rgba(220,174,85,.3);
-      animation: apparizione .5s ease;
-    }
-
-    .lucchetto {
-      font-size: 55px;
-      margin-bottom: 15px;
-      text-shadow: 0 0 18px #e6bd70;
-    }
-
-    .titolo-accesso {
-      color: #f6d98b;
-      font-size: 30px;
-      margin-bottom: 12px;
-      text-shadow: 0 0 15px #d9a83e;
-    }
-
-    .testo-accesso {
-      color: #ead9b5;
-      line-height: 1.6;
-      margin-bottom: 24px;
-    }
-
-    .campo-password {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-      padding: 5px 12px;
-      border: 1px solid #d6b36e;
-      border-radius: 30px;
-      background: rgba(255,255,255,.08);
-    }
-
-    .campo-password input {
-      flex: 1;
-      min-width: 0;
-      padding: 13px 5px;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: white;
-      font-size: 20px;
-      text-align: center;
-      letter-spacing: 5px;
-    }
-
-    .campo-password input::placeholder {
-      color: #b9a98e;
-      font-size: 14px;
-      letter-spacing: 1px;
-    }
-
-    .mostra-password {
-      padding: 8px;
-      border: none;
-      background: transparent;
-      color: #f6d98b;
-      font-size: 20px;
-      cursor: pointer;
-    }
-
-    .pulsante-accesso {
-      width: 100%;
-      margin-top: 20px;
-      padding: 15px;
-      border: 1px solid #e5c27c;
-      border-radius: 30px;
-      background: linear-gradient(135deg, #a20e20, #650614);
-      color: #fff3d4;
-      font-family: inherit;
-      font-size: 19px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      cursor: pointer;
-      box-shadow: 0 0 18px rgba(200,30,45,.4);
-    }
-
-    .errore-password {
-      min-height: 24px;
-      margin-top: 15px;
-      color: #ff7777;
-      font-size: 14px;
-    }
-
-    /* STRUTTURA PRINCIPALE */
-
-    main {
-      width: 100%;
-      max-width: 1050px;
-      margin: auto;
-      padding: 35px 20px 140px;
-      text-align: center;
-    }
-
-    /* TITOLO */
-
-    .titolo {
-      margin: 20px auto 28px;
-      color: #f6d98b;
-      font-size: clamp(32px, 7vw, 58px);
-      letter-spacing: 3px;
-      text-shadow: 0 0 7px #f4d78a,
-                   0 0 17px #d9a83e,
-                   0 0 35px #b98728;
-      animation: luce 3s ease-in-out infinite alternate;
-    }
-
-    @keyframes luce {
-      from {
-        text-shadow: 0 0 6px #f4d78a,
-                     0 0 15px #d9a83e;
-      }
-      to {
-        text-shadow: 0 0 12px #fff0bd,
-                     0 0 27px #e8bd61,
-                     0 0 45px #c38d2d;
-      }
-    }
-
-    /* VIDEO DI BENVENUTO */
-
-    .video-benvenuto {
-      width: 100%;
-      max-width: 650px;
-      margin: 0 auto 30px;
-      border-radius: 20px;
-      border: 2px solid rgba(226,190,112,.65);
-      box-shadow: 0 0 25px rgba(220,174,85,.25);
-      overflow: hidden;
-      background: #000;
-    }
-
-    .video-benvenuto video {
-      display: block;
-      width: 100%;
-      max-height: 390px;
-      object-fit: cover;
-    }
-
-    .sottotitolo {
-      color: #ead9b5;
-      font-size: 19px;
-      line-height: 1.6;
-      margin: 15px auto 30px;
-    }
-
-    /* PULSANTE MENU */
-
-    .pulsante-menu {
-      position: relative;
-      display: block;
-      width: min(280px, 90%);
-      margin: 30px auto;
-      padding: 18px 25px;
-      overflow: hidden;
-      border: 2px solid #e5c27c;
-      border-radius: 50px;
-      background: linear-gradient(135deg, #a20e20, #650614);
-      color: #fff3d4;
-      font-family: inherit;
-      font-size: 23px;
-      font-weight: bold;
-      letter-spacing: 3px;
-      cursor: pointer;
-      box-shadow: 0 0 20px rgba(200,30,45,.5);
-      transition: transform .25s, box-shadow .25s;
-      isolation: isolate;
-    }
-
-    .pulsante-menu:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 30px rgba(255,190,100,.5);
-    }
-
-    .testo-menu {
-      position: relative;
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    .neve {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      overflow: hidden;
-      pointer-events: none;
-      border-radius: inherit;
-    }
-
-    .fiocco {
-      position: absolute;
-      top: -15px;
-      left: var(--x);
-      color: white;
-      font-family: Arial, sans-serif;
-      font-size: var(--size);
-      line-height: 1;
-      opacity: var(--opacity);
-      text-shadow: 0 0 3px white,
-                   0 0 7px rgba(220,245,255,.9);
-      filter: blur(var(--blur));
-      animation: nevicata-reale var(--duration) linear var(--delay) infinite;
-      will-change: transform;
-    }
-
-    @keyframes nevicata-reale {
-      0% {
-        transform: translate3d(0,-15px,0) rotate(0);
-      }
-      25% {
-        transform: translate3d(var(--vento1),25px,0) rotate(90deg);
-      }
-      50% {
-        transform: translate3d(var(--vento2),55px,0) rotate(180deg);
-      }
-      75% {
-        transform: translate3d(var(--vento3),85px,0) rotate(270deg);
-      }
-      100% {
-        transform: translate3d(var(--vento4),125px,0) rotate(360deg);
-      }
-    }
-
-    /* SCHERMATE */
-
-    .schermata {
-      display: none;
-      width: 100%;
-      margin: 30px auto;
-      padding: 25px 20px;
-      border: 1px solid rgba(221,185,112,.45);
-      border-radius: 22px;
-      background: rgba(12,8,22,.88);
-      box-shadow: 0 0 25px rgba(0,0,0,.35);
-      animation: apparizione .4s ease;
-    }
-
-    .schermata.visibile {
-      display: block;
-    }
-
-    @keyframes apparizione {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .titolo-sezione {
-      color: #f0d18a;
-      font-size: clamp(25px,5vw,35px);
-      margin-bottom: 20px;
-      text-shadow: 0 0 12px rgba(231,184,90,.45);
-    }
-
-    .descrizione-intro {
-      color: #e7d9bd;
-      line-height: 1.7;
-      margin-bottom: 22px;
-    }
-
-    /* CATEGORIE */
-
-    .categoria-griglia {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 16px;
-      margin-top: 20px;
-    }
-
-    .categoria {
-      min-height: 110px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 10px;
-      border: 1px solid #cba65e;
-      border-radius: 16px;
-      background: linear-gradient(145deg,rgba(91,48,77,.85),rgba(24,15,37,.95));
-      color: #f5d994;
-      font-size: 24px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      cursor: pointer;
-      transition: .25s;
-    }
-
-    .categoria:hover {
-      transform: translateY(-4px);
-      background: linear-gradient(145deg,#79425e,#30203d);
-      box-shadow: 0 0 18px rgba(229,190,112,.25);
-    }
-
-    /* SEZIONI PRODOTTI */
-
-    .lista-sezioni {
-      display: grid;
-      grid-template-columns: repeat(2,1fr);
-      gap: 15px;
-      margin-top: 20px;
-    }
-
-    .voce-sezione {
-      padding: 19px 12px;
-      border: 1px solid #cba65e;
-      border-radius: 15px;
-      background: rgba(74,42,67,.7);
-      color: #f6dda5;
-      font-family: inherit;
-      font-size: 18px;
-      cursor: pointer;
-      transition: .25s;
-    }
-
-    .voce-sezione:hover {
-      background: rgba(119,70,91,.85);
-      transform: translateY(-3px);
-    }
-
-    /* SCHEDA PRODOTTO */
-
-    .scheda-prodotto {
-      max-width: 780px;
-      margin: auto;
-      text-align: left;
-    }
-
-    .scheda-prodotto h3 {
-      text-align: center;
-      color: #f3d48f;
-      font-size: 28px;
-      margin-bottom: 15px;
-    }
-
-    .descrizione-prodotto {
-      color: #e9dcc3;
-      line-height: 1.8;
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .galleria {
-      display: grid;
-      grid-template-columns: repeat(2,1fr);
-      gap: 13px;
-      margin: 20px 0;
-    }
-
-    .spazio-media {
-      min-height: 180px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 10px;
-      padding: 15px;
-      border: 1px dashed rgba(230,194,123,.65);
-      border-radius: 15px;
-      background: rgba(255,255,255,.035);
-      color: #cbbd9e;
-      text-align: center;
-    }
-
-    .spazio-media .simbolo {
-      font-size: 34px;
-      opacity: .8;
-    }
-
-    .spazio-media span:last-child {
-      font-size: 14px;
-    }
-
-    /* PULSANTI AZIONE */
-
-    .azioni-prodotto {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 25px;
-    }
-
-    .azione {
-      width: 100%;
-      padding: 15px 12px;
-      border: 1px solid #d6b36e;
-      border-radius: 30px;
-      background: linear-gradient(135deg,#7d1731,#431126);
-      color: #fff0cd;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .azione:hover {
-      background: linear-gradient(135deg,#a52b49,#641a37);
-      transform: scale(1.02);
-    }
-
-    /* INDIETRO */
-
-    .indietro {
-      display: inline-block;
-      margin: 22px auto 0;
-      padding: 11px 22px;
-      border: 1px solid rgba(224,192,130,.65);
-      border-radius: 30px;
-      background: rgba(255,255,255,.07);
-      color: #f3dcae;
-      font-family: inherit;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    .indietro:hover {
-      background: rgba(255,255,255,.15);
-    }
-
-    /* FOOTER */
-
-    footer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      z-index: 1000;
-      padding: 16px 10px calc(16px + env(safe-area-inset-bottom));
-      color: #e7d6a8;
-      font-size: 17px;
-      text-align: center;
-      background: rgba(8,6,17,.75);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      text-shadow: 0 0 8px rgba(255,215,130,.5);
-      border-top: 1px solid rgba(214,173,85,.25);
-    }
-
-    /* RESPONSIVE */
-
-    @media (max-width:650px) {
-      main {
-        padding: 20px 13px 145px;
-      }
-
-      .categoria-griglia {
-        grid-template-columns: 1fr;
-      }
-
-      .categoria {
-        min-height: 75px;
-      }
-
-      .lista-sezioni {
-        grid-template-columns: 1fr;
-      }
-
-      .galleria {
-        grid-template-columns: 1fr;
-      }
-
-      .spazio-media {
-        min-height: 160px;
-      }
-
-      .schermata {
-        padding: 22px 14px;
-      }
-
-      footer {
-        font-size: 15px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090611">
+<title>Benvenuti Maghetti</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ min-height:100vh;font-family:Georgia,"Times New Roman",serif;
+ color:#f7edda;background:#090611;overflow-x:hidden
+}
+.sfondo-video{
+ position:fixed;inset:0;width:100%;height:100%;
+ object-fit:cover;z-index:-3
+}
+.sfondo-overlay{
+ position:fixed;inset:0;
+ background:rgba(8,5,17,.76);z-index:-2
+}
+
+/* ACCESSO */
+.schermata-accesso{
+ position:fixed;inset:0;z-index:2000;
+ display:flex;align-items:center;justify-content:center;
+ padding:20px;
+ background:linear-gradient(rgba(8,5,17,.88),rgba(8,5,17,.96));
+ backdrop-filter:blur(12px);
+ -webkit-backdrop-filter:blur(12px)
+}
+.schermata-accesso.nascosta{display:none}
+.riquadro-accesso{
+ width:100%;max-width:390px;padding:35px 24px;
+ text-align:center;border:2px solid #d6b36e;
+ border-radius:24px;
+ background:linear-gradient(145deg,#28172d,#100b1b);
+ box-shadow:0 0 35px rgba(220,174,85,.3);
+ animation:apparizione .5s ease
+}
+.lucchetto{font-size:55px;margin-bottom:15px;text-shadow:0 0 18px #e6bd70}
+.titolo-accesso{
+ color:#f6d98b;font-size:30px;margin-bottom:12px;
+ text-shadow:0 0 15px #d9a83e
+}
+.testo-accesso{color:#ead9b5;line-height:1.6;margin-bottom:24px}
+.campo-password{
+ display:flex;align-items:center;gap:8px;width:100%;
+ padding:5px 12px;border:1px solid #d6b36e;
+ border-radius:30px;background:rgba(255,255,255,.08)
+}
+.campo-password input{
+ flex:1;min-width:0;padding:13px 5px;border:none;
+ outline:none;background:transparent;color:white;
+ font-size:20px;text-align:center;letter-spacing:5px
+}
+.campo-password input::placeholder{
+ color:#b9a98e;font-size:14px;letter-spacing:1px
+}
+.mostra-password{
+ padding:8px;border:none;background:transparent;
+ color:#f6d98b;font-size:20px;cursor:pointer
+}
+.pulsante-accesso{
+ width:100%;margin-top:20px;padding:15px;
+ border:1px solid #e5c27c;border-radius:30px;
+ background:linear-gradient(135deg,#a20e20,#650614);
+ color:#fff3d4;font-family:inherit;font-size:19px;
+ font-weight:bold;letter-spacing:2px;cursor:pointer;
+ box-shadow:0 0 18px rgba(200,30,45,.4)
+}
+.errore-password{min-height:24px;margin-top:15px;color:#ff7777;font-size:14px}
+
+/* PRINCIPALE */
+main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:center}
+.titolo{
+ margin:20px auto 28px;color:#f6d98b;
+ font-size:clamp(32px,7vw,58px);letter-spacing:3px;
+ text-shadow:0 0 7px #f4d78a,0 0 17px #d9a83e,0 0 35px #b98728;
+ animation:luce 3s ease-in-out infinite alternate
+}
+@keyframes luce{
+ from{text-shadow:0 0 6px #f4d78a,0 0 15px #d9a83e}
+ to{text-shadow:0 0 12px #fff0bd,0 0 27px #e8bd61,0 0 45px #c38d2d}
+}
+.video-benvenuto{
+ width:100%;max-width:650px;margin:0 auto 30px;
+ border-radius:20px;border:2px solid rgba(226,190,112,.65);
+ box-shadow:0 0 25px rgba(220,174,85,.25);
+ overflow:hidden;background:#000
+}
+.video-benvenuto video{display:block;width:100%;max-height:390px;object-fit:cover}
+.sottotitolo{color:#ead9b5;font-size:19px;line-height:1.6;margin:15px auto 30px}
+
+/* MENU */
+.pulsante-menu{
+ position:relative;display:block;width:min(280px,90%);
+ margin:30px auto;padding:18px 25px;overflow:hidden;
+ border:2px solid #e5c27c;border-radius:50px;
+ background:linear-gradient(135deg,#a20e20,#650614);
+ color:#fff3d4;font-family:inherit;font-size:23px;
+ font-weight:bold;letter-spacing:3px;cursor:pointer;
+ box-shadow:0 0 20px rgba(200,30,45,.5);
+ transition:transform .25s,box-shadow .25s;isolation:isolate
+}
+.pulsante-menu:hover{transform:scale(1.05);box-shadow:0 0 30px rgba(255,190,100,.5)}
+.testo-menu{position:relative;z-index:4;pointer-events:none}
+.neve{
+ position:absolute;inset:0;z-index:2;overflow:hidden;
+ pointer-events:none;border-radius:inherit
+}
+.fiocco{
+ position:absolute;top:-15px;left:var(--x);color:white;
+ font-family:Arial,sans-serif;font-size:var(--size);
+ line-height:1;opacity:var(--opacity);
+ text-shadow:0 0 3px white,0 0 7px rgba(220,245,255,.9);
+ filter:blur(var(--blur));
+ animation:nevicata-reale var(--duration) linear var(--delay) infinite;
+ will-change:transform
+}
+@keyframes nevicata-reale{
+ 0%{transform:translate3d(0,-15px,0) rotate(0)}
+ 25%{transform:translate3d(var(--vento1),25px,0) rotate(90deg)}
+ 50%{transform:translate3d(var(--vento2),55px,0) rotate(180deg)}
+ 75%{transform:translate3d(var(--vento3),85px,0) rotate(270deg)}
+ 100%{transform:translate3d(var(--vento4),125px,0) rotate(360deg)}
+}
+
+/* SCHERMATE */
+.schermata{
+ display:none;width:100%;margin:30px auto;padding:25px 20px;
+ border:1px solid rgba(221,185,112,.45);border-radius:22px;
+ background:rgba(12,8,22,.88);box-shadow:0 0 25px rgba(0,0,0,.35);
+ animation:apparizione .4s ease
+}
+.schermata.visibile{display:block}
+@keyframes apparizione{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.titolo-sezione{
+ color:#f0d18a;font-size:clamp(25px,5vw,35px);
+ margin-bottom:20px;text-shadow:0 0 12px rgba(231,184,90,.45)
+}
+.descrizione-intro{color:#e7d9bd;line-height:1.7;margin-bottom:22px}
+
+/* CATEGORIE */
+.categoria-griglia{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:16px;margin-top:20px
+}
+.categoria{
+ min-height:110px;display:flex;align-items:center;
+ justify-content:center;padding:20px 10px;
+ border:1px solid #cba65e;border-radius:16px;
+ background:linear-gradient(145deg,rgba(91,48,77,.85),rgba(24,15,37,.95));
+ color:#f5d994;font-size:24px;font-weight:bold;
+ letter-spacing:2px;cursor:pointer;transition:.25s
+}
+.categoria:hover{
+ transform:translateY(-4px);
+ background:linear-gradient(145deg,#79425e,#30203d);
+ box-shadow:0 0 18px rgba(229,190,112,.25)
+}
+
+/* SEZIONI */
+.lista-sezioni{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:15px;margin-top:20px
+}
+.voce-sezione{
+ padding:19px 12px;border:1px solid #cba65e;
+ border-radius:15px;background:rgba(74,42,67,.7);
+ color:#f6dda5;font-family:inherit;font-size:18px;
+ cursor:pointer;transition:.25s
+}
+.voce-sezione:hover{background:rgba(119,70,91,.85);transform:translateY(-3px)}
+
+/* PRODOTTO */
+.scheda-prodotto{max-width:780px;margin:auto;text-align:left}
+.scheda-prodotto h3{
+ text-align:center;color:#f3d48f;font-size:28px;margin-bottom:15px
+}
+.descrizione-prodotto{
+ color:#e9dcc3;line-height:1.8;text-align:center;margin-bottom:22px
+}
+.galleria{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:13px;margin:20px 0
+}
+.spazio-media{
+ min-height:180px;display:flex;align-items:center;
+ justify-content:center;flex-direction:column;gap:10px;
+ padding:15px;border:1px dashed rgba(230,194,123,.65);
+ border-radius:15px;background:rgba(255,255,255,.035);
+ color:#cbbd9e;text-align:center
+}
+.spazio-media .simbolo{font-size:34px;opacity:.8}
+.spazio-media span:last-child{font-size:14px}
+
+/* PULSANTI */
+.azioni-prodotto{display:grid;grid-template-columns:1fr;gap:12px;margin-top:25px}
+.azione{
+ width:100%;padding:15px 12px;border:1px solid #d6b36e;
+ border-radius:30px;background:linear-gradient(135deg,#7d1731,#431126);
+ color:#fff0cd;font-family:inherit;font-size:15px;
+ font-weight:bold;letter-spacing:1px;cursor:pointer;transition:.2s
+}
+.azione:hover{background:linear-gradient(135deg,#a52b49,#641a37);transform:scale(1.02)}
+.indietro{
+ display:inline-block;margin:22px auto 0;padding:11px 22px;
+ border:1px solid rgba(224,192,130,.65);border-radius:30px;
+ background:rgba(255,255,255,.07);color:#f3dcae;
+ font-family:inherit;font-size:15px;cursor:pointer
+}
+.indietro:hover{background:rgba(255,255,255,.15)}
+
+/* FOOTER */
+footer{
+ position:fixed;bottom:0;left:0;width:100%;z-index:1000;
+ padding:16px 10px calc(16px + env(safe-area-inset-bottom));
+ color:#e7d6a8;font-size:17px;text-align:center;
+ background:rgba(8,6,17,.75);backdrop-filter:blur(6px);
+ -webkit-backdrop-filter:blur(6px);
+ text-shadow:0 0 8px rgba(255,215,130,.5);
+ border-top:1px solid rgba(214,173,85,.25)
+}
+
+@media(max-width:650px){
+ main{padding:20px 13px 145px}
+ .categoria-griglia{grid-template-columns:1fr}
+ .categoria{min-height:75px}
+ .lista-sezioni{grid-template-columns:1fr}
+ .galleria{grid-template-columns:1fr}
+ .spazio-media{min-height:160px}
+ .schermata{padding:22px 14px}
+ footer{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  scroll-behavior:auto!important;animation-duration:.01ms!important;
+  animation-iteration-count:1!important;transition-duration:.01ms!important
+ }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- VIDEO DI SFONDO -->
+<video class="sfondo-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+ <source src="VID_20261205_210307_281.mp4" type="video/mp4">
+</video>
+<div class="sfondo-overlay"></div>
 
-  <video class="sfondo-video"
-         autoplay muted loop playsinline
-         preload="auto"
-         aria-hidden="true">
-    <source src="VID_20261205_210307_281.mp4" type="video/mp4">
-  </video>
+<!-- ACCESSO -->
+<div class="schermata-accesso" id="schermataAccesso">
+ <form class="riquadro-accesso" onsubmit="verificaPassword(event)">
+  <div class="lucchetto">🔐</div>
+  <h1 class="titolo-accesso">BENVENUTI MAGHETTI</h1>
+  <p class="testo-accesso">Inserisci il codice di accesso per entrare nel nostro mondo magico ✨</p>
 
-  <div class="sfondo-overlay"></div>
-
-  <!-- SCHERMATA ACCESSO -->
-
-  <div class="schermata-accesso" id="schermataAccesso">
-
-    <form class="riquadro-accesso" onsubmit="verificaPassword(event)">
-
-      <div class="lucchetto">🔐</div>
-
-      <h1 class="titolo-accesso">BENVENUTI MAGHETTI</h1>
-
-      <p class="testo-accesso">
-        Inserisci il codice di accesso per entrare
-        nel nostro mondo magico ✨
-      </p>
-
-      <div class="campo-password">
-
-        <input
-          type="password"
-          id="passwordAccesso"
-          placeholder="Inserisci il codice"
-          inputmode="numeric"
-          autocomplete="off"
-          required
-          aria-label="Codice di accesso">
-
-        <button
-          type="button"
-          class="mostra-password"
-          onclick="mostraPassword()"
-          aria-label="Mostra o nascondi codice">
-          👁️
-        </button>
-
-      </div>
-
-      <button class="pulsante-accesso" type="submit">
-        ✦ ACCEDI ✦
-      </button>
-
-      <p class="errore-password" id="errorePassword" aria-live="polite"></p>
-
-    </form>
-
+  <div class="campo-password">
+   <input type="password" id="passwordAccesso"
+    placeholder="Inserisci il codice" inputmode="numeric"
+    autocomplete="off" required aria-label="Codice di accesso">
+   <button type="button" class="mostra-password"
+    onclick="mostraPassword()" aria-label="Mostra o nascondi codice">👁️</button>
   </div>
 
-  <main>
+  <button class="pulsante-accesso" type="submit">✦ ACCEDI ✦</button>
+  <p class="errore-password" id="errorePassword" aria-live="polite"></p>
+ </form>
+</div>
+
+<main>
+
+ <!-- HOME -->
+ <section id="home">
+  <h1 class="titolo">BENVENUTI MAGHETTI ✨</h1>
+
+  <div class="video-benvenuto">
+   <video autoplay muted loop playsinline controls preload="auto">
+    <source src="VID_20261205_210307_502.mp4" type="video/mp4">
+    Il tuo browser non supporta il video.
+   </video>
+  </div>
+
+  <p class="sottotitolo">
+   Entra nel nostro mondo e scopri tutte le nostre sezioni.
+   <br>Un piccolo universo tutto da esplorare ✨
+  </p>
+
+  <button class="pulsante-menu" id="pulsanteMenu"
+   type="button" aria-expanded="false"
+   aria-controls="schermataCategorie" onclick="apriMenu()">
+   <span class="testo-menu">✦ MENÙ ✦</span>
+   <span class="neve" id="neveMenu" aria-hidden="true"></span>
+  </button>
+ </section>
+
+ <!-- CATEGORIE -->
+ <section class="schermata" id="schermataCategorie">
+  <h2 class="titolo-sezione">IL NOSTRO MENÙ ✨</h2>
+  <p class="descrizione-intro">Scegli una categoria per entrare nella sua schermata.</p>
+
+  <div class="categoria-griglia">
+   <button class="categoria" onclick="apriCategoria('BAIDA')">✧ BAIDA ✧</button>
+   <button class="categoria" onclick="apriCategoria('WEEDA')">✧ WEEDA ✧</button>
+   <button class="categoria" onclick="apriCategoria('HASI')">✧ HASI ✧</button>
+  </div>
+
+  <button class="indietro" onclick="tornaHome()">← TORNA ALLA HOME</button>
+ </section>
+
+ <!-- SEZIONI -->
+ <section class="schermata" id="schermataSezioni">
+  <h2 class="titolo-sezione" id="titoloCategoria"></h2>
+  <p class="descrizione-intro">Scegli una delle sezioni disponibili per visualizzare la scheda.</p>
+  <div class="lista-sezioni" id="listaSezioni"></div>
+  <button class="indietro" onclick="tornaCategorie()">← TORNA ALLE CATEGORIE</button>
+ </section>
+
+ <!-- PRODOTTO -->
+ <section class="schermata" id="schermataProdotto">
+  <div class="scheda-prodotto">
+   <h3 id="titoloProdotto"></h3>
+   <p class="descrizione-prodotto" id="descrizioneProdotto"></p>
+
+   <div class="galleria">
+    <div class="spazio-media">
+     <span class="simbolo">📷</span>
+     <strong>SPAZIO FOTO</strong>
+     <span>Foto in arrivo</span>
+    </div>
+    <div class="spazio-media">
+     <span class="simbolo">🎥</span>
+     <strong>SPAZIO VIDEO</strong>
+     <span>Video in arrivo</span>
+    </div>
+   </div>
+
+   <div class="azioni-prodotto">
+    <button class="azione" onclick="azioneMenu('VISUALIZZA PRODOTTO')">
+     ✦ VISUALIZZA PRODOTTO
+    </button>
+    <button class="azione" onclick="azioneMenu('INFORMAZIONI IN PRIVATO')">
+     ✦ INFORMAZIONI IN PRIVATO
+    </button>
+    <button class="azione" onclick="azioneMenu('ORDINA ORA')">
+     ✦ ORDINA ORA
+    </button>
+   </div>
+  </div>
+
+  <button class="indietro" onclick="tornaSezioni()">← TORNA ALLE SEZIONI</button>
+ </section>
+
+</main>
+
+<footer>✨ Benvenuti nel mondo dei Maghetti ✨</footer>
+
+<script>
+
+/* CONFIGURAZIONE */
+
+const CODICE_ACCESSO = "1234567890";
+
+// Username Telegram del destinatario
+const TELEGRAM_USERNAME = "WizardClubDetail";
+
+let accessoAutorizzato = false;
+let aperturaTelegramInCorso = false;
+
+/* ACCESSO */
+
+function verificaPassword(event){
+ event.preventDefault();
+
+ const campo=document.getElementById("passwordAccesso");
+ const errore=document.getElementById("errorePassword");
+
+ if(campo.value===CODICE_ACCESSO){
+  accessoAutorizzato=true;
+  document.getElementById("schermataAccesso").classList.add("nascosta");
+  campo.value="";
+  errore.textContent="";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  const video=document.querySelector(".video-benvenuto video");
+  if(video) video.play().catch(()=>{});
+
+ }else{
+  errore.textContent="❌ Codice errato. Riprova!";
+  campo.value="";
+  campo.focus();
+ }
+}
+
+function mostraPassword(){
+ const campo=document.getElementById("passwordAccesso");
+ campo.type=campo.type==="password"?"text":"password";
+}
+
+/* BLOCCO AUTOMATICO ALL'USCITA */
+
+function bloccaAccesso(){
+ if(!accessoAutorizzato) return;
+
+ accessoAutorizzato=false;
+
+ schermate.forEach(nome=>{
+  document.getElementById(nome).classList.remove("visibile");
+ });
+
+ document.getElementById("pulsanteMenu").setAttribute("aria-expanded","false");
+
+ categoriaCorrente="";
+ sezioneCorrente=null;
+
+ window.scrollTo(0,0);
+
+ document.getElementById("schermataAccesso").classList.remove("nascosta");
+ document.getElementById("passwordAccesso").value="";
+ document.getElementById("errorePassword").textContent="";
+}
+
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState==="hidden" && !aperturaTelegramInCorso){
+  bloccaAccesso();
+ }
+
+ if(document.visibilityState==="visible"){
+  aperturaTelegramInCorso=false;
+ }
+});
 
-    <!-- HOME -->
+window.addEventListener("pagehide",()=>{
+ if(!aperturaTelegramInCorso) bloccaAccesso();
+});
 
-    <section id="home">
+/* DATI DELLE SEZIONI */
+
+const categorie={
+ BAIDA:[
+  {
+   titolo:"BAIDA – SEZIONE 1",
+   descrizione:"Questa è la prima sezione BAIDA. Qui potrai inserire una descrizione completa, insieme alle fotografie e ai video."
+  }
+ ],
+
+ WEEDA:[
+  {
+   titolo:"WEEDA – SEZIONE 1",
+   descrizione:"Questa è la prima sezione WEEDA. Qui potrai presentare il contenuto con una breve descrizione e aggiungere foto e video."
+  },
+  {
+   titolo:"WEEDA – SEZIONE 2",
+   descrizione:"Questa è la seconda sezione WEEDA. Lo spazio è pronto per la descrizione e per i contenuti multimediali."
+  }
+ ],
 
-      <h1 class="titolo">BENVENUTI MAGHETTI ✨</h1>
+ HASI:[
+  {
+   titolo:"HASI – SEZIONE 1",
+   descrizione:"Questa è la prima sezione HASI. Qui potrai inserire la descrizione e i relativi contenuti."
+  },
+  {
+   titolo:"HASI – SEZIONE 2",
+   descrizione:"Questa è la seconda sezione HASI. Qui potrai aggiungere le informazioni, le fotografie e i video."
+  },
+  {
+   titolo:"HASI – SEZIONE 3",
+   descrizione:"Questa è la terza sezione HASI. Lo spazio è predisposto per la descrizione e la galleria."
+  }
+ ]
+};
 
-      <div class="video-benvenuto">
-        <video autoplay muted loop playsinline controls preload="auto">
-          <source src="VID_20261205_210307_502.mp4" type="video/mp4">
-          Il tuo browser non supporta il video.
-        </video>
-      </div>
+let categoriaCorrente="";
+let sezioneCorrente=null;
 
-      <p class="sottotitolo">
-        Entra nel nostro mondo e scopri tutte le nostre sezioni.
-        <br>
-        Un piccolo universo tutto da esplorare ✨
-      </p>
+const schermate=[
+ "schermataCategorie",
+ "schermataSezioni",
+ "schermataProdotto"
+];
 
-      <button
-        class="pulsante-menu"
-        id="pulsanteMenu"
-        type="button"
-        aria-expanded="false"
-        aria-controls="schermataCategorie"
-        onclick="apriMenu()">
+/* GESTIONE SCHERMATE */
 
-        <span class="testo-menu">✦ MENÙ ✦</span>
-        <span class="neve" id="neveMenu" aria-hidden="true"></span>
+function mostraSchermata(id){
+ if(!accessoAutorizzato) return;
 
-      </button>
+ schermate.forEach(nome=>{
+  document.getElementById(nome).classList.remove("visibile");
+ });
 
-    </section>
+ const schermata=document.getElementById(id);
+ schermata.classList.add("visibile");
 
-    <!-- SCHERMATA CATEGORIE -->
+ setTimeout(()=>{
+  schermata.scrollIntoView({behavior:"smooth",block:"start"});
+ },80);
+}
 
-    <section class="schermata" id="schermataCategorie">
+/* MENU APRI E CHIUDI */
 
-      <h2 class="titolo-sezione">IL NOSTRO MENÙ ✨</h2>
+function apriMenu(){
+ if(!accessoAutorizzato) return;
 
-      <p class="descrizione-intro">
-        Scegli una categoria per entrare nella sua schermata.
-      </p>
+ const menu=document.getElementById("schermataCategorie");
+ const pulsante=document.getElementById("pulsanteMenu");
+ const giaAperto=menu.classList.contains("visibile");
 
-      <div class="categoria-griglia">
+ if(giaAperto){
+  schermate.forEach(nome=>{
+   document.getElementById(nome).classList.remove("visibile");
+  });
 
-        <button class="categoria" onclick="apriCategoria('BAIDA')">
-          ✧ BAIDA ✧
-        </button>
+  pulsante.setAttribute("aria-expanded","false");
+  window.scrollTo({top:0,behavior:"smooth"});
 
-        <button class="categoria" onclick="apriCategoria('WEEDA')">
-          ✧ WEEDA ✧
-        </button>
+ }else{
+  mostraSchermata("schermataCategorie");
+  pulsante.setAttribute("aria-expanded","true");
+ }
+}
 
-        <button class="categoria" onclick="apriCategoria('HASI')">
-          ✧ HASI ✧
-        </button>
+/* APERTURA CATEGORIA */
 
-      </div>
+function apriCategoria(nome){
+ if(!accessoAutorizzato || !categorie[nome]) return;
 
-      <button class="indietro" onclick="tornaHome()">
-        ← TORNA ALLA HOME
-      </button>
+ categoriaCorrente=nome;
 
-    </section>
+ document.getElementById("titoloCategoria").textContent="✧ "+nome+" ✧";
 
-    <!-- SCHERMATA SEZIONI -->
+ const contenitore=document.getElementById("listaSezioni");
+ contenitore.innerHTML="";
 
-    <section class="schermata" id="schermataSezioni">
+ categorie[nome].forEach((sezione,indice)=>{
+  const pulsante=document.createElement("button");
+  pulsante.className="voce-sezione";
+  pulsante.type="button";
+  pulsante.textContent="✦ "+sezione.titolo;
 
-      <h2 class="titolo-sezione" id="titoloCategoria"></h2>
+  pulsante.addEventListener("click",()=>{
+   apriProdotto(indice);
+  });
 
-      <p class="descrizione-intro">
-        Scegli una delle sezioni disponibili per visualizzare la scheda.
-      </p>
+  contenitore.appendChild(pulsante);
+ });
 
-      <div class="lista-sezioni" id="listaSezioni"></div>
+ mostraSchermata("schermataSezioni");
+}
 
-      <button class="indietro" onclick="tornaCategorie()">
-        ← TORNA ALLE CATEGORIE
-      </button>
+/* APERTURA PRODOTTO */
 
-    </section>
+function apriProdotto(indice){
+ if(!accessoAutorizzato) return;
 
-    <!-- SCHERMATA PRODOTTO -->
+ const prodotto=categorie[categoriaCorrente]?.[indice];
+ if(!prodotto) return;
 
-    <section class="schermata" id="schermataProdotto">
+ sezioneCorrente=indice;
 
-      <div class="scheda-prodotto">
+ document.getElementById("titoloProdotto").textContent=prodotto.titolo;
+ document.getElementById("descrizioneProdotto").textContent=prodotto.descrizione;
 
-        <h3 id="titoloProdotto"></h3>
+ mostraSchermata("schermataProdotto");
+}
 
-        <p class="descrizione-prodotto" id="descrizioneProdotto"></p>
+/* NAVIGAZIONE INDIETRO */
 
-        <div class="galleria">
+function tornaHome(){
+ if(!accessoAutorizzato) return;
 
-          <div class="spazio-media">
-            <span class="simbolo">📷</span>
-            <strong>SPAZIO FOTO</strong>
-            <span>Foto in arrivo</span>
-          </div>
+ schermate.forEach(nome=>{
+  document.getElementById(nome).classList.remove("visibile");
+ });
 
-          <div class="spazio-media">
-            <span class="simbolo">🎥</span>
-            <strong>SPAZIO VIDEO</strong>
-            <span>Video in arrivo</span>
-          </div>
+ document.getElementById("pulsanteMenu").setAttribute("aria-expanded","false");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
 
-        </div>
+function tornaCategorie(){
+ if(!accessoAutorizzato) return;
+ mostraSchermata("schermataCategorie");
+}
 
-        <div class="azioni-prodotto">
+function tornaSezioni(){
+ if(!accessoAutorizzato) return;
+ mostraSchermata("schermataSezioni");
+}
 
-          <button class="azione" onclick="azioneMenu('VISUALIZZA PRODOTTO')">
-            ✦ VISUALIZZA PRODOTTO
-          </button>
+/* COLLEGAMENTO TELEGRAM */
 
-          <button class="azione" onclick="azioneMenu('INFORMAZIONI IN PRIVATO')">
-            ✦ INFORMAZIONI IN PRIVATO
-          </button>
+function apriChatTelegram(messaggio){
+ const testo=encodeURIComponent(messaggio);
 
-          <button class="azione" onclick="azioneMenu('ORDINA ORA')">
-            ✦ ORDINA ORA
-          </button>
+ const url="https://t.me/"+TELEGRAM_USERNAME+"?text="+testo;
 
-        </div>
+ // Evita di bloccare la miniapp quando si passa a Telegram
+ aperturaTelegramInCorso=true;
 
-      </div>
+ const nuovaFinestra=window.open(url,"_blank");
 
-      <button class="indietro" onclick="tornaSezioni()">
-        ← TORNA ALLE SEZIONI
-      </button>
+ // Se il browser non consente una nuova finestra,
+ // prova ad aprire Telegram nella stessa finestra.
+ if(!nuovaFinestra){
+  window.location.href=url;
+ }
+}
 
-    </section>
+/* AZIONI DEI PULSANTI */
 
-  </main>
+function azioneMenu(azione){
+ if(!accessoAutorizzato) return;
 
-  <!-- FOOTER -->
+ const prodotto=categorie[categoriaCorrente]?.[sezioneCorrente];
 
-  <footer>
-    ✨ Benvenuti nel mondo dei Maghetti ✨
-  </footer>
+ if(!prodotto) return;
 
-  <script>
+ const nomeCategoria=categoriaCorrente;
+ const nomeProdotto=prodotto.titolo;
 
-    /* =================================
-       CODICE DI ACCESSO
-       ================================= */
+ if(azione==="VISUALIZZA PRODOTTO"){
+  document.getElementById("titoloProdotto").scrollIntoView({
+   behavior:"smooth",
+   block:"start"
+  });
+  return;
+ }
 
-    // CAMBIA QUI IL CODICE OGNI SETTIMANA
+ if(azione==="INFORMAZIONI IN PRIVATO"){
+  const messaggio=
+   "✨ BENVENUTI MAGHETTI ✨\n\n"+
+   "Ciao! Vorrei ricevere informazioni su questo prodotto.\n\n"+
+   "Categoria: "+nomeCategoria+"\n"+
+   "Sezione: "+nomeProdotto+"\n\n"+
+   "Potete darmi maggiori dettagli? Grazie!";
 
-    const CODICE_ACCESSO = "1234567890";
+  apriChatTelegram(messaggio);
+  return;
+ }
 
-    let accessoAutorizzato = false;
+ if(azione==="ORDINA ORA"){
+  const messaggio=
+   "✨ NUOVO ORDINE – BENVENUTI MAGHETTI ✨\n\n"+
+   "Ciao! Vorrei effettuare un ordine.\n\n"+
+   "Categoria: "+nomeCategoria+"\n"+
+   "Prodotto: "+nomeProdotto+"\n"+
+   "Nome cliente: \n"+
+   "Quantità: \n"+
+   "Note aggiuntive: \n\n"+
+   "Grazie!";
 
-    function verificaPassword(event) {
+  apriChatTelegram(messaggio);
+ }
+}
 
-      event.preventDefault();
+/* NEVE NEL PULSANTE MENU */
 
-      const campo = document.getElementById("passwordAccesso");
-      const errore = document.getElementById("errorePassword");
+function creaNeve(){
+ const contenitore=document.getElementById("neveMenu");
+ const numeroFiocchi=140;
+ const simboli=["•","❄","❅"];
 
-      if (campo.value === CODICE_ACCESSO) {
+ for(let i=0;i<numeroFiocchi;i++){
+  const fiocco=document.createElement("span");
+  fiocco.className="fiocco";
 
-        accessoAutorizzato = true;
+  fiocco.textContent=simboli[Math.floor(Math.random()*simboli.length)];
 
-        document.getElementById("schermataAccesso")
-          .classList.add("nascosta");
+  const dimensione=3+Math.random()*10;
+  const durata=2.5+Math.random()*4;
+  const ritardo=-Math.random()*durata;
 
-        campo.value = "";
-        errore.textContent = "";
+  const vento=()=>((Math.random()*30-15).toFixed(1)+"px");
 
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth"
-        });
+  fiocco.style.setProperty("--x",Math.random()*100+"%");
+  fiocco.style.setProperty("--size",dimensione+"px");
+  fiocco.style.setProperty("--duration",durata+"s");
+  fiocco.style.setProperty("--delay",ritardo+"s");
+  fiocco.style.setProperty("--opacity",0.35+Math.random()*0.65);
+  fiocco.style.setProperty("--blur",Math.random()*0.6+"px");
 
-        const video = document.querySelector(".video-benvenuto video");
+  fiocco.style.setProperty("--vento1",vento());
+  fiocco.style.setProperty("--vento2",vento());
+  fiocco.style.setProperty("--vento3",vento());
+  fiocco.style.setProperty("--vento4",vento());
 
-        if (video) {
-          video.play().catch(() => {});
-        }
+  contenitore.appendChild(fiocco);
+ }
+}
 
-      } else {
+/* AVVIO */
 
-        errore.textContent = "❌ Codice errato. Riprova!";
+creaNeve();
 
-        campo.value = "";
-        campo.focus();
-
-      }
-    }
-
-    /* MOSTRA / NASCONDI PASSWORD */
-
-    function mostraPassword() {
-
-      const campo = document.getElementById("passwordAccesso");
-
-      if (campo.type === "password") {
-        campo.type = "text";
-      } else {
-        campo.type = "password";
-      }
-
-    }
-
-    /* BLOCCO AUTOMATICO ALL'USCITA */
-
-    function bloccaAccesso() {
-
-      if (!accessoAutorizzato) return;
-
-      accessoAutorizzato = false;
-
-      // Chiude tutte le schermate aperte
-
-      schermate.forEach(nome => {
-        document.getElementById(nome).classList.remove("visibile");
-      });
-
-      // Ripristina il menu
-
-      document.getElementById("pulsanteMenu")
-        .setAttribute("aria-expanded", "false");
-
-      categoriaCorrente = "";
-      sezioneCorrente = null;
-
-      // Torna alla home
-
-      window.scrollTo(0, 0);
-
-      // Mostra nuovamente il blocco di accesso
-
-      document.getElementById("schermataAccesso")
-        .classList.remove("nascosta");
-
-      document.getElementById("passwordAccesso").value = "";
-      document.getElementById("errorePassword").textContent = "";
-
-    }
-
-    // Quando la miniapp passa in background
-
-    document.addEventListener("visibilitychange", () => {
-
-      if (document.visibilityState === "hidden") {
-        bloccaAccesso();
-      }
-
-    });
-
-    // Quando la pagina viene abbandonata
-
-    window.addEventListener("pagehide", () => {
-      bloccaAccesso();
-    });
-
-    /* =================================
-       DATI DELLE SEZIONI
-       ================================= */
-
-    const categorie = {
-
-      BAIDA: [
-        {
-          titolo: "BAIDA – SEZIONE 1",
-          descrizione: "Questa è la prima sezione BAIDA. Qui potrai inserire una descrizione completa, insieme alle fotografie e ai video."
-        }
-      ],
-
-      WEEDA: [
-        {
-          titolo: "WEEDA – SEZIONE 1",
-          descrizione: "Questa è la prima sezione WEEDA. Qui potrai presentare il contenuto con una breve descrizione e aggiungere foto e video."
-        },
-        {
-          titolo: "WEEDA – SEZIONE 2",
-          descrizione: "Questa è la seconda sezione WEEDA. Lo spazio è pronto per la descrizione e per i contenuti multimediali."
-        }
-      ],
-
-      HASI: [
-        {
-          titolo: "HASI – SEZIONE 1",
-          descrizione: "Questa è la prima sezione HASI. Qui potrai inserire la descrizione e i relativi contenuti."
-        },
-        {
-          titolo: "HASI – SEZIONE 2",
-          descrizione: "Questa è la seconda sezione HASI. Qui potrai aggiungere le informazioni, le fotografie e i video."
-        },
-        {
-          titolo: "HASI – SEZIONE 3",
-          descrizione: "Questa è la terza sezione HASI. Lo spazio è predisposto per la descrizione e la galleria."
-        }
-      ]
-
-    };
-
-    let categoriaCorrente = "";
-    let sezioneCorrente = null;
-
-    /* GESTIONE SCHERMATE */
-
-    const schermate = [
-      "schermataCategorie",
-      "schermataSezioni",
-      "schermataProdotto"
-    ];
-
-    function mostraSchermata(id) {
-
-      if (!accessoAutorizzato) return;
-
-      schermate.forEach(nome => {
-        document.getElementById(nome).classList.remove("visibile");
-      });
-
-      const schermata = document.getElementById(id);
-      schermata.classList.add("visibile");
-
-      setTimeout(() => {
-        schermata.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-      }, 80);
-
-    }
-
-    /* APERTURA E CHIUSURA MENU */
-
-    function apriMenu() {
-
-      if (!accessoAutorizzato) return;
-
-      const menu = document.getElementById("schermataCategorie");
-      const pulsante = document.getElementById("pulsanteMenu");
-
-      const giaAperto = menu.classList.contains("visibile");
-
-      if (giaAperto) {
-
-        schermate.forEach(nome => {
-          document.getElementById(nome).classList.remove("visibile");
-        });
-
-        pulsante.setAttribute("aria-expanded", "false");
-
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth"
-        });
-
-      } else {
-
-        mostraSchermata("schermataCategorie");
-        pulsante.setAttribute("aria-expanded", "true");
-
-      }
-
-    }
-
-    /* APERTURA CATEGORIA */
-
-    function apriCategoria(nome) {
-
-      if (!accessoAutorizzato || !categorie[nome]) return;
-
-      categoriaCorrente = nome;
-
-      document.getElementById("titoloCategoria").textContent =
-        "✧ " + nome + " ✧";
-
-      const contenitore = document.getElementById("listaSezioni");
-
-      contenitore.innerHTML = "";
-
-      categorie[nome].forEach((sezione, indice) => {
-
-        const pulsante = document.createElement("button");
-
-        pulsante.className = "voce-sezione";
-        pulsante.type = "button";
-        pulsante.textContent = "✦ " + sezione.titolo;
-
-        pulsante.addEventListener("click", () => {
-          apriProdotto(indice);
-        });
-
-        contenitore.appendChild(pulsante);
-
-      });
-
-      mostraSchermata("schermataSezioni");
-
-    }
-
-    /* APERTURA SCHEDA PRODOTTO */
-
-    function apriProdotto(indice) {
-
-      if (!accessoAutorizzato) return;
-
-      const prodotto = categorie[categoriaCorrente]?.[indice];
-
-      if (!prodotto) return;
-
-      sezioneCorrente = indice;
-
-      document.getElementById("titoloProdotto").textContent =
-        prodotto.titolo;
-
-      document.getElementById("descrizioneProdotto").textContent =
-        prodotto.descrizione;
-
-      mostraSchermata("schermataProdotto");
-
-    }
-
-    /* NAVIGAZIONE INDIETRO */
-
-    function tornaHome() {
-
-      if (!accessoAutorizzato) return;
-
-      schermate.forEach(nome => {
-        document.getElementById(nome).classList.remove("visibile");
-      });
-
-      document.getElementById("pulsanteMenu")
-        .setAttribute("aria-expanded", "false");
-
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-
-    }
-
-    function tornaCategorie() {
-      if (!accessoAutorizzato) return;
-      mostraSchermata("schermataCategorie");
-    }
-
-    function tornaSezioni() {
-      if (!accessoAutorizzato) return;
-      mostraSchermata("schermataSezioni");
-    }
-
-    /* PULSANTI AZIONE */
-
-    function azioneMenu(azione) {
-
-      if (!accessoAutorizzato) return;
-
-      alert(
-        azione +
-        "\n\nQuesta funzione è predisposta e potrà essere collegata al prodotto, a un contatto privato o al sistema di ordini."
-      );
-
-    }
-
-    /* NEVE NEL PULSANTE MENU */
-
-    function creaNeve() {
-
-      const contenitore = document.getElementById("neveMenu");
-      const numeroFiocchi = 140;
-      const simboli = ["•", "❄", "❅"];
-
-      for (let i = 0; i < numeroFiocchi; i++) {
-
-        const fiocco = document.createElement("span");
-
-        fiocco.className = "fiocco";
-
-        fiocco.textContent =
-          simboli[Math.floor(Math.random() * simboli.length)];
-
-        const dimensione = 3 + Math.random() * 10;
-        const durata = 2.5 + Math.random() * 4;
-        const ritardo = -Math.random() * durata;
-
-        const vento = () =>
-          (Math.random() * 30 - 15).toFixed(1) + "px";
-
-        fiocco.style.setProperty("--x", Math.random() * 100 + "%");
-        fiocco.style.setProperty("--size", dimensione + "px");
-        fiocco.style.setProperty("--duration", durata + "s");
-        fiocco.style.setProperty("--delay", ritardo + "s");
-        fiocco.style.setProperty("--opacity", 0.35 + Math.random() * 0.65);
-        fiocco.style.setProperty("--blur", Math.random() * 0.6 + "px");
-
-        fiocco.style.setProperty("--vento1", vento());
-        fiocco.style.setProperty("--vento2", vento());
-        fiocco.style.setProperty("--vento3", vento());
-        fiocco.style.setProperty("--vento4", vento());
-
-        contenitore.appendChild(fiocco);
-
-      }
-
-    }
-
-    /* AVVIO */
-
-    creaNeve();
-
-  </script>
-
+</script>
 </body>
 </html>
