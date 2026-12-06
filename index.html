@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Benvenuti Maghetti</title>
 
 <style>
@@ -40,7 +41,7 @@ body {
     pointer-events: none;
 }
 
-/* BENVENUTO */
+/* SCHERMATA INIZIALE */
 header {
     min-height: 100vh;
     display: flex;
@@ -55,6 +56,7 @@ header {
     max-width: 1000px;
 }
 
+/* TITOLO ANIMATO */
 h1 {
     font-family: Georgia, serif;
     font-size: clamp(45px, 8vw, 85px);
@@ -68,11 +70,12 @@ h1 {
         text-shadow: 0 0 10px gold;
     }
     to {
-        text-shadow: 0 0 35px orange, 0 0 60px gold;
+        text-shadow: 0 0 35px orange,
+                     0 0 60px gold;
     }
 }
 
-/* VIDEO BENVENUTO */
+/* VIDEO DI BENVENUTO */
 .maghetto {
     width: 100%;
     max-width: 650px;
@@ -87,33 +90,79 @@ h1 {
 .maghetto video {
     width: 100%;
     display: block;
+    object-fit: cover;
 }
 
 @keyframes galleggia {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
 }
 
-/* PULSANTE MENU */
+/* PULSANTE ROSSO CON NEVE */
 .btn {
+    position: relative;
     display: inline-block;
     margin-top: 35px;
-    padding: 17px 50px;
-    background: linear-gradient(135deg, #ffe49b, #d69a36);
-    color: #17111c;
-    text-decoration: none;
+    padding: 18px 55px;
+    background: linear-gradient(135deg, #ff3030, #a00000);
+    color: white;
     font-weight: bold;
-    font-size: 20px;
+    font-size: 21px;
     border-radius: 50px;
     cursor: pointer;
-    border: none;
+    border: 2px solid #ff7777;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: 0 0 25px #ff000099;
     transition: .3s;
-    box-shadow: 0 0 20px #d69a3666;
 }
 
 .btn:hover {
-    transform: scale(1.1);
-    box-shadow: 0 0 35px gold;
+    transform: scale(1.08);
+    box-shadow: 0 0 35px red;
+}
+
+/* NEVE NEL PULSANTE */
+.btn::before {
+    content: "❄  ❅  ❄  ❆  ❄  ❅";
+    position: absolute;
+    top: -30px;
+    left: 0;
+    width: 100%;
+    color: white;
+    font-size: 13px;
+    letter-spacing: 8px;
+    white-space: nowrap;
+    z-index: -1;
+    animation: nevicata 3s linear infinite;
+    pointer-events: none;
+}
+
+.btn::after {
+    content: "❅  ❄  ❆  ❅  ❄";
+    position: absolute;
+    top: -40px;
+    left: 15px;
+    width: 100%;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 12px;
+    z-index: -1;
+    animation: nevicata 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes nevicata {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(100px);
+    }
 }
 
 /* MENU A COMPARSA */
@@ -141,6 +190,7 @@ h1 {
     }
 }
 
+/* TITOLO MENU */
 h2 {
     text-align: center;
     font-family: Georgia, serif;
@@ -150,13 +200,14 @@ h2 {
     animation: luce 3s infinite alternate;
 }
 
-/* CATEGORIE */
+/* TRE CATEGORIE */
 .sezioni {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
 }
 
+/* RIQUADRI */
 .categoria {
     background: rgba(15, 12, 30, .9);
     border: 1px solid #d6a64d;
@@ -189,7 +240,6 @@ h3 {
     border-radius: 13px;
     background: rgba(255,255,255,.08);
     color: white;
-    text-decoration: none;
     border: 1px solid #ffffff30;
     transition: .3s;
     cursor: pointer;
@@ -201,7 +251,7 @@ h3 {
     color: black;
 }
 
-/* SOTTOSEZIONI A COMPARSA */
+/* SOTTOSEZIONI */
 .sotto-menu {
     display: none;
     margin-top: 12px;
@@ -216,31 +266,13 @@ h3 {
 }
 
 .sotto-menu p {
-    padding: 10px;
+    padding: 12px;
     border-bottom: 1px solid #ffffff25;
     color: #f6cb68;
 }
 
 .sotto-menu p:last-child {
     border-bottom: none;
-}
-
-/* CHIUDI MENU */
-.chiudi {
-    display: block;
-    margin: 35px auto 0;
-    padding: 13px 30px;
-    background: transparent;
-    border: 1px solid #f6cb68;
-    color: #f6cb68;
-    border-radius: 30px;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-.chiudi:hover {
-    background: #d69a36;
-    color: black;
 }
 
 /* FOOTER */
@@ -259,6 +291,10 @@ footer {
     header {
         padding: 30px 18px;
     }
+
+    .categoria {
+        padding: 25px;
+    }
 }
 </style>
 </head>
@@ -266,14 +302,24 @@ footer {
 <body>
 
 <!-- VIDEO DI SFONDO -->
-<video class="bg-video" autoplay muted loop playsinline>
-    <source src="VID_20261205_210307_281.mp4" type="video/mp4">
+<video class="bg-video"
+       autoplay
+       muted
+       loop
+       playsinline>
+
+    <source
+        src="VID_20261205_210307_281.mp4"
+        type="video/mp4">
+
 </video>
 
 <div class="overlay"></div>
 
-<!-- BENVENUTO -->
+
+<!-- SCHERMATA BENVENUTO -->
 <header>
+
     <div class="hero">
 
         <h1>
@@ -281,22 +327,44 @@ footer {
             MAGHETTI ✨
         </h1>
 
-        <!-- VIDEO DI BENVENUTO -->
+        <!-- VIDEO DI BENVENUTO SEMPRE IN LOOP -->
         <div class="maghetto">
-            <video autoplay muted loop playsinline controls>
-                <source src="VID_20261205_210307_502.mp4" type="video/mp4">
+
+            <video
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto">
+
+                <source
+                    src="VID_20261205_210307_502.mp4"
+                    type="video/mp4">
+
+                Il browser non supporta questo video.
+
             </video>
+
         </div>
 
-        <!-- PULSANTE APERTURA MENU -->
-        <button class="btn" onclick="apriMenu()">
+        <!-- PULSANTE APRI / CHIUDI -->
+        <button
+            class="btn"
+            onclick="apriMenu()"
+            aria-expanded="false"
+            aria-controls="menu"
+            id="pulsanteMenu">
+
             ✦ MENÙ ✦
+
         </button>
 
     </div>
+
 </header>
 
-<!-- MENU NASCOSTO FINO AL CLICK -->
+
+<!-- MENU PRINCIPALE -->
 <main id="menu">
 
     <h2>IL MENÙ DEI MAGHETTI</h2>
@@ -305,10 +373,15 @@ footer {
 
         <!-- BAIDA -->
         <div class="categoria">
+
             <h3>BAIDA</h3>
 
-            <button class="voce" onclick="apriSotto('baida')">
-                ✦ Apri BAIDA +
+            <button class="voce"
+                    onclick="apriSotto('baida', this)"
+                    aria-expanded="false">
+
+                ✦ BAIDA +
+
             </button>
 
             <div class="sotto-menu" id="baida">
@@ -316,14 +389,21 @@ footer {
                 <p>In evidenza</p>
                 <p>Esplora tutto</p>
             </div>
+
         </div>
+
 
         <!-- WEEDA -->
         <div class="categoria">
+
             <h3>WEEDA</h3>
 
-            <button class="voce" onclick="apriSotto('weeda')">
-                ✦ Apri WEEDA +
+            <button class="voce"
+                    onclick="apriSotto('weeda', this)"
+                    aria-expanded="false">
+
+                ✦ WEEDA +
+
             </button>
 
             <div class="sotto-menu" id="weeda">
@@ -331,14 +411,21 @@ footer {
                 <p>In evidenza</p>
                 <p>Esplora tutto</p>
             </div>
+
         </div>
+
 
         <!-- HASI -->
         <div class="categoria">
+
             <h3>HASI</h3>
 
-            <button class="voce" onclick="apriSotto('hasi')">
-                ✦ Apri HASI +
+            <button class="voce"
+                    onclick="apriSotto('hasi', this)"
+                    aria-expanded="false">
+
+                ✦ HASI +
+
             </button>
 
             <div class="sotto-menu" id="hasi">
@@ -346,69 +433,95 @@ footer {
                 <p>In evidenza</p>
                 <p>Esplora tutto</p>
             </div>
+
         </div>
 
     </div>
 
-    <button class="chiudi" onclick="chiudiMenu()">
-        ✕ CHIUDI MENÙ
-    </button>
-
 </main>
+
 
 <footer>
     ✨ BENVENUTI MAGHETTI ✨
 </footer>
 
+
 <script>
 
-/* APERTURA MENU PRINCIPALE */
+/* STATO MENU */
+let menuAperto = false;
+
+/* APRI E CHIUDI CON LO STESSO PULSANTE */
 function apriMenu() {
+
     const menu = document.getElementById("menu");
+    const pulsante = document.getElementById("pulsanteMenu");
 
-    menu.classList.add("aperto");
+    if (!menuAperto) {
 
-    setTimeout(() => {
-        menu.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-    }, 100);
-}
+        menu.classList.add("aperto");
+        menuAperto = true;
 
-/* CHIUSURA MENU */
-function chiudiMenu() {
-    const menu = document.getElementById("menu");
+        pulsante.setAttribute("aria-expanded", "true");
 
-    menu.classList.remove("aperto");
+        setTimeout(() => {
+            menu.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }, 100);
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    } else {
 
-    chiudiSotto();
-}
-
-/* APERTURA SOTTOSEZIONI */
-function apriSotto(id) {
-    const selezionato = document.getElementById(id);
-    const eraAperto = selezionato.classList.contains("aperto");
-
-    document.querySelectorAll(".sotto-menu").forEach(menu => {
         menu.classList.remove("aperto");
-    });
+        menuAperto = false;
 
-    if (!eraAperto) {
-        selezionato.classList.add("aperto");
+        pulsante.setAttribute("aria-expanded", "false");
+
+        chiudiSotto();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
     }
 }
 
+
+/* APERTURA SOTTOSEZIONI */
+function apriSotto(id, pulsante) {
+
+    const selezionato = document.getElementById(id);
+    const eraAperto = selezionato.classList.contains("aperto");
+
+    chiudiSotto();
+
+    if (!eraAperto) {
+        selezionato.classList.add("aperto");
+        pulsante.setAttribute("aria-expanded", "true");
+        pulsante.textContent = "✦ CHIUDI −";
+    }
+
+}
+
+
 /* CHIUSURA SOTTOSEZIONI */
 function chiudiSotto() {
+
     document.querySelectorAll(".sotto-menu").forEach(menu => {
         menu.classList.remove("aperto");
     });
+
+    document.querySelectorAll(".categoria .voce").forEach(pulsante => {
+        pulsante.setAttribute("aria-expanded", "false");
+
+        const nome = pulsante.closest(".categoria")
+            .querySelector("h3").textContent;
+
+        pulsante.textContent = "✦ " + nome + " +";
+    });
+
 }
 
 </script>
