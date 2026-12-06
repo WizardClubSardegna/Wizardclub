@@ -1,805 +1,341 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Benvenuti — Wizard Club Sardinia</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    :root {
-      --green-deep: #072617;
-      --green-mid: #0e472b;
-      --card-top: rgba(16, 59, 37, 0.68);
-      --card-bottom: rgba(8, 30, 19, 0.78);
-      --card-inner: rgba(13, 46, 29, 0.88);
-      --slot-bg: rgba(7, 25, 16, 0.85);
-      --gold: #ffd166;
-      --gold-bright: #fff0a8;
-      --gold-deep: #9c660c;
-      --xmas-red: #e63946;
-      --text: #f9fffb;
-      --muted: #d6f0e1;
-      --border: rgba(255, 224, 130, 0.58);
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Benvenuti Maghetti</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+    background: #100e1c;
+    overflow-x: hidden;
+}
+
+/* SECONDO VIDEO COME SFONDO */
+.bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -3;
+    filter: brightness(35%);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 5, 20, 0.50);
+    z-index: -2;
+}
+
+/* SCHERMATA INIZIALE */
+header {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.hero {
+    width: 100%;
+    max-width: 1000px;
+}
+
+/* TITOLO */
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(45px, 8vw, 85px);
+    color: #f6cb68;
+    margin-bottom: 30px;
+    animation: luce 3s infinite alternate;
+}
+
+@keyframes luce {
+    from {
+        text-shadow: 0 0 10px gold;
+    }
+    to {
+        text-shadow: 0 0 35px orange,
+                     0 0 60px gold;
+    }
+}
+
+/* VIDEO MAGHETTO */
+.maghetto {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    border-radius: 25px;
+    overflow: hidden;
+    border: 2px solid #f6cb68;
+    box-shadow: 0 0 35px #d69a36;
+    animation: galleggia 4s infinite ease-in-out;
+}
+
+.maghetto video {
+    width: 100%;
+    display: block;
+}
+
+@keyframes galleggia {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* PULSANTE MENU */
+.btn {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 17px 50px;
+    background: linear-gradient(135deg, #ffe49b, #d69a36);
+    color: #17111c;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 20px;
+    border-radius: 50px;
+    transition: 0.3s;
+    box-shadow: 0 0 20px #d69a3666;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px gold;
+}
+
+/* MENU PRINCIPALE */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 70px 20px;
+}
+
+h2 {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 45px);
+    margin-bottom: 45px;
+    color: #f6cb68;
+    animation: luce 3s infinite alternate;
+}
+
+/* TRE SEZIONI */
+.sezioni {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* RIQUADRI */
+.categoria {
+    background: rgba(15, 12, 30, 0.88);
+    border: 1px solid #d6a64d;
+    border-radius: 22px;
+    padding: 28px 20px;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 35px #0006;
+    transition: 0.3s;
+}
+
+.categoria:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 30px #d69a36;
+}
+
+h3 {
+    color: #f6cb68;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin-bottom: 22px;
+}
+
+/* SOTTOSEZIONI */
+.voce {
+    display: block;
+    padding: 16px;
+    margin-top: 13px;
+    border-radius: 13px;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    text-decoration: none;
+    border: 1px solid #ffffff30;
+    transition: 0.3s;
+}
+
+.voce:hover {
+    background: #d69a36;
+    color: black;
+    transform: scale(1.04);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #e0c88f;
+    background: rgba(0,0,0,0.4);
+}
+
+/* SMARTPHONE */
+@media(max-width: 750px) {
+    .sezioni {
+        grid-template-columns: 1fr;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    header {
+        padding: 30px 18px;
     }
 
-    html {
-      scroll-behavior: smooth;
+    .categoria {
+        padding: 25px;
     }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green-deep) 100%);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 24px 14px 120px;
-      position: relative;
-      overflow-x: hidden;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    /* 1. VIDEO DI SFONDO */
-    .bg-video-wrap {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .bg-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: brightness(0.75) saturate(1.15);
-    }
-
-    .bg-video-scrim {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 8%, rgba(255, 224, 130, 0.14), transparent 46%),
-        linear-gradient(180deg, rgba(7, 38, 23, 0.32) 0%, rgba(5, 22, 14, 0.55) 100%);
-    }
-
-    /* NEVE */
-    .snow-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 5;
-      overflow: hidden;
-    }
-
-    .snowflake {
-      position: absolute;
-      top: -16px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #ffffff 35%, rgba(255, 255, 255, 0.15) 100%);
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
-      animation: snowFall linear infinite;
-    }
-
-    .snowflake.s1  { left: 6%;  width: 7px; height: 7px; animation-duration: 7.5s; animation-delay: 0s; }
-    .snowflake.s2  { left: 15%; width: 5px; height: 5px; animation-duration: 10s;  animation-delay: -2s; }
-    .snowflake.s3  { left: 24%; width: 8px; height: 8px; animation-duration: 8.5s; animation-delay: -5s; }
-    .snowflake.s4  { left: 34%; width: 4px; height: 4px; animation-duration: 11s;  animation-delay: -1s; }
-    .snowflake.s5  { left: 43%; width: 7px; height: 7px; animation-duration: 8s;   animation-delay: -6s; }
-    .snowflake.s6  { left: 53%; width: 5px; height: 5px; animation-duration: 9.5s; animation-delay: -3s; }
-    .snowflake.s7  { left: 62%; width: 8px; height: 8px; animation-duration: 8.2s; animation-delay: -4s; }
-    .snowflake.s8  { left: 72%; width: 5px; height: 5px; animation-duration: 10.5s; animation-delay: -7s; }
-    .snowflake.s9  { left: 81%; width: 7px; height: 7px; animation-duration: 7.8s; animation-delay: -2.5s; }
-    .snowflake.s10 { left: 90%; width: 6px; height: 6px; animation-duration: 9.2s; animation-delay: -5.5s; }
-
-    @keyframes snowFall {
-      0% { transform: translate3d(0, -12px, 0); opacity: 0; }
-      12% { opacity: 0.95; }
-      88% { opacity: 0.85; }
-      100% { transform: translate3d(20px, 105vh, 0); opacity: 0; }
-    }
-
-    /* ALBERELLO IN BASSO A DESTRA */
-    .xmas-tree-corner {
-      position: fixed;
-      right: 10px;
-      bottom: 8px;
-      width: 78px;
-      height: 102px;
-      pointer-events: none;
-      z-index: 4;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
-    }
-
-    .tree-star {
-      width: 14px;
-      height: 14px;
-      background: var(--gold-bright);
-      clip-path: polygon(50% 0%, 62% 36%, 100% 38%, 69% 60%, 80% 98%, 50% 75%, 20% 98%, 31% 60%, 0% 38%, 38% 36%);
-      box-shadow: 0 0 12px #ffd166;
-      margin-bottom: 2px;
-      z-index: 3;
-      animation: starPulse 1.6s ease-in-out infinite alternate;
-    }
-
-    @keyframes starPulse {
-      0% { transform: scale(0.92) rotate(-6deg); }
-      100% { transform: scale(1.15) rotate(6deg); }
-    }
-
-    .tree-tier {
-      position: relative;
-      width: 0;
-      height: 0;
-      border-left: solid transparent;
-      border-right: solid transparent;
-      border-bottom: solid #15803d;
-    }
-
-    .tree-tier.t1 {
-      border-left-width: 20px;
-      border-right-width: 20px;
-      border-bottom-width: 24px;
-      border-bottom-color: #16a34a;
-      z-index: 2;
-    }
-
-    .tree-tier.t2 {
-      border-left-width: 30px;
-      border-right-width: 30px;
-      border-bottom-width: 30px;
-      border-bottom-color: #15803d;
-      margin-top: -10px;
-      z-index: 1;
-    }
-
-    .tree-tier.t3 {
-      border-left-width: 40px;
-      border-right-width: 40px;
-      border-bottom-width: 34px;
-      border-bottom-color: #166534;
-      margin-top: -12px;
-    }
-
-    .tree-light {
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      animation: treeBlink 1.3s ease-in-out infinite alternate;
-    }
-
-    .tree-light.l1 { top: 12px; left: -5px; background: #ff5964; box-shadow: 0 0 8px #ff5964; }
-    .tree-light.l2 { top: 18px; left: 5px;  background: #ffe066; box-shadow: 0 0 8px #ffe066; animation-delay: 0.4s; }
-    .tree-light.l3 { top: 16px; left: -14px; background: #70d6ff; box-shadow: 0 0 8px #70d6ff; animation-delay: 0.8s; }
-    .tree-light.l4 { top: 21px; left: 12px; background: #ff9f1c; box-shadow: 0 0 8px #ff9f1c; animation-delay: 0.2s; }
-    .tree-light.l5 { top: 20px; left: -22px; background: #ffe066; box-shadow: 0 0 8px #ffe066; animation-delay: 0.6s; }
-    .tree-light.l6 { top: 23px; left: 18px; background: #ff5964; box-shadow: 0 0 8px #ff5964; animation-delay: 1s; }
-
-    .tree-trunk {
-      width: 14px;
-      height: 10px;
-      background: #5c2d16;
-      border-radius: 0 0 3px 3px;
-    }
-
-    @keyframes treeBlink {
-      0% { opacity: 0.45; transform: scale(0.85); }
-      100% { opacity: 1; transform: scale(1.25); }
-    }
-
-    /* CONTENITORE PRINCIPALE */
-    .container {
-      position: relative;
-      z-index: 2;
-      max-width: 480px;
-      margin: 0 auto;
-    }
-
-    .main-page {
-      position: relative;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(255, 240, 168, 0.14), transparent 55%),
-        linear-gradient(180deg, var(--card-top) 0%, var(--card-bottom) 100%);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border: 1.5px solid var(--border);
-      border-radius: 26px;
-      padding: 28px 16px 32px;
-      box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.72),
-        0 0 34px rgba(34, 197, 94, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24);
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .xmas-lights {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      margin: -10px 4px 14px;
-      padding: 0 6px;
-    }
-
-    .bulb {
-      width: 9px;
-      height: 12px;
-      border-radius: 50% 50% 55% 55%;
-      animation: twinkle 1.6s ease-in-out infinite alternate;
-    }
-
-    .bulb.gold  { background: #ffe07d; box-shadow: 0 0 10px #ffd166, 0 0 18px rgba(255, 209, 102, 0.8); }
-    .bulb.red   { background: #ff5c6c; box-shadow: 0 0 10px #ff3b4e, 0 0 18px rgba(255, 59, 78, 0.8); animation-delay: 0.45s; }
-    .bulb.blue  { background: #7dd3fc; box-shadow: 0 0 10px #38bdf8, 0 0 18px rgba(56, 189, 248, 0.8); animation-delay: 0.9s; }
-    .bulb.amber { background: #fdba74; box-shadow: 0 0 10px #fb923c, 0 0 18px rgba(251, 146, 60, 0.8); animation-delay: 1.3s; }
-
-    @keyframes twinkle {
-      0% { opacity: 0.5; transform: scale(0.9); }
-      100% { opacity: 1; transform: scale(1.15); }
-    }
-
-    .welcome-relief {
-      font-family: "Georgia", "Times New Roman", serif;
-      font-size: 2.5rem;
-      font-weight: 900;
-      letter-spacing: 1px;
-      color: var(--gold-bright);
-      margin-bottom: 18px;
-      text-shadow:
-        0 2px 0 var(--gold-deep),
-        0 5px 0 #072617,
-        0 10px 26px rgba(255, 209, 102, 0.52);
-      animation: welcomePop 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @keyframes welcomePop {
-      0% { opacity: 0; transform: translateY(-14px) scale(0.92); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    /* 2. VIDEO COPERTINA / MEDAGLIONE CENTRALE */
-    .wizard-stage {
-      position: relative;
-      width: 248px;
-      height: 248px;
-      margin: 0 auto 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .arcane-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 2.5px dashed rgba(255, 240, 168, 0.85);
-      box-shadow:
-        0 0 26px rgba(255, 209, 102, 0.45),
-        inset 0 0 16px rgba(74, 222, 128, 0.25);
-      animation: spinRing 16s linear infinite;
-      pointer-events: none;
-    }
-
-    .arcane-glow {
-      position: absolute;
-      inset: 6px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 240, 168, 0.32), rgba(34, 197, 94, 0.2), transparent 72%);
-      animation: pulseGlow 3.2s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    .wizard-box {
-      position: relative;
-      z-index: 2;
-      width: 228px;
-      height: 228px;
-      border-radius: 50%;
-      padding: 5px;
-      background: linear-gradient(145deg, #fff0a8, #16a34a 52%, #e63946);
-      border: 2px solid var(--gold-bright);
-      box-shadow:
-        0 0 34px rgba(255, 209, 102, 0.38),
-        inset 0 0 18px rgba(0, 0, 0, 0.65);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .wizard-box video,
-    .wizard-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
-    }
-
-    @keyframes spinRing {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(0.97); opacity: 0.78; }
-      50% { transform: scale(1.06); opacity: 1; }
-    }
-
-    .wizard-fallback {
-      color: var(--muted);
-      font-size: 0.76rem;
-      padding: 14px;
-      line-height: 1.4;
-      display: none;
-    }
-
-    .scroll-hint {
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.45;
-      margin-bottom: 22px;
-    }
-
-    .yellow-menu-btn {
-      width: 100%;
-      padding: 15px 18px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 14px;
-      background: linear-gradient(180deg, #ffea9f 0%, #f0a824 100%);
-      color: #072617;
-      font-size: 1.06rem;
-      font-weight: 900;
-      letter-spacing: 0.3px;
-      cursor: pointer;
-      box-shadow:
-        0 5px 0 #8a5306,
-        0 12px 24px rgba(255, 209, 102, 0.35);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-
-    .yellow-menu-btn:active {
-      transform: translateY(3px);
-      box-shadow:
-        0 2px 0 #8a5306,
-        0 6px 14px rgba(255, 209, 102, 0.25);
-    }
-
-    .menu-panel {
-      display: none;
-      margin-top: 20px;
-      text-align: left;
-      background: rgba(6, 28, 17, 0.88);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.45);
-    }
-
-    .menu-panel.open {
-      display: block;
-    }
-
-    .section-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .sec-tab {
-      padding: 10px 6px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 224, 130, 0.32);
-      background: var(--card-inner);
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.14s ease;
-    }
-
-    .sec-tab.active {
-      background: linear-gradient(180deg, #16a34a 0%, #14532d 100%);
-      border-color: var(--gold-bright);
-      color: var(--gold-bright);
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.45);
-    }
-
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      padding: 0 2px;
-    }
-
-    .section-heading h2 {
-      color: var(--gold-bright);
-      font-size: 1.12rem;
-    }
-
-    .section-heading span {
-      color: #86efac;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .products-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .product-card {
-      background: linear-gradient(180deg, rgba(19, 66, 43, 0.9) 0%, rgba(11, 41, 26, 0.94) 100%);
-      border: 1px solid rgba(255, 224, 130, 0.34);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-    }
-
-    .media-box {
-      width: 100%;
-      height: 185px;
-      background: var(--slot-bg);
-      border-bottom: 1px solid rgba(255, 224, 130, 0.24);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .media-box img,
-    .media-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .media-placeholder {
-      text-align: center;
-      padding: 16px 12px;
-      color: var(--muted);
-      font-size: 0.82rem;
-      line-height: 1.4;
-    }
-
-    .media-placeholder .slot-tag {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 224, 130, 0.35);
-      color: var(--gold-bright);
-      font-size: 0.72rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .product-body {
-      padding: 13px;
-    }
-
-    .product-title {
-      color: var(--gold-bright);
-      font-size: 1rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .product-desc {
-      color: var(--text);
-      font-size: 0.88rem;
-      line-height: 1.5;
-      margin-bottom: 12px;
-    }
-
-    .select-btn {
-      width: 100%;
-      padding: 10px 12px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(180deg, #ffe699, #e59f1c);
-      color: #072617;
-      font-size: 0.86rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #8a5306;
-    }
-
-    .select-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #8a5306;
-    }
-  </style>
+}
+</style>
 </head>
+
 <body>
-  <!-- VIDEO 1: SFONDO -->
-  <div class="bg-video-wrap" aria-hidden="true">
-    <video
-      id="bg-video"
-      class="bg-video"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
-    >
-      <source src="kling_20261205_VIDEO_6usa_il_ma_5432_0.mp4" type="video/mp4" />
-      <source src="sfondo_natale.mp4" type="video/mp4" />
-    </video>
-  </div>
-  <div class="bg-video-scrim" aria-hidden="true"></div>
 
-  <!-- NEVE -->
-  <div class="snow-layer" aria-hidden="true">
-    <span class="snowflake s1"></span>
-    <span class="snowflake s2"></span>
-    <span class="snowflake s3"></span>
-    <span class="snowflake s4"></span>
-    <span class="snowflake s5"></span>
-    <span class="snowflake s6"></span>
-    <span class="snowflake s7"></span>
-    <span class="snowflake s8"></span>
-    <span class="snowflake s9"></span>
-    <span class="snowflake s10"></span>
-  </div>
+<!-- VIDEO 2: SFONDO DI TUTTO IL SITO -->
+<video class="bg-video"
+       autoplay
+       muted
+       loop
+       playsinline>
 
-  <!-- ALBERELLO -->
-  <div class="xmas-tree-corner" aria-hidden="true">
-    <span class="tree-star"></span>
-    <div class="tree-tier t1">
-      <span class="tree-light l1"></span>
-      <span class="tree-light l2"></span>
-    </div>
-    <div class="tree-tier t2">
-      <span class="tree-light l3"></span>
-      <span class="tree-light l4"></span>
-    </div>
-    <div class="tree-tier t3">
-      <span class="tree-light l5"></span>
-      <span class="tree-light l6"></span>
-    </div>
-    <div class="tree-trunk"></div>
-  </div>
+    <source src="sfondo.mp4" type="video/mp4">
 
-  <!-- CONTENUTO PRINCIPALE -->
-  <div class="container">
-    <main class="main-page">
-      <div class="xmas-lights" aria-hidden="true">
-        <span class="bulb red"></span>
-        <span class="bulb gold"></span>
-        <span class="bulb blue"></span>
-        <span class="bulb amber"></span>
-        <span class="bulb red"></span>
-        <span class="bulb gold"></span>
-        <span class="bulb blue"></span>
-        <span class="bulb amber"></span>
-        <span class="bulb red"></span>
-        <span class="bulb gold"></span>
-      </div>
+</video>
 
-      <h1 class="welcome-relief">Benvenuti</h1>
+<div class="overlay"></div>
 
-      <!-- VIDEO 2: COPERTINA / MEDAGLIONE -->
-      <div class="wizard-stage">
-        <div class="arcane-ring"></div>
-        <div class="arcane-glow"></div>
-        <div class="wizard-box" id="wizard-box" title="Tocca per riavviare il video di copertina">
-          <video
-            id="cover-video"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="auto"
-          >
-            <source src="kling_20261205_VIDEO_Image1Usa__5248_0.mp4" type="video/mp4" />
-            <source src="video_1.mp4" type="video/mp4" />
-          </video>
-          <div id="cover-fallback" class="wizard-fallback">
-            Video di copertina non trovato su GitHub. Controlla nome file e cartella.
-          </div>
-        </div>
-      </div>
 
-      <p class="scroll-hint">Scorri verso il basso e premi il pulsante giallo per aprire il menù</p>
+<!-- SCHERMATA BENVENUTO -->
+<header>
 
-      <button class="yellow-menu-btn" id="open-menu-btn" type="button">
-        il menù
-      </button>
+    <div class="hero">
 
-      <section class="menu-panel" id="menu-panel" aria-label="Menù sezioni">
-        <div class="section-tabs" id="section-tabs"></div>
+        <h1>
+            BENVENUTI<br>
+            MAGHETTI ✨
+        </h1>
 
-        <div class="section-heading">
-          <h2 id="section-title">BAIDA</h2>
-          <span id="section-count">5 schede</span>
-        </div>
+        <!-- VIDEO 1: MAGHETTO -->
+        <div class="maghetto">
 
-        <div class="products-list" id="products-list"></div>
-      </section>
-    </main>
-  </div>
+            <video autoplay muted loop playsinline controls>
 
-  <script>
-    (function () {
-      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-      if (tg) {
-        try {
-          tg.ready();
-          tg.expand();
-        } catch (_) {}
-      }
+                <source src="maghetto.mp4"
+                        type="video/mp4">
 
-      // Percorso del video di copertina da usare anche dentro le schede (se vuoi)
-      const COVER_VIDEO_SRC = "kling_20261205_VIDEO_Image1Usa__5248_0.mp4";
+                Il browser non supporta questo video.
 
-      // Se vuoi che tutte le schede usino il video di copertina, imposta USE_COVER_VIDEO_IN_CARDS = true
-      const USE_COVER_VIDEO_IN_CARDS = false;
-
-      const STORE_SECTIONS = {
-        BAIDA: [
-          { title: "BAIDA", desc: "Odore di vernice e top prezzo. Prezzo in privato", media: "" },
-          { title: "Sud America", desc: "Selezione Sud America. Prezzo in privato", media: "" },
-          { title: "Messico", desc: "Selezione Messico. Prezzo in privato", media: "" },
-          { title: "Colombia", desc: "Selezione Colombia. Prezzo in privato", media: "" },
-          { title: "Bolivia", desc: "Selezione Bolivia. Prezzo in privato", media: "" }
-        ],
-        EXTRA: [
-          { title: "Speciale 1", desc: "Edizione limitata. Prezzo in privato", media: "" },
-          { title: "Speciale 2", desc: "Edizione limitata. Prezzo in privato", media: "" }
-        ],
-        INFO: [
-          { title: "Wizard Club Sardinia", desc: "Contatta l'assistenza o seleziona una voce per inviare richiesta.", media: "" }
-        ]
-      };
-
-      const openMenuBtn = document.getElementById("open-menu-btn");
-      const menuPanel = document.getElementById("menu-panel");
-      const sectionTabs = document.getElementById("section-tabs");
-      const sectionTitle = document.getElementById("section-title");
-      const sectionCount = document.getElementById("section-count");
-      const productsList = document.getElementById("products-list");
-
-      const bgVideo = document.getElementById("bg-video");
-      const coverVideo = document.getElementById("cover-video");
-      const coverFallback = document.getElementById("cover-fallback");
-      const wizardBox = document.getElementById("wizard-box");
-
-      let activeSection = Object.keys(STORE_SECTIONS)[0];
-
-      // Forza autoplay in modo sicuro su mobile/Telegram
-      function forcePlay(videoEl) {
-        if (!videoEl) return;
-        videoEl.muted = true;
-        const promise = videoEl.play();
-        if (promise && typeof promise.catch === "function") {
-          promise.catch(() => {});
-        }
-      }
-
-      forcePlay(bgVideo);
-      forcePlay(coverVideo);
-
-      document.addEventListener("touchstart", () => {
-        forcePlay(bgVideo);
-        forcePlay(coverVideo);
-      }, { once: true, passive: true });
-
-      if (coverVideo) {
-        coverVideo.addEventListener("error", () => {
-          coverVideo.style.display = "none";
-          if (coverFallback) coverFallback.style.display = "block";
-        });
-      }
-
-      if (wizardBox && coverVideo) {
-        wizardBox.addEventListener("click", () => {
-          coverVideo.currentTime = 0;
-          forcePlay(coverVideo);
-        });
-      }
-
-      function renderMedia(item) {
-        const src = item.media || (USE_COVER_VIDEO_IN_CARDS ? COVER_VIDEO_SRC : "");
-        if (!src) {
-          return `
-            <div class="media-placeholder">
-              <span class="slot-tag">COPERTINA</span>
-              <div>${item.title}</div>
-            </div>
-          `;
-        }
-
-        const isVideo = /\.(mp4|webm|mov)(\?.*)?$/i.test(src);
-        if (isVideo) {
-          return `
-            <video autoplay muted loop playsinline preload="metadata">
-              <source src="${src}" type="video/mp4" />
             </video>
-          `;
-        }
 
-        return `<img src="${src}" alt="${item.title}" loading="lazy" />`;
-      }
+        </div>
 
-      function renderTabs() {
-        sectionTabs.innerHTML = "";
-        Object.keys(STORE_SECTIONS).forEach((sec) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "sec-tab" + (sec === activeSection ? " active" : "");
-          btn.textContent = sec;
-          btn.addEventListener("click", () => {
-            activeSection = sec;
-            renderTabs();
-            renderProducts();
-          });
-          sectionTabs.appendChild(btn);
-        });
-      }
+        <a href="#menu" class="btn">
+            ✦ MENÙ ✦
+        </a>
 
-      function renderProducts() {
-        const items = STORE_SECTIONS[activeSection] || [];
-        sectionTitle.textContent = activeSection;
-        sectionCount.textContent = `${items.length} ${items.length === 1 ? "scheda" : "schede"}`;
+    </div>
 
-        productsList.innerHTML = items.map((item) => `
-          <article class="product-card">
-            <div class="media-box">${renderMedia(item)}</div>
-            <div class="product-body">
-              <div class="product-title">${item.title}</div>
-              <p class="product-desc">${item.desc}</p>
-              <button type="button" class="select-btn" data-section="${activeSection}" data-title="${item.title}">
-                Seleziona
-              </button>
-            </div>
-          </article>
-        `).join("");
+</header>
 
-        productsList.querySelectorAll(".select-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const payload = JSON.stringify({
-              action: "select_item",
-              section: btn.dataset.section,
-              item: btn.dataset.title
-            });
 
-            if (tg && typeof tg.sendData === "function") {
-              tg.sendData(payload);
-            } else {
-              alert(`Selezionato: ${btn.dataset.title} (${btn.dataset.section})`);
-            }
-          });
-        });
-      }
+<!-- MENU -->
+<main id="menu">
 
-      openMenuBtn.addEventListener("click", () => {
-        const isOpen = menuPanel.classList.toggle("open");
-        if (isOpen) {
-          renderTabs();
-          renderProducts();
-          menuPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-      });
-    })();
-  </script>
+    <h2>IL MENÙ DEI MAGHETTI</h2>
+
+    <div class="sezioni">
+
+
+        <!-- BAIDA -->
+        <div class="categoria">
+
+            <h3>BAIDA</h3>
+
+            <a href="#baida1" class="voce">
+                ✦ Novità
+            </a>
+
+            <a href="#baida2" class="voce">
+                ✦ In evidenza
+            </a>
+
+            <a href="#baida3" class="voce">
+                ✦ Esplora tutto
+            </a>
+
+        </div>
+
+
+        <!-- WEEDA -->
+        <div class="categoria">
+
+            <h3>WEEDA</h3>
+
+            <a href="#weeda1" class="voce">
+                ✦ Novità
+            </a>
+
+            <a href="#weeda2" class="voce">
+                ✦ In evidenza
+            </a>
+
+            <a href="#weeda3" class="voce">
+                ✦ Esplora tutto
+            </a>
+
+        </div>
+
+
+        <!-- HASI -->
+        <div class="categoria">
+
+            <h3>HASI</h3>
+
+            <a href="#hasi1" class="voce">
+                ✦ Novità
+            </a>
+
+            <a href="#hasi2" class="voce">
+                ✦ In evidenza
+            </a>
+
+            <a href="#hasi3" class="voce">
+                ✦ Esplora tutto
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer>
+    ✨ BENVENUTI MAGHETTI ✨
+</footer>
+
 </body>
 </html>
