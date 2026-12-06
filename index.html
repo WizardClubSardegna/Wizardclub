@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta name="theme-color" content="#090611">
   <title>Benvenuti Maghetti</title>
 
   <style>
@@ -19,136 +19,130 @@
     }
 
     body {
-      font-family: Georgia, "Times New Roman", serif;
-      color: white;
       min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #f7edda;
+      background: #090611;
       overflow-x: hidden;
-      background: #080611;
     }
 
     /* VIDEO DI SFONDO */
-    .video-sfondo {
+
+    .sfondo-video {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      z-index: -3;
+    }
+
+    .sfondo-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 5, 17, 0.76);
       z-index: -2;
     }
 
-    .sfondo-scuro {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 3, 15, 0.70);
-      z-index: -1;
-    }
+    /* STRUTTURA PRINCIPALE */
 
-    /* CONTENUTO PRINCIPALE */
-    .contenitore {
+    main {
       width: 100%;
-      min-height: 100vh;
-      padding: 35px 18px 120px;
+      max-width: 1050px;
+      margin: auto;
+      padding: 35px 20px 140px;
       text-align: center;
     }
 
-    /* TITOLO DORATO */
-    h1 {
-      font-size: clamp(32px, 7vw, 65px);
-      color: #ffe7a0;
+    /* TITOLO */
+
+    .titolo {
+      margin: 20px auto 28px;
+      color: #f6d98b;
+      font-size: clamp(32px, 7vw, 58px);
       letter-spacing: 3px;
-      margin: 20px 0 30px;
-
       text-shadow:
-        0 0 5px #fff0b0,
-        0 0 15px #e6b94f,
-        0 0 30px #d69a20;
-
-      animation: luce 2.5s ease-in-out infinite alternate;
+        0 0 7px #f4d78a,
+        0 0 17px #d9a83e,
+        0 0 35px #b98728;
+      animation: luce 3s ease-in-out infinite alternate;
     }
 
     @keyframes luce {
       from {
         text-shadow:
-          0 0 5px #fff0b0,
-          0 0 12px #e6b94f;
+          0 0 6px #f4d78a,
+          0 0 15px #d9a83e;
       }
-
       to {
         text-shadow:
-          0 0 10px white,
-          0 0 25px #ffd45e,
-          0 0 45px #d69a20;
+          0 0 12px #fff0bd,
+          0 0 27px #e8bd61,
+          0 0 45px #c38d2d;
       }
     }
 
     /* VIDEO DI BENVENUTO */
+
     .video-benvenuto {
-      display: block;
-      width: min(850px, 95%);
-      max-height: 480px;
-      object-fit: contain;
+      width: 100%;
+      max-width: 650px;
       margin: 0 auto 30px;
-
-      border: 3px solid #d6ad55;
-      border-radius: 30px;
-
-      box-shadow:
-        0 0 25px rgba(255, 207, 100, 0.45);
-
-      background: #080611;
+      border-radius: 20px;
+      border: 2px solid rgba(226, 190, 112, 0.65);
+      box-shadow: 0 0 25px rgba(220, 174, 85, 0.25);
+      overflow: hidden;
+      background: #000;
     }
 
-    /* PULSANTE MENÙ */
-    .btn-menu {
+    .video-benvenuto video {
+      display: block;
+      width: 100%;
+      max-height: 390px;
+      object-fit: cover;
+    }
+
+    .sottotitolo {
+      color: #ead9b5;
+      font-size: 19px;
+      line-height: 1.6;
+      margin: 15px auto 30px;
+    }
+
+    /* PULSANTE MENU */
+
+    .pulsante-menu {
       position: relative;
-      isolation: isolate;
+      display: block;
+      width: min(280px, 90%);
+      margin: 30px auto;
+      padding: 18px 25px;
       overflow: hidden;
-
-      display: inline-block;
-      min-width: 190px;
-
-      padding: 19px 35px;
-
-      border: 2px solid #ffb6b6;
-      border-radius: 40px;
-
-      background: linear-gradient(
-        135deg,
-        #d50025,
-        #850016 75%,
-        #610010
-      );
-
-      color: white;
+      border: 2px solid #e5c27c;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #a20e20, #650614);
+      color: #fff3d4;
+      font-family: inherit;
       font-size: 23px;
       font-weight: bold;
-      letter-spacing: 2px;
-
+      letter-spacing: 3px;
       cursor: pointer;
-
-      box-shadow:
-        0 0 15px rgba(255, 0, 40, 0.55),
-        inset 0 2px 8px rgba(255,255,255,0.2),
-        inset 0 -5px 10px rgba(0,0,0,0.25);
-
-      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 0 20px rgba(200, 30, 45, 0.5);
+      transition: transform 0.25s, box-shadow 0.25s;
+      isolation: isolate;
     }
 
-    .btn-menu:hover {
-      transform: scale(1.06);
-
-      box-shadow:
-        0 0 28px rgba(255, 0, 40, 0.85),
-        inset 0 2px 8px rgba(255,255,255,0.25);
+    .pulsante-menu:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(255, 190, 100, 0.5);
     }
 
-    .btn-label {
+    .testo-menu {
       position: relative;
-      z-index: 3;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+      z-index: 4;
+      pointer-events: none;
     }
 
-    /* NEVE FITTA NEL PULSANTE */
     .neve {
       position: absolute;
       inset: 0;
@@ -162,283 +156,297 @@
       position: absolute;
       top: -15px;
       left: var(--x);
-
-      color: #fff;
+      color: white;
       font-family: Arial, sans-serif;
       font-size: var(--size);
       line-height: 1;
-
       opacity: var(--opacity);
-
-      text-shadow:
-        0 0 3px #fff,
-        0 0 7px rgba(220,245,255,0.9);
-
+      text-shadow: 0 0 3px white, 0 0 7px rgba(220,245,255,.9);
       filter: blur(var(--blur));
-
-      animation:
-        nevicata-reale var(--duration) linear var(--delay) infinite;
-
+      animation: nevicata-reale var(--duration) linear var(--delay) infinite;
       will-change: transform;
     }
 
     @keyframes nevicata-reale {
       0% {
-        transform: translate3d(0, -15px, 0) rotate(0deg);
+        transform: translate3d(0, -15px, 0) rotate(0);
       }
-
       25% {
         transform: translate3d(var(--vento1), 25px, 0) rotate(90deg);
       }
-
       50% {
         transform: translate3d(var(--vento2), 55px, 0) rotate(180deg);
       }
-
       75% {
         transform: translate3d(var(--vento3), 85px, 0) rotate(270deg);
       }
-
       100% {
         transform: translate3d(var(--vento4), 125px, 0) rotate(360deg);
       }
     }
 
-    /* RIFLESSO LUMINOSO SUL PULSANTE */
-    .btn-menu::after {
-      content: "";
-      position: absolute;
-      z-index: 1;
+    /* SCHERMATE */
 
-      top: -50%;
-      left: -70%;
-
-      width: 35%;
-      height: 200%;
-
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,255,255,0.18),
-        transparent
-      );
-
-      transform: rotate(25deg);
-
-      animation: riflesso 5s ease-in-out infinite;
-
-      pointer-events: none;
-    }
-
-    @keyframes riflesso {
-      0%, 60% {
-        left: -70%;
-      }
-
-      100% {
-        left: 140%;
-      }
-    }
-
-    /* MENU PRINCIPALE */
-    #menu {
+    .schermata {
       display: none;
-
-      width: min(650px, 95%);
-      margin: 35px auto 0;
+      width: 100%;
+      margin: 30px auto;
       padding: 25px 20px;
-
-      border: 2px solid #d6ad55;
-      border-radius: 20px;
-
-      background: rgba(12, 8, 25, 0.94);
-
-      box-shadow:
-        0 0 30px rgba(214, 173, 85, 0.3);
+      border: 1px solid rgba(221, 185, 112, 0.45);
+      border-radius: 22px;
+      background: rgba(12, 8, 22, 0.88);
+      box-shadow: 0 0 25px rgba(0,0,0,.35);
+      animation: apparizione .4s ease;
     }
 
-    #menu.aperto {
+    .schermata.visibile {
       display: block;
-      animation: apparizione 0.5s ease;
     }
 
     @keyframes apparizione {
       from {
         opacity: 0;
-        transform: translateY(15px);
+        transform: translateY(12px);
       }
-
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
 
-    .titolo-menu {
-      color: #ffe7a0;
-      font-size: 28px;
+    .titolo-sezione {
+      color: #f0d18a;
+      font-size: clamp(25px, 5vw, 35px);
       margin-bottom: 20px;
-      letter-spacing: 3px;
+      text-shadow: 0 0 12px rgba(231, 184, 90, .45);
+    }
+
+    .descrizione-intro {
+      color: #e7d9bd;
+      line-height: 1.7;
+      margin-bottom: 22px;
     }
 
     /* CATEGORIE */
+
+    .categoria-griglia {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
     .categoria {
-      margin: 15px 0;
-    }
-
-    .categoria h3 {
-      color: #ffe7a0;
-      font-size: 25px;
-      margin-bottom: 10px;
-      letter-spacing: 2px;
-    }
-
-    .voce {
-      width: 100%;
-      padding: 14px;
-
-      border: 1px solid #d6ad55;
-      border-radius: 12px;
-
-      background: linear-gradient(
-        135deg,
-        #281b3d,
-        #100b20
-      );
-
-      color: white;
-      font-size: 17px;
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 10px;
+      border: 1px solid #cba65e;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(91, 48, 77, .85), rgba(24, 15, 37, .95));
+      color: #f5d994;
+      font-size: 24px;
       font-weight: bold;
-      letter-spacing: 1px;
-
+      letter-spacing: 2px;
       cursor: pointer;
-
-      transition:
-        background 0.3s,
-        transform 0.3s;
+      transition: .25s;
     }
 
-    .voce:hover {
-      background: linear-gradient(
-        135deg,
-        #60401e,
-        #281b3d
-      );
-
-      transform: scale(1.02);
+    .categoria:hover {
+      transform: translateY(-4px);
+      background: linear-gradient(145deg, #79425e, #30203d);
+      box-shadow: 0 0 18px rgba(229, 190, 112, .25);
     }
 
-    /* SOTTOMENU */
-    .sotto-menu {
-      display: none;
-      padding: 12px 5px 5px;
-      animation: apparizione 0.3s ease;
+    /* SEZIONI PRODOTTI */
+
+    .lista-sezioni {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 20px;
     }
 
-    .sotto-menu.aperto {
-      display: block;
+    .voce-sezione {
+      padding: 19px 12px;
+      border: 1px solid #cba65e;
+      border-radius: 15px;
+      background: rgba(74, 42, 67, .7);
+      color: #f6dda5;
+      font-family: inherit;
+      font-size: 18px;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .voce-sezione:hover {
+      background: rgba(119, 70, 91, .85);
+      transform: translateY(-3px);
+    }
+
+    /* SCHEDA PRODOTTO */
+
+    .scheda-prodotto {
+      max-width: 780px;
+      margin: auto;
+      text-align: left;
+    }
+
+    .scheda-prodotto h3 {
+      text-align: center;
+      color: #f3d48f;
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .descrizione-prodotto {
+      color: #e9dcc3;
+      line-height: 1.8;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .galleria {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+      margin: 20px 0;
+    }
+
+    .spazio-media {
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      padding: 15px;
+      border: 1px dashed rgba(230, 194, 123, .65);
+      border-radius: 15px;
+      background: rgba(255,255,255,.035);
+      color: #cbbd9e;
+      text-align: center;
+    }
+
+    .spazio-media .simbolo {
+      font-size: 34px;
+      opacity: .8;
+    }
+
+    .spazio-media span:last-child {
+      font-size: 14px;
+    }
+
+    /* PULSANTI AZIONE */
+
+    .azioni-prodotto {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 25px;
     }
 
     .azione {
-      display: block;
       width: 100%;
-      margin: 9px 0;
-      padding: 14px 10px;
-
-      border: 1px solid #e6c77a;
-      border-radius: 10px;
-
-      background: rgba(214, 173, 85, 0.12);
-
-      color: #ffe7a0;
+      padding: 15px 12px;
+      border: 1px solid #d6b36e;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #7d1731, #431126);
+      color: #fff0cd;
+      font-family: inherit;
       font-size: 15px;
       font-weight: bold;
       letter-spacing: 1px;
-
-      text-decoration: none;
       cursor: pointer;
-
-      transition: all 0.3s;
+      transition: .2s;
     }
 
     .azione:hover {
-      color: #180e20;
-      background: #ffe7a0;
+      background: linear-gradient(135deg, #a52b49, #641a37);
       transform: scale(1.02);
     }
 
-    /* SCRITTA FISSA IN BASSO */
+    /* INDIETRO */
+
+    .indietro {
+      display: inline-block;
+      margin: 22px auto 0;
+      padding: 11px 22px;
+      border: 1px solid rgba(224, 192, 130, .65);
+      border-radius: 30px;
+      background: rgba(255,255,255,.07);
+      color: #f3dcae;
+      font-family: inherit;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .indietro:hover {
+      background: rgba(255,255,255,.15);
+    }
+
+    /* FOOTER FISSO */
+
     footer {
       position: fixed;
       bottom: 0;
       left: 0;
-
       width: 100%;
       z-index: 1000;
-
-      padding: 16px 10px
-        calc(16px + env(safe-area-inset-bottom));
-
+      padding: 16px 10px calc(16px + env(safe-area-inset-bottom));
       color: #e7d6a8;
       font-size: 17px;
       text-align: center;
-
-      background: rgba(8, 6, 17, 0.75);
-
+      background: rgba(8, 6, 17, .75);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-
-      text-shadow:
-        0 0 8px rgba(255, 215, 130, 0.5);
-
-      border-top: 1px solid rgba(214, 173, 85, 0.25);
+      text-shadow: 0 0 8px rgba(255, 215, 130, .5);
+      border-top: 1px solid rgba(214, 173, 85, .25);
     }
 
-    /* VERSIONE MOBILE */
-    @media (max-width: 600px) {
-      .contenitore {
-        padding: 20px 12px 130px;
+    /* RESPONSIVE */
+
+    @media (max-width: 650px) {
+      main {
+        padding: 20px 13px 145px;
       }
 
-      h1 {
-        letter-spacing: 1px;
-        margin-top: 25px;
+      .categoria-griglia {
+        grid-template-columns: 1fr;
       }
 
-      .video-benvenuto {
-        width: 100%;
-        max-height: 350px;
+      .categoria {
+        min-height: 75px;
       }
 
-      #menu {
-        padding: 20px 12px;
+      .lista-sezioni {
+        grid-template-columns: 1fr;
       }
 
-      .titolo-menu {
-        font-size: 23px;
+      .galleria {
+        grid-template-columns: 1fr;
       }
 
-      .categoria h3 {
-        font-size: 22px;
+      .spazio-media {
+        min-height: 160px;
       }
 
-      .azione {
-        font-size: 13px;
+      .schermata {
+        padding: 22px 14px;
       }
 
       footer {
         font-size: 15px;
-        padding: 14px 8px
-          calc(14px + env(safe-area-inset-bottom));
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .fiocco,
-      .btn-menu::after,
-      h1 {
-        animation-duration: 0.01ms;
-        animation-iteration-count: 1;
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
       }
     }
   </style>
@@ -447,399 +455,356 @@
 <body>
 
   <!-- VIDEO DI SFONDO -->
-  <video
-    class="video-sfondo"
-    autoplay
-    muted
-    loop
-    playsinline
-  >
-    <source
-      src="VID_20261205_210307_281.mp4"
-      type="video/mp4"
-    >
+  <video class="sfondo-video"
+         autoplay muted loop playsinline
+         preload="auto"
+         aria-hidden="true">
+    <source src="VID_20261205_210307_281.mp4" type="video/mp4">
   </video>
 
-  <div class="sfondo-scuro"></div>
+  <div class="sfondo-overlay"></div>
 
-  <main class="contenitore">
+  <main>
 
-    <!-- TITOLO -->
-    <h1>BENVENUTI MAGHETTI ✨</h1>
+    <!-- HOME -->
+    <section id="home">
 
-    <!-- VIDEO DI BENVENUTO -->
-    <video
-      class="video-benvenuto"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
-      controls
-    >
-      <source
-        src="VID_20261205_210307_502.mp4"
-        type="video/mp4"
-      >
+      <h1 class="titolo">BENVENUTI MAGHETTI ✨</h1>
 
-      Il tuo browser non supporta il video.
-    </video>
-
-    <!-- PULSANTE MENÙ CON NEVICATA -->
-    <button
-      class="btn-menu"
-      id="pulsanteMenu"
-      onclick="apriMenu()"
-      aria-expanded="false"
-      aria-controls="menu"
-    >
-      <span class="btn-label">✦ MENÙ ✦</span>
-
-      <span
-        class="neve"
-        id="neve"
-        aria-hidden="true"
-      ></span>
-    </button>
-
-    <!-- MENU PRINCIPALE -->
-    <section id="menu">
-
-      <h2 class="titolo-menu">IL NOSTRO MENÙ</h2>
-
-      <!-- BAIDA -->
-      <div class="categoria">
-
-        <h3>BAIDA</h3>
-
-        <button
-          class="voce"
-          onclick="apriSotto('baida', this)"
-          aria-expanded="false"
-        >
-          ✦ BAIDA +
-        </button>
-
-        <div class="sotto-menu" id="baida">
-
-          <a
-            class="azione"
-            href="#"
-            onclick="azioneMenu(event, 'Visualizza prodotto - BAIDA')"
-          >
-            VISUALIZZA PRODOTTO
-          </a>
-
-          <a
-            class="azione"
-            href="#"
-            onclick="azioneMenu(event, 'Informazioni in privato - BAIDA')"
-          >
-            INFORMAZIONI IN PRIVATO
-          </a>
-
-          <a
-            class="azione"
-            href="#"
-            onclick="azioneMenu(event, 'Ordina ora - BAIDA')"
-          >
-            ORDINA ORA
-          </a>
-
-        </div>
+      <div class="video-benvenuto">
+        <video autoplay muted loop playsinline controls preload="auto">
+          <source src="VID_20261205_210307_502.mp4" type="video/mp4">
+          Il tuo browser non supporta il video.
+        </video>
       </div>
 
-      <!-- WEEDA -->
-      <div class="categoria">
+      <p class="sottotitolo">
+        Entra nel nostro mondo e scopri tutte le nostre sezioni.
+        <br>
+        Un piccolo universo tutto da esplorare ✨
+      </p>
 
-        <h3>WEEDA</h3>
+      <button
+        class="pulsante-menu"
+        id="pulsanteMenu"
+        type="button"
+        aria-expanded="false"
+        aria-controls="schermataCategorie"
+        onclick="apriMenu()">
 
-        <button
-          class="voce"
-          onclick="apriSotto('weeda', this)"
-          aria-expanded="false"
-        >
-          ✦ WEEDA +
+        <span class="testo-menu">✦ MENÙ ✦</span>
+        <span class="neve" id="neveMenu" aria-hidden="true"></span>
+
+      </button>
+
+    </section>
+
+    <!-- SCHERMATA CATEGORIE -->
+    <section class="schermata" id="schermataCategorie">
+
+      <h2 class="titolo-sezione">IL NOSTRO MENÙ ✨</h2>
+
+      <p class="descrizione-intro">
+        Scegli una categoria per entrare nella sua schermata.
+      </p>
+
+      <div class="categoria-griglia">
+
+        <button class="categoria" onclick="apriCategoria('BAIDA')">
+          ✧ BAIDA ✧
         </button>
 
-        <div class="sotto-menu" id="weeda">
-
-          <a
-            class="azione"
-            href="#"
-            onclick="azioneMenu(event, 'Visualizza prodotto - WEEDA')"
-          >
-            VISUALIZZA PRODOTTO
-          </a>
-
-          <a
-            class="azione"
-            href="#"
-            onclick="azioneMenu(event, 'Informazioni in privato - WEEDA')"
-          >
-            INFORMAZIONI IN PRIVATO
-          </a>
-
-          <a
-            class="azione"
-            href="#"
-            onclick="azioneMenu(event, 'Ordina ora - WEEDA')"
-          >
-            ORDINA ORA
-          </a>
-
-        </div>
-      </div>
-
-      <!-- HASI -->
-      <div class="categoria">
-
-        <h3>HASI</h3>
-
-        <button
-          class="voce"
-          onclick="apriSotto('hasi', this)"
-          aria-expanded="false"
-        >
-          ✦ HASI +
+        <button class="categoria" onclick="apriCategoria('WEEDA')">
+          ✧ WEEDA ✧
         </button>
 
-        <div class="sotto-menu" id="hasi">
+        <button class="categoria" onclick="apriCategoria('HASI')">
+          ✧ HASI ✧
+        </button>
 
-          <a
-            class="azione"
-            href="#"
-            onclick="azioneMenu(event, 'Visualizza prodotto - HASI')"
-          >
-            VISUALIZZA PRODOTTO
-          </a>
+      </div>
 
-          <a
-            class="azione"
-            href="#"
-            onclick="azioneMenu(event, 'Informazioni in privato - HASI')"
-          >
-            INFORMAZIONI IN PRIVATO
-          </a>
+      <button class="indietro" onclick="tornaHome()">
+        ← TORNA ALLA HOME
+      </button>
 
-          <a
-            class="azione"
-            href="#"
-            onclick="azioneMenu(event, 'Ordina ora - HASI')"
-          >
-            ORDINA ORA
-          </a>
+    </section>
+
+    <!-- SCHERMATA SEZIONI -->
+    <section class="schermata" id="schermataSezioni">
+
+      <h2 class="titolo-sezione" id="titoloCategoria"></h2>
+
+      <p class="descrizione-intro">
+        Scegli una delle sezioni disponibili per visualizzare la scheda.
+      </p>
+
+      <div class="lista-sezioni" id="listaSezioni"></div>
+
+      <button class="indietro" onclick="tornaCategorie()">
+        ← TORNA ALLE CATEGORIE
+      </button>
+
+    </section>
+
+    <!-- SCHERMATA PRODOTTO -->
+    <section class="schermata" id="schermataProdotto">
+
+      <div class="scheda-prodotto">
+
+        <h3 id="titoloProdotto"></h3>
+
+        <p class="descrizione-prodotto" id="descrizioneProdotto"></p>
+
+        <div class="galleria">
+
+          <div class="spazio-media">
+            <span class="simbolo">📷</span>
+            <strong>SPAZIO FOTO</strong>
+            <span>Foto in arrivo</span>
+          </div>
+
+          <div class="spazio-media">
+            <span class="simbolo">🎥</span>
+            <strong>SPAZIO VIDEO</strong>
+            <span>Video in arrivo</span>
+          </div>
 
         </div>
+
+        <div class="azioni-prodotto">
+
+          <button class="azione" onclick="azioneMenu('VISUALIZZA PRODOTTO')">
+            ✦ VISUALIZZA PRODOTTO
+          </button>
+
+          <button class="azione" onclick="azioneMenu('INFORMAZIONI IN PRIVATO')">
+            ✦ INFORMAZIONI IN PRIVATO
+          </button>
+
+          <button class="azione" onclick="azioneMenu('ORDINA ORA')">
+            ✦ ORDINA ORA
+          </button>
+
+        </div>
+
       </div>
+
+      <button class="indietro" onclick="tornaSezioni()">
+        ← TORNA ALLE SEZIONI
+      </button>
 
     </section>
 
   </main>
 
-  <!-- SCRITTA SEMPRE FISSA IN BASSO -->
+  <!-- FOOTER SEMPRE VISIBILE -->
   <footer>
     ✨ Benvenuti nel mondo dei Maghetti ✨
   </footer>
 
   <script>
+    /* DATI DELLE SEZIONI */
 
-    /* GENERA LA NEVICATA FITTA */
-    const contenitoreNeve =
-      document.getElementById("neve");
+    const categorie = {
+      BAIDA: [
+        {
+          titolo: "BAIDA – SEZIONE 1",
+          descrizione: "Questa è la prima sezione BAIDA. Qui potrai inserire una descrizione completa, insieme alle fotografie e ai video."
+        }
+      ],
 
-    for (let i = 0; i < 140; i++) {
+      WEEDA: [
+        {
+          titolo: "WEEDA – SEZIONE 1",
+          descrizione: "Questa è la prima sezione WEEDA. Qui potrai presentare il contenuto con una breve descrizione e aggiungere foto e video."
+        },
+        {
+          titolo: "WEEDA – SEZIONE 2",
+          descrizione: "Questa è la seconda sezione WEEDA. Lo spazio è pronto per la descrizione e per i contenuti multimediali."
+        }
+      ],
 
-      const fiocco = document.createElement("span");
+      HASI: [
+        {
+          titolo: "HASI – SEZIONE 1",
+          descrizione: "Questa è la prima sezione HASI. Qui potrai inserire la descrizione e i relativi contenuti."
+        },
+        {
+          titolo: "HASI – SEZIONE 2",
+          descrizione: "Questa è la seconda sezione HASI. Qui potrai aggiungere le informazioni, le fotografie e i video."
+        },
+        {
+          titolo: "HASI – SEZIONE 3",
+          descrizione: "Questa è la terza sezione HASI. Lo spazio è predisposto per la descrizione e la galleria."
+        }
+      ]
+    };
 
-      fiocco.className = "fiocco";
+    let categoriaCorrente = "";
+    let sezioneCorrente = null;
 
-      const tipo = Math.random();
+    /* GESTIONE SCHERMATE */
 
-      if (tipo < 0.45) {
-        fiocco.textContent = "•";
-      } else if (tipo < 0.75) {
-        fiocco.textContent = "❄";
-      } else {
-        fiocco.textContent = "❅";
-      }
+    const schermate = [
+      "schermataCategorie",
+      "schermataSezioni",
+      "schermataProdotto"
+    ];
 
-      const dimensione = Math.random() * 7 + 2;
-      const posizione = Math.random() * 100;
-      const durata = Math.random() * 2.5 + 1.8;
-      const ritardo = Math.random() * -6;
-      const opacita = Math.random() * 0.55 + 0.4;
-      const sfocatura = Math.random() * 1.2;
+    function mostraSchermata(id) {
+      schermate.forEach(nome => {
+        document.getElementById(nome).classList.remove("visibile");
+      });
 
-      fiocco.style.setProperty(
-        "--size",
-        dimensione + "px"
-      );
+      const schermata = document.getElementById(id);
+      schermata.classList.add("visibile");
 
-      fiocco.style.setProperty(
-        "--x",
-        posizione + "%"
-      );
-
-      fiocco.style.setProperty(
-        "--duration",
-        durata + "s"
-      );
-
-      fiocco.style.setProperty(
-        "--delay",
-        ritardo + "s"
-      );
-
-      fiocco.style.setProperty(
-        "--opacity",
-        opacita
-      );
-
-      fiocco.style.setProperty(
-        "--blur",
-        sfocatura + "px"
-      );
-
-      /* MOVIMENTO DEL VENTO */
-      fiocco.style.setProperty(
-        "--vento1",
-        (Math.random() * 12 - 6) + "px"
-      );
-
-      fiocco.style.setProperty(
-        "--vento2",
-        (Math.random() * 22 - 11) + "px"
-      );
-
-      fiocco.style.setProperty(
-        "--vento3",
-        (Math.random() * 16 - 8) + "px"
-      );
-
-      fiocco.style.setProperty(
-        "--vento4",
-        (Math.random() * 28 - 14) + "px"
-      );
-
-      contenitoreNeve.appendChild(fiocco);
+      setTimeout(() => {
+        schermata.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }, 80);
     }
 
-
-    /* APRE E CHIUDE IL MENU PRINCIPALE */
-    let menuAperto = false;
-
     function apriMenu() {
+      const menu = document.getElementById("schermataCategorie");
+      const pulsante = document.getElementById("pulsanteMenu");
 
-      const menu = document.getElementById("menu");
+      const giaAperto = menu.classList.contains("visibile");
 
-      const pulsante =
-        document.getElementById("pulsanteMenu");
+      if (giaAperto) {
+        schermate.forEach(nome => {
+          document.getElementById(nome).classList.remove("visibile");
+        });
 
-      if (!menuAperto) {
-
-        menu.classList.add("aperto");
-
-        menuAperto = true;
-
-        pulsante.setAttribute(
-          "aria-expanded",
-          "true"
-        );
-
-        setTimeout(() => {
-
-          menu.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-          });
-
-        }, 100);
-
-      } else {
-
-        menu.classList.remove("aperto");
-
-        menuAperto = false;
-
-        pulsante.setAttribute(
-          "aria-expanded",
-          "false"
-        );
-
-        chiudiSotto();
+        pulsante.setAttribute("aria-expanded", "false");
 
         window.scrollTo({
           top: 0,
           behavior: "smooth"
         });
+
+      } else {
+        mostraSchermata("schermataCategorie");
+        pulsante.setAttribute("aria-expanded", "true");
       }
     }
 
+    /* APERTURA CATEGORIA */
 
-    /* APRE UNA SOLA CATEGORIA ALLA VOLTA */
-    function apriSotto(id, pulsante) {
+    function apriCategoria(nome) {
+      categoriaCorrente = nome;
 
-      const selezionato =
-        document.getElementById(id);
+      document.getElementById("titoloCategoria").textContent =
+        "✧ " + nome + " ✧";
 
-      const eraAperto =
-        selezionato.classList.contains("aperto");
+      const contenitore = document.getElementById("listaSezioni");
+      contenitore.innerHTML = "";
 
-      chiudiSotto();
+      categorie[nome].forEach((sezione, indice) => {
+        const pulsante = document.createElement("button");
 
-      if (!eraAperto) {
+        pulsante.className = "voce-sezione";
+        pulsante.type = "button";
+        pulsante.textContent = "✦ " + sezione.titolo;
 
-        selezionato.classList.add("aperto");
-
-        pulsante.setAttribute(
-          "aria-expanded",
-          "true"
-        );
-
-        pulsante.textContent = "✦ CHIUDI −";
-      }
-    }
-
-
-    /* CHIUDE TUTTE LE CATEGORIE */
-    function chiudiSotto() {
-
-      document.querySelectorAll(".sotto-menu")
-        .forEach(menu => {
-          menu.classList.remove("aperto");
+        pulsante.addEventListener("click", () => {
+          apriProdotto(indice);
         });
 
-      document.querySelectorAll(".categoria .voce")
-        .forEach(pulsante => {
+        contenitore.appendChild(pulsante);
+      });
 
-          pulsante.setAttribute(
-            "aria-expanded",
-            "false"
-          );
-
-          const nome = pulsante
-            .closest(".categoria")
-            .querySelector("h3")
-            .textContent;
-
-          pulsante.textContent =
-            "✦ " + nome + " +";
-        });
+      mostraSchermata("schermataSezioni");
     }
 
+    /* APERTURA SCHEDA PRODOTTO */
 
-    /* AZIONI DIMOSTRATIVE */
-    function azioneMenu(event, azione) {
+    function apriProdotto(indice) {
+      sezioneCorrente = indice;
 
-      event.preventDefault();
+      const prodotto = categorie[categoriaCorrente][indice];
 
+      document.getElementById("titoloProdotto").textContent =
+        prodotto.titolo;
+
+      document.getElementById("descrizioneProdotto").textContent =
+        prodotto.descrizione;
+
+      mostraSchermata("schermataProdotto");
+    }
+
+    /* NAVIGAZIONE INDIETRO */
+
+    function tornaHome() {
+      schermate.forEach(nome => {
+        document.getElementById(nome).classList.remove("visibile");
+      });
+
+      document.getElementById("pulsanteMenu")
+        .setAttribute("aria-expanded", "false");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    function tornaCategorie() {
+      mostraSchermata("schermataCategorie");
+    }
+
+    function tornaSezioni() {
+      mostraSchermata("schermataSezioni");
+    }
+
+    /* PULSANTI AZIONE */
+
+    function azioneMenu(azione) {
       alert(
         azione +
-        "\n\nQuesta voce è pronta per essere collegata alla pagina prodotto, al contatto privato o all'ordine."
+        "\n\nQuesta funzione è predisposta e potrà essere collegata al prodotto, a un contatto privato o al sistema di ordini."
       );
     }
 
+    /* NEVE NEL PULSANTE MENÙ */
+
+    function creaNeve() {
+      const contenitore = document.getElementById("neveMenu");
+      const numeroFiocchi = 140;
+      const simboli = ["•", "❄", "❅"];
+
+      for (let i = 0; i < numeroFiocchi; i++) {
+        const fiocco = document.createElement("span");
+
+        fiocco.className = "fiocco";
+        fiocco.textContent =
+          simboli[Math.floor(Math.random() * simboli.length)];
+
+        const dimensione = 3 + Math.random() * 10;
+        const durata = 2.5 + Math.random() * 4;
+        const ritardo = -Math.random() * durata;
+        const vento = () => (Math.random() * 30 - 15).toFixed(1) + "px";
+
+        fiocco.style.setProperty("--x", Math.random() * 100 + "%");
+        fiocco.style.setProperty("--size", dimensione + "px");
+        fiocco.style.setProperty("--duration", durata + "s");
+        fiocco.style.setProperty("--delay", ritardo + "s");
+        fiocco.style.setProperty("--opacity", 0.35 + Math.random() * 0.65);
+        fiocco.style.setProperty("--blur", Math.random() * 0.6 + "px");
+
+        fiocco.style.setProperty("--vento1", vento());
+        fiocco.style.setProperty("--vento2", vento());
+        fiocco.style.setProperty("--vento3", vento());
+        fiocco.style.setProperty("--vento4", vento());
+
+        contenitore.appendChild(fiocco);
+      }
+    }
+
+    creaNeve();
   </script>
 
 </body>
