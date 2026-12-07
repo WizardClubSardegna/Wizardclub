@@ -357,13 +357,27 @@ footer{
     <h3 id="titoloProdotto"></h3>
     <p class="descrizione-prodotto" id="descrizioneProdotto"></p>
 
-    <!-- QUANTITÀ E NOTE -->
     <div class="riquadro-opzioni">
-      <div class="quantita-prodotto">
-        <label for="sceltaQuantita">Scegli la quantità (grammi)</label>
-        <select id="sceltaQuantita"></select>
+
+      <!-- QUANTITÀ BAIDA -->
+      <div class="quantita-prodotto" id="quantitaBaida" style="display:none;">
+        <label for="sceltaQuantitaBaida">Quantità BAIDA (grammi)</label>
+        <select id="sceltaQuantitaBaida"></select>
       </div>
 
+      <!-- QUANTITÀ WEEDA -->
+      <div class="quantita-prodotto" id="quantitaWeeda" style="display:none;">
+        <label for="sceltaQuantitaWeeda">Quantità WEEDA (grammi)</label>
+        <select id="sceltaQuantitaWeeda"></select>
+      </div>
+
+      <!-- QUANTITÀ HASI -->
+      <div class="quantita-prodotto" id="quantitaHasi" style="display:none;">
+        <label for="sceltaQuantitaHasi">Quantità HASI (grammi)</label>
+        <select id="sceltaQuantitaHasi"></select>
+      </div>
+
+      <!-- NOTE -->
       <div class="note-prodotto">
         <label for="noteCliente">Note per il tuo ordine</label>
         <textarea id="noteCliente" maxlength="300"
@@ -371,6 +385,7 @@ footer{
           aria-describedby="conteggioNote"></textarea>
         <span class="conteggio" id="conteggioNote">0 / 300</span>
       </div>
+
     </div>
 
     <div class="galleria">
@@ -415,8 +430,15 @@ const CODICE_ACCESSO = "1234";
 // Username Telegram del destinatario
 const TELEGRAM_USERNAME = "WizardClubDetail";
 
-// Quantità disponibili in grammi (uguali per tutte le categorie)
+// Quantità disponibili in grammi
 const QUANTITA = [1, 5, 10, 50, 100];
+
+// Blocco e selettore della quantità per ogni categoria
+const QUANTITA_CATEGORIE = {
+  BAIDA: { blocco: "quantitaBaida", selettore: "sceltaQuantitaBaida" },
+  WEEDA: { blocco: "quantitaWeeda", selettore: "sceltaQuantitaWeeda" },
+  HASI:  { blocco: "quantitaHasi",  selettore: "sceltaQuantitaHasi" }
+};
 
 let accessoAutorizzato = false;
 let aperturaTelegramInCorso = false;
@@ -534,29 +556,46 @@ const schermate = [
   "schermataProdotto"
 ];
 
-/* QUANTITÀ E NOTE */
+/* QUANTITÀ */
 
 function preparaQuantita(){
-  const selettore = document.getElementById("sceltaQuantita");
-  if(!selettore || selettore.options.length) return;
+  Object.values(QUANTITA_CATEGORIE).forEach(config=>{
+    const selettore = document.getElementById(config.selettore);
+    if(!selettore || selettore.options.length) return;
 
-  const frammento = document.createDocumentFragment();
+    const frammento = document.createDocumentFragment();
 
-  QUANTITA.forEach(grammi=>{
-    const opzione = document.createElement("option");
-    opzione.value = String(grammi);
-    opzione.textContent = grammi + " g";
-    frammento.appendChild(opzione);
+    QUANTITA.forEach(grammi=>{
+      const opzione = document.createElement("option");
+      opzione.value = String(grammi);
+      opzione.textContent = grammi + " g";
+      frammento.appendChild(opzione);
+    });
+
+    selettore.appendChild(frammento);
   });
+}
 
-  selettore.appendChild(frammento);
+function aggiornaQuantita(){
+  Object.keys(QUANTITA_CATEGORIE).forEach(nomeCategoria=>{
+    const blocco = document.getElementById(QUANTITA_CATEGORIE[nomeCategoria].blocco);
+    if(!blocco) return;
+
+    blocco.style.display = (nomeCategoria === categoriaCorrente) ? "block" : "none";
+  });
 }
 
 function leggiQuantita(){
-  const selettore = document.getElementById("sceltaQuantita");
+  const config = QUANTITA_CATEGORIE[categoriaCorrente];
+  if(!config) return "Da concordare";
+
+  const selettore = document.getElementById(config.selettore);
   if(!selettore || !selettore.value) return "Da concordare";
+
   return selettore.value + " g";
 }
+
+/* NOTE */
 
 function leggiNote(){
   const campo = document.getElementById("noteCliente");
@@ -654,7 +693,7 @@ function apriProdotto(indice){
   document.getElementById("titoloProdotto").textContent = prodotto.titolo;
   document.getElementById("descrizioneProdotto").textContent = prodotto.descrizione;
 
-  preparaQuantita();
+  aggiornaQuantita();
   pulisciNote();
 
   mostraSchermata("schermataProdotto");
@@ -782,6 +821,8 @@ if(noteCliente && conteggioNote){
     contenitore.appendChild(fiocco);
   }
 })();
+
+preparaQuantita();
 
 </script>
 </body>
