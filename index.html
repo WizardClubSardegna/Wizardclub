@@ -199,20 +199,36 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
 .spazio-media .simbolo{font-size:34px;opacity:.8}
 .spazio-media span:last-child{font-size:14px}
 
-/* QUANTITÀ BAIDA */
-.quantita-baida{
-  max-width:350px;margin:20px auto;padding:18px;
-  border:1px solid #d6b36e;border-radius:18px;
+/* QUANTITÀ E NOTE */
+.riquadro-opzioni{
+  display:grid;grid-template-columns:1fr;gap:16px;
+  max-width:380px;margin:20px auto
+}
+.quantita-prodotto,
+.note-prodotto{
+  padding:18px;border:1px solid #d6b36e;border-radius:18px;
   background:rgba(91,48,77,.45);text-align:center
 }
-.quantita-baida label{
+.quantita-prodotto label,
+.note-prodotto label{
   display:block;color:#f6d98b;font-size:18px;
   font-weight:bold;margin-bottom:12px
 }
-.quantita-baida select{
+.quantita-prodotto select{
   width:100%;padding:13px;border:1px solid #d6b36e;
   border-radius:25px;background:#28172d;color:white;
   font-family:inherit;font-size:18px;text-align:center
+}
+.note-prodotto textarea{
+  width:100%;min-height:90px;padding:12px 14px;
+  border:1px solid #d6b36e;border-radius:16px;
+  background:#28172d;color:white;font-family:inherit;
+  font-size:15px;line-height:1.5;text-align:left;resize:vertical
+}
+.note-prodotto textarea::placeholder{color:#b9a98e}
+.note-prodotto .conteggio{
+  display:block;margin-top:8px;font-size:12px;
+  color:#cbbd9e;text-align:right
 }
 
 /* PULSANTI */
@@ -341,10 +357,20 @@ footer{
     <h3 id="titoloProdotto"></h3>
     <p class="descrizione-prodotto" id="descrizioneProdotto"></p>
 
-    <!-- QUANTITÀ (solo BAIDA) -->
-    <div id="quantitaBaida" class="quantita-baida" style="display:none;">
-      <label for="sceltaQuantita">Scegli la quantità (grammi)</label>
-      <select id="sceltaQuantita"></select>
+    <!-- QUANTITÀ E NOTE -->
+    <div class="riquadro-opzioni">
+      <div class="quantita-prodotto">
+        <label for="sceltaQuantita">Scegli la quantità (grammi)</label>
+        <select id="sceltaQuantita"></select>
+      </div>
+
+      <div class="note-prodotto">
+        <label for="noteCliente">Note per il tuo ordine</label>
+        <textarea id="noteCliente" maxlength="300"
+          placeholder="Scrivi qui eventuali richieste, preferenze o dettagli…"
+          aria-describedby="conteggioNote"></textarea>
+        <span class="conteggio" id="conteggioNote">0 / 300</span>
+      </div>
     </div>
 
     <div class="galleria">
@@ -388,6 +414,9 @@ const CODICE_ACCESSO = "1234";
 
 // Username Telegram del destinatario
 const TELEGRAM_USERNAME = "WizardClubDetail";
+
+// Quantità disponibili in grammi (uguali per tutte le categorie)
+const QUANTITA = [1, 5, 10, 50, 100];
 
 let accessoAutorizzato = false;
 let aperturaTelegramInCorso = false;
@@ -505,38 +534,41 @@ const schermate = [
   "schermataProdotto"
 ];
 
-/* QUANTITÀ BAIDA */
+/* QUANTITÀ E NOTE */
 
-function preparaQuantitaBaida(){
+function preparaQuantita(){
   const selettore = document.getElementById("sceltaQuantita");
   if(!selettore || selettore.options.length) return;
 
   const frammento = document.createDocumentFragment();
 
-  for(let i = 1; i <= 200; i++){
-    const grammi = i / 2;
+  QUANTITA.forEach(grammi=>{
     const opzione = document.createElement("option");
-    opzione.value = grammi.toFixed(1);
-    opzione.textContent = grammi.toLocaleString("it-IT",{
-      minimumFractionDigits: 1,
-      maximumFractionDigits: 1
-    }) + " g";
+    opzione.value = String(grammi);
+    opzione.textContent = grammi + " g";
     frammento.appendChild(opzione);
-  }
+  });
 
   selettore.appendChild(frammento);
 }
 
-function aggiornaQuantitaBaida(){
-  const contenitore = document.getElementById("quantitaBaida");
-  if(!contenitore) return;
+function leggiQuantita(){
+  const selettore = document.getElementById("sceltaQuantita");
+  if(!selettore || !selettore.value) return "Da concordare";
+  return selettore.value + " g";
+}
 
-  if(categoriaCorrente === "BAIDA"){
-    preparaQuantitaBaida();
-    contenitore.style.display = "block";
-  }else{
-    contenitore.style.display = "none";
-  }
+function leggiNote(){
+  const campo = document.getElementById("noteCliente");
+  if(!campo) return "";
+  return campo.value.trim().slice(0, 300);
+}
+
+function pulisciNote(){
+  const campo = document.getElementById("noteCliente");
+  const conteggio = document.getElementById("conteggioNote");
+  if(campo) campo.value = "";
+  if(conteggio) conteggio.textContent = "0 / 300";
 }
 
 /* GESTIONE SCHERMATE */
@@ -622,7 +654,8 @@ function apriProdotto(indice){
   document.getElementById("titoloProdotto").textContent = prodotto.titolo;
   document.getElementById("descrizioneProdotto").textContent = prodotto.descrizione;
 
-  aggiornaQuantitaBaida();
+  preparaQuantita();
+  pulisciNote();
 
   mostraSchermata("schermataProdotto");
 }
@@ -678,6 +711,7 @@ function azioneMenu(azione){
 
   const nomeCategoria = categoriaCorrente;
   const nomeProdotto = prodotto.titolo;
+  const note = leggiNote();
 
   if(azione === "VISUALIZZA PRODOTTO"){
     document.getElementById("titoloProdotto").scrollIntoView({
@@ -687,37 +721,40 @@ function azioneMenu(azione){
     return;
   }
 
-  let quantita = "Da concordare";
-
-  if(categoriaCorrente === "BAIDA"){
-    const selettore = document.getElementById("sceltaQuantita");
-    if(selettore && selettore.value){
-      quantita = parseFloat(selettore.value).toLocaleString("it-IT",{
-        minimumFractionDigits: 1,
-        maximumFractionDigits: 1
-      }) + " g";
-    }
-  }
-
-  const intestazione =
+  let messaggio =
     "✨ BENVENUTI MAGHETTI ✨\n\n" +
     "Categoria: " + nomeCategoria + "\n" +
     "Sezione: " + nomeProdotto + "\n" +
-    "Quantità: " + quantita + "\n\n";
+    "Quantità: " + leggiQuantita() + "\n";
 
-  let corpo = "";
+  if(note){
+    messaggio += "Note: " + note + "\n";
+  }
+
+  messaggio += "\n";
 
   if(azione === "INFORMAZIONI IN PRIVATO"){
-    corpo = "Ciao! Vorrei ricevere informazioni su questo prodotto.\n" +
-            "Resto in attesa di un riscontro. Grazie!";
+    messaggio += "Ciao! Vorrei ricevere informazioni su questo prodotto.\n" +
+                 "Resto in attesa di un riscontro. Grazie!";
   }
 
   if(azione === "ORDINA ORA"){
-    corpo = "Ciao! Vorrei ordinare questo prodotto.\n" +
-            "Mi confermi disponibilità e totale? Grazie!";
+    messaggio += "Ciao! Vorrei ordinare questo prodotto.\n" +
+                 "Mi confermi disponibilità e totale? Grazie!";
   }
 
-  apriChatTelegram(intestazione + corpo);
+  apriChatTelegram(messaggio);
+}
+
+/* CONTEGGIO CARATTERI NOTE */
+
+const noteCliente = document.getElementById("noteCliente");
+const conteggioNote = document.getElementById("conteggioNote");
+
+if(noteCliente && conteggioNote){
+  noteCliente.addEventListener("input", ()=>{
+    conteggioNote.textContent = noteCliente.value.length + " / 300";
+  });
 }
 
 /* NEVE SUL PULSANTE MENÙ */
@@ -745,8 +782,6 @@ function azioneMenu(azione){
     contenitore.appendChild(fiocco);
   }
 })();
-
-preparaQuantitaBaida();
 
 </script>
 </body>
