@@ -413,6 +413,22 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
 .spazio-media .simbolo{font-size:34px;opacity:.8}
 .spazio-media span:last-child{font-size:14px}
 
+/* VIDEO E FOTO NELLA GALLERIA */
+.media-video{
+  grid-column:1/-1;padding:0;overflow:hidden;
+  border-style:solid;border-color:rgba(226,190,112,.65);
+  background:#000;box-shadow:0 0 22px rgba(220,174,85,.25)
+}
+.media-video video{
+  display:block;width:100%;max-height:340px;
+  object-fit:cover;background:#000
+}
+.spazio-media img{
+  display:block;width:100%;height:100%;
+  object-fit:cover;border-radius:inherit
+}
+.media-foto{padding:0;overflow:hidden;border-style:solid;border-color:rgba(226,190,112,.5)}
+
 /* QUANTITÀ E NOTE */
 .riquadro-opzioni{
   display:grid;grid-template-columns:1fr;gap:16px;
@@ -479,6 +495,7 @@ footer{
   .lista-sezioni{grid-template-columns:1fr}
   .galleria{grid-template-columns:1fr}
   .spazio-media{min-height:160px}
+  .media-video video{max-height:260px}
   .schermata{padding:20px 14px 24px}
   .barra-alto{padding-right:54px;margin-bottom:16px}
   .pulsante-carrello{width:42px;height:42px;font-size:19px}
@@ -677,18 +694,7 @@ footer{
 
     </div>
 
-    <div class="galleria">
-      <div class="spazio-media">
-        <span class="simbolo">📷</span>
-        <strong>SPAZIO FOTO</strong>
-        <span>Foto in arrivo</span>
-      </div>
-      <div class="spazio-media">
-        <span class="simbolo">🎥</span>
-        <strong>SPAZIO VIDEO</strong>
-        <span>Video in arrivo</span>
-      </div>
-    </div>
+    <div class="galleria" id="galleria"></div>
 
     <div class="azioni-prodotto">
       <button class="azione principale" onclick="aggiungiAlCarrello()">
@@ -848,7 +854,8 @@ const categorie = {
   WEEDA: [
     {
       titolo: "WEEDA – SEZIONE 1",
-      descrizione: "Questa è la prima sezione WEEDA. Qui potrai presentare il contenuto con una breve descrizione e aggiungere foto e video."
+      descrizione: "Un fiore dal profilo compatto e ben formato, coltivato con cura e lasciato essiccare lentamente per conservarne l'aroma. Le cime si presentano dense, di un verde intenso percorso da riflessi ambrati, con un profumo avvolgente che unisce note speziate e un accenno agrumato. Ogni esemplare è selezionato a mano, uno per uno: è un fiore da gustare con calma, dal profumo alla consistenza.",
+      video: "VID_20261205_210307_281.mp4"
     },
     {
       titolo: "WEEDA – SEZIONE 2",
@@ -891,6 +898,79 @@ const schermate = [
   "schermataSezioni",
   "schermataProdotto"
 ];
+
+/* MEDIA DELLA SCHEDA */
+
+function creaRiquadroMedia(classe){
+  const riquadro = document.createElement("div");
+  riquadro.className = "spazio-media" + (classe ? " " + classe : "");
+  return riquadro;
+}
+
+function creaRiquadroVuoto(simbolo, titolo, testo){
+  const riquadro = creaRiquadroMedia("");
+
+  const icona = document.createElement("span");
+  icona.className = "simbolo";
+  icona.textContent = simbolo;
+
+  const forte = document.createElement("strong");
+  forte.textContent = titolo;
+
+  const didascalia = document.createElement("span");
+  didascalia.textContent = testo;
+
+  riquadro.appendChild(icona);
+  riquadro.appendChild(forte);
+  riquadro.appendChild(didascalia);
+
+  return riquadro;
+}
+
+function creaMedia(prodotto){
+  const galleria = document.getElementById("galleria");
+  if(!galleria) return;
+
+  galleria.innerHTML = "";
+
+  if(prodotto.video){
+    const riquadro = creaRiquadroMedia("media-video");
+
+    const video = document.createElement("video");
+    video.src = prodotto.video;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.controls = true;
+    video.autoplay = true;
+    video.setAttribute("preload", "auto");
+    video.setAttribute("aria-label", "Video di " + prodotto.titolo);
+    video.play?.().catch(()=>{});
+
+    riquadro.appendChild(video);
+    galleria.appendChild(riquadro);
+  }
+
+  const foto = Array.isArray(prodotto.foto) ? prodotto.foto : [];
+
+  if(foto.length){
+    foto.forEach(src=>{
+      const riquadro = creaRiquadroMedia("media-foto");
+      const immagine = document.createElement("img");
+      immagine.src = src;
+      immagine.alt = prodotto.titolo;
+      immagine.loading = "lazy";
+      riquadro.appendChild(immagine);
+      galleria.appendChild(riquadro);
+    });
+  }else{
+    galleria.appendChild(creaRiquadroVuoto("📷", "SPAZIO FOTO", "Foto in arrivo"));
+  }
+
+  if(!prodotto.video){
+    galleria.appendChild(creaRiquadroVuoto("🎥", "SPAZIO VIDEO", "Video in arrivo"));
+  }
+}
 
 /* QUANTITÀ */
 
@@ -1381,6 +1461,7 @@ function apriProdotto(nomeCategoria, indice){
   document.getElementById("titoloProdotto").textContent = prodotto.titolo;
   document.getElementById("descrizioneProdotto").textContent = prodotto.descrizione;
 
+  creaMedia(prodotto);
   aggiornaQuantita();
   pulisciNote();
 
