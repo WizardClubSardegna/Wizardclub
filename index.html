@@ -164,7 +164,7 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
 .velo-carrello.aperto{opacity:1;pointer-events:auto}
 .pannello-carrello{
   position:fixed;top:0;right:0;bottom:0;z-index:1900;
-  width:min(370px,92vw);
+  width:min(390px,94vw);
   display:flex;flex-direction:column;
   background:linear-gradient(160deg,#1d1024,#0b0714);
   border-left:1px solid #d6b36e;
@@ -190,7 +190,7 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
 }
 .chiudi-carrello:hover{background:rgba(255,255,255,.1)}
 .lista-carrello{
-  flex:1;overflow-y:auto;padding:14px;
+  flex:1;min-height:0;overflow-y:auto;padding:14px;
   display:flex;flex-direction:column;gap:12px
 }
 .carrello-vuoto{
@@ -228,14 +228,29 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
   font-size:14px;font-family:inherit;cursor:pointer
 }
 .rimuovi-riga:hover{background:rgba(200,30,45,.3)}
+
+/* CARRELLO: AZIONI E MESSAGGIO */
 .azioni-carrello{
   padding:14px 16px calc(16px + env(safe-area-inset-bottom));
   border-top:1px solid rgba(214,179,110,.4);
-  display:grid;grid-template-columns:1fr;gap:10px;
+  display:grid;grid-template-columns:1fr;gap:9px;
   background:rgba(8,5,17,.6)
 }
 .totale-carrello{
-  font-size:14px;color:#e7d9bd;text-align:center;margin-bottom:2px
+  font-size:14px;color:#e7d9bd;text-align:center
+}
+.blocco-messaggio{display:grid;gap:7px}
+.etichetta-messaggio{
+  font-size:12px;letter-spacing:1px;color:#c9a86a;text-align:center
+}
+.messaggio-ordine{
+  width:100%;min-height:118px;max-height:26vh;
+  padding:11px 12px;border:1px solid rgba(214,179,110,.55);
+  border-radius:14px;background:#150d1d;color:#f0e3c9;
+  font-family:inherit;font-size:13px;line-height:1.5;resize:vertical
+}
+.suggerimento-messaggio{
+  font-size:11px;color:#a99a80;text-align:center;line-height:1.4
 }
 .invia-ordine{
   width:100%;padding:14px;border:1px solid #e5c27c;
@@ -244,9 +259,7 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
   font-weight:bold;letter-spacing:2px;cursor:pointer;
   box-shadow:0 0 16px rgba(200,30,45,.45)
 }
-.invia-ordine:disabled{
-  opacity:.45;cursor:not-allowed;box-shadow:none
-}
+.invia-ordine:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .copia-ordine{
   width:100%;padding:11px;border:1px solid rgba(224,192,130,.55);
   border-radius:30px;background:transparent;color:#f3dcae;
@@ -427,13 +440,6 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
   box-shadow:0 0 16px rgba(200,30,45,.4)
 }
 .azione.principale:hover{background:linear-gradient(135deg,#c1182c,#7a0718)}
-.indietro{
-  display:inline-block;margin:22px auto 0;padding:11px 22px;
-  border:1px solid rgba(224,192,130,.65);border-radius:30px;
-  background:rgba(255,255,255,.07);color:#f3dcae;
-  font-family:inherit;font-size:15px;cursor:pointer
-}
-.indietro:hover{background:rgba(255,255,255,.15)}
 
 /* PIÈ DI PAGINA */
 footer{
@@ -456,6 +462,7 @@ footer{
   .schermata{padding:20px 14px 24px}
   .barra-alto{padding-right:54px;margin-bottom:16px}
   .pulsante-carrello{width:42px;height:42px;font-size:19px}
+  .messaggio-ordine{min-height:96px;max-height:22vh}
   footer{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -496,10 +503,22 @@ footer{
 
   <div class="azioni-carrello">
     <p class="totale-carrello" id="totaleCarrello"></p>
+
+    <div class="blocco-messaggio" id="bloccoMessaggio">
+      <label class="etichetta-messaggio" for="messaggioOrdine">
+        Messaggio creato dalla tua selezione
+      </label>
+      <textarea id="messaggioOrdine" class="messaggio-ordine" maxlength="1400"
+        aria-describedby="suggerimentoMessaggio"></textarea>
+      <span class="suggerimento-messaggio" id="suggerimentoMessaggio">
+        Puoi modificarlo prima di inviare
+      </span>
+    </div>
+
     <button class="invia-ordine" id="inviaOrdine" type="button"
       onclick="inviaOrdineCarrello()" disabled>✦ INVIA ORDINE</button>
     <button class="copia-ordine" id="copiaOrdine" type="button"
-      onclick="copiaOrdine()" disabled>⧉ COPIA ORDINE</button>
+      onclick="copiaOrdine()" disabled>⧉ COPIA MESSAGGIO</button>
     <button class="svuota-carrello" id="svuotaCarrello" type="button"
       onclick="svuotaCarrello(true)" disabled>SVUOTA CARRELLO</button>
   </div>
@@ -873,7 +892,7 @@ function leggiNote(){
   const campo = document.getElementById("noteCliente");
   if(!campo) return "";
 
-  // Le a capo vengono compattate per non spezzare la riga nell'elenco
+  // Gli a capo vengono compattati per non spezzare l'elenco
   return campo.value.trim().replace(/\s*\n+\s*/g, " ").slice(0, 300);
 }
 
@@ -947,11 +966,12 @@ function disegnaCarrello(){
   const lista = document.getElementById("listaCarrello");
   const badge = document.getElementById("badgeCarrello");
   const totale = document.getElementById("totaleCarrello");
+  const bloccoMessaggio = document.getElementById("bloccoMessaggio");
   const invia = document.getElementById("inviaOrdine");
   const copia = document.getElementById("copiaOrdine");
   const svuota = document.getElementById("svuotaCarrello");
 
-  if(!lista || !badge || !totale || !invia || !copia || !svuota) return;
+  if(!lista || !badge || !totale || !bloccoMessaggio || !invia || !copia || !svuota) return;
 
   lista.innerHTML = "";
 
@@ -1009,9 +1029,90 @@ function disegnaCarrello(){
     ? "Nessun articolo"
     : carrello.length + (carrello.length === 1 ? " articolo nel carrello" : " articoli nel carrello");
 
+  bloccoMessaggio.style.display = vuoto ? "none" : "grid";
+
   invia.disabled = vuoto;
   copia.disabled = vuoto;
   svuota.disabled = vuoto;
+
+  // Il messaggio viene rigenerato dalla selezione attuale
+  aggiornaMessaggioOrdine();
+}
+
+/* MESSAGGIO GENERATO DALLA SELEZIONE */
+
+function componiOrdine(){
+  if(carrello.length === 0) return "";
+
+  const righe = [
+    "✨ BENVENUTI MAGHETTI ✨",
+    ""
+  ];
+
+  righe.push(carrello.length === 1
+    ? "🛒 Ho selezionato questo articolo:"
+    : "🛒 Ho selezionato " + carrello.length + " articoli:");
+
+  righe.push("");
+
+  let conNote = false;
+  let daConcordare = false;
+
+  carrello.forEach((voce, indice)=>{
+    righe.push((indice + 1) + ") " + voce.categoria + " — " + voce.titolo);
+
+    if(voce.quantita === "Da concordare"){
+      daConcordare = true;
+      righe.push("   Quantità: da definire insieme");
+    }else{
+      righe.push("   Quantità: " + voce.quantita);
+    }
+
+    if(voce.note){
+      conNote = true;
+      righe.push("   Note: " + voce.note);
+    }
+
+    righe.push("");
+  });
+
+  righe.push("— — —");
+  righe.push("");
+
+  if(daConcordare){
+    righe.push("Per alcuni articoli la quantità è ancora da definire.");
+  }
+
+  if(conNote){
+    righe.push("Trovi le mie indicazioni nelle note qui sopra.");
+  }
+
+  if(conNote || daConcordare){
+    righe.push("Mi confermate disponibilità, importo totale e modalità di consegna?");
+  }else{
+    righe.push("Mi confermate disponibilità e importo totale?");
+  }
+
+  righe.push("Grazie!");
+
+  return righe.join("\n");
+}
+
+function aggiornaMessaggioOrdine(){
+  const campo = document.getElementById("messaggioOrdine");
+  if(!campo) return;
+
+  campo.value = componiOrdine();
+}
+
+function testoOrdine(){
+  const campo = document.getElementById("messaggioOrdine");
+  const scritto = campo ? campo.value.trim() : "";
+
+  // Se il cliente ha modificato o svuotato il testo, vale quello
+  if(scritto) return scritto;
+
+  return componiOrdine();
 }
 
 function apriCarrello(){
@@ -1034,56 +1135,32 @@ function chiudiCarrello(){
   document.getElementById("pulsanteCarrello").setAttribute("aria-expanded","false");
 }
 
-/* COMPOSIZIONE ORDINE */
-
-function componiOrdine(){
-  if(carrello.length === 0) return "";
-
-  const righe = [
-    "✨ BENVENUTI MAGHETTI ✨",
-    "",
-    "🛒 NUOVO ORDINE",
-    ""
-  ];
-
-  carrello.forEach((voce, indice)=>{
-    righe.push((indice + 1) + ") " + voce.categoria);
-    righe.push("   Articolo: " + voce.titolo);
-    righe.push("   Quantità: " + voce.quantita);
-    if(voce.note){
-      righe.push("   Note: " + voce.note);
-    }
-    righe.push("");
-  });
-
-  righe.push("Articoli totali: " + carrello.length);
-  righe.push("");
-  righe.push("— — —");
-  righe.push("");
-  righe.push("Ciao! Vorrei procedere con questo ordine.");
-  righe.push("Mi confermate disponibilità, importo totale e modalità di consegna? Grazie!");
-
-  return righe.join("\n");
-}
+/* INVIO E COPIA */
 
 function inviaOrdineCarrello(){
-  if(!accessoAutorizzato) return;
+  if(!accessoAutorizzato || carrello.length === 0) return;
 
-  const testo = componiOrdine();
-  if(!testo) return;
+  const testo = testoOrdine();
+  if(!testo){
+    avvisa("Scrivi almeno una riga");
+    return;
+  }
 
   apriChatTelegram(testo);
 }
 
 function copiaOrdine(){
-  if(!accessoAutorizzato) return;
+  if(!accessoAutorizzato || carrello.length === 0) return;
 
-  const testo = componiOrdine();
-  if(!testo) return;
+  const testo = testoOrdine();
+  if(!testo){
+    avvisa("Scrivi almeno una riga");
+    return;
+  }
 
   if(navigator.clipboard && window.isSecureContext){
     navigator.clipboard.writeText(testo)
-      .then(()=> avvisa("Ordine copiato"))
+      .then(()=> avvisa("Messaggio copiato"))
       .catch(()=> copiaOrdineFallback(testo));
   }else{
     copiaOrdineFallback(testo);
@@ -1103,7 +1180,7 @@ function copiaOrdineFallback(testo){
 
   try{
     document.execCommand("copy");
-    avvisa("Ordine copiato");
+    avvisa("Messaggio copiato");
   }catch(errore){
     avvisa("Copia non riuscita");
   }
