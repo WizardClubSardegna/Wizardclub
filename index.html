@@ -114,6 +114,148 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
 .freccia-indietro:hover{background:#3a2338;transform:scale(1.08)}
 .freccia-indietro:active{transform:scale(.94)}
 
+/* CARRELLO: PULSANTE */
+.pulsante-carrello{
+  position:fixed;
+  top:calc(14px + env(safe-area-inset-top));
+  right:14px;
+  z-index:1500;
+  width:46px;height:46px;
+  display:none;align-items:center;justify-content:center;
+  border:1px solid #d6b36e;border-radius:50%;
+  background:rgba(20,11,27,.9);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  color:#f6d98b;font-size:20px;line-height:1;cursor:pointer;
+  box-shadow:0 0 16px rgba(0,0,0,.5);
+  transition:transform .2s,background .2s
+}
+.pulsante-carrello.attivo{display:flex}
+.pulsante-carrello:hover{background:#3a2338;transform:scale(1.08)}
+.pulsante-carrello:active{transform:scale(.94)}
+.badge-carrello{
+  position:absolute;top:-4px;right:-4px;
+  min-width:21px;height:21px;padding:0 5px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:11px;background:#a20e20;color:#fff3d4;
+  font-family:Arial,sans-serif;font-size:12px;font-weight:bold;
+  box-shadow:0 0 8px rgba(200,30,45,.8)
+}
+.badge-carrello.vuoto{display:none}
+
+/* CARRELLO: PANNELLO */
+.velo-carrello{
+  position:fixed;inset:0;z-index:1850;
+  background:rgba(5,3,10,.6);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .25s
+}
+.velo-carrello.aperto{opacity:1;pointer-events:auto}
+.pannello-carrello{
+  position:fixed;top:0;right:0;bottom:0;z-index:1900;
+  width:min(370px,92vw);
+  display:flex;flex-direction:column;
+  background:linear-gradient(160deg,#1d1024,#0b0714);
+  border-left:1px solid #d6b36e;
+  box-shadow:-10px 0 35px rgba(0,0,0,.6);
+  transform:translateX(105%);
+  transition:transform .3s ease
+}
+.pannello-carrello.aperto{transform:translateX(0)}
+.intestazione-carrello{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:18px 16px;
+  border-bottom:1px solid rgba(214,179,110,.4)
+}
+.intestazione-carrello h2{
+  color:#f6d98b;font-size:20px;letter-spacing:2px;
+  text-shadow:0 0 10px rgba(231,184,90,.4)
+}
+.chiudi-carrello{
+  width:34px;height:34px;display:flex;align-items:center;
+  justify-content:center;border:1px solid rgba(214,179,110,.6);
+  border-radius:50%;background:transparent;color:#f6d98b;
+  font-size:18px;font-family:inherit;cursor:pointer;transition:.2s
+}
+.chiudi-carrello:hover{background:rgba(255,255,255,.1)}
+.lista-carrello{
+  flex:1;overflow-y:auto;padding:14px;
+  display:flex;flex-direction:column;gap:12px
+}
+.carrello-vuoto{
+  margin:auto;padding:20px;text-align:center;
+  color:#cbbd9e;font-size:15px;line-height:1.6
+}
+.carrello-vuoto .icona{font-size:40px;display:block;margin-bottom:12px;opacity:.6}
+.riga-carrello{
+  position:relative;padding:13px 40px 13px 14px;
+  border:1px solid rgba(214,179,110,.5);border-radius:14px;
+  background:rgba(91,48,77,.35);text-align:left
+}
+.riga-carrello .categoria{
+  display:block;font-size:11px;letter-spacing:2px;
+  color:#c9a86a;margin-bottom:4px
+}
+.riga-carrello .titolo{
+  display:block;font-size:15px;color:#f6dda5;
+  line-height:1.4;margin-bottom:6px
+}
+.riga-carrello .quantita{
+  display:inline-block;padding:3px 10px;border-radius:20px;
+  border:1px solid rgba(214,179,110,.6);
+  font-size:13px;color:#fff0cd;background:rgba(0,0,0,.3)
+}
+.riga-carrello .note{
+  display:block;margin-top:8px;font-size:12px;
+  color:#cbbd9e;line-height:1.5;font-style:italic;word-break:break-word
+}
+.rimuovi-riga{
+  position:absolute;top:11px;right:9px;
+  width:24px;height:24px;display:flex;align-items:center;
+  justify-content:center;border:1px solid rgba(214,179,110,.5);
+  border-radius:50%;background:transparent;color:#ff9b9b;
+  font-size:14px;font-family:inherit;cursor:pointer
+}
+.rimuovi-riga:hover{background:rgba(200,30,45,.3)}
+.azioni-carrello{
+  padding:14px 16px calc(16px + env(safe-area-inset-bottom));
+  border-top:1px solid rgba(214,179,110,.4);
+  display:grid;grid-template-columns:1fr;gap:10px;
+  background:rgba(8,5,17,.6)
+}
+.totale-carrello{
+  font-size:14px;color:#e7d9bd;text-align:center;margin-bottom:2px
+}
+.invia-ordine{
+  width:100%;padding:14px;border:1px solid #e5c27c;
+  border-radius:30px;background:linear-gradient(135deg,#a20e20,#650614);
+  color:#fff3d4;font-family:inherit;font-size:16px;
+  font-weight:bold;letter-spacing:2px;cursor:pointer;
+  box-shadow:0 0 16px rgba(200,30,45,.45)
+}
+.invia-ordine:disabled{
+  opacity:.45;cursor:not-allowed;box-shadow:none
+}
+.svuota-carrello{
+  width:100%;padding:11px;border:1px solid rgba(224,192,130,.55);
+  border-radius:30px;background:transparent;color:#f3dcae;
+  font-family:inherit;font-size:14px;cursor:pointer
+}
+.svuota-carrello:hover{background:rgba(255,255,255,.08)}
+
+/* AVVISO */
+.avviso-carrello{
+  position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));
+  transform:translate(-50%,14px);z-index:1950;
+  padding:12px 22px;border:1px solid #d6b36e;border-radius:30px;
+  background:rgba(30,15,35,.96);color:#f6dda5;
+  font-size:14px;letter-spacing:1px;
+  box-shadow:0 0 20px rgba(0,0,0,.6);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s
+}
+.avviso-carrello.visibile{opacity:1;transform:translate(-50%,0)}
+
 /* MENU */
 .pulsante-menu{
   position:relative;display:block;width:min(280px,90%);
@@ -171,7 +313,7 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
   display:grid;grid-template-columns:repeat(3,1fr);
   gap:16px;margin-top:20px
 }
-.categoria{
+.categoria-griglia .categoria{
   min-height:110px;display:flex;align-items:center;
   justify-content:center;padding:20px 10px;
   border:1px solid #cba65e;border-radius:16px;
@@ -179,7 +321,7 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
   color:#f5d994;font-size:24px;font-weight:bold;
   letter-spacing:2px;cursor:pointer;transition:.25s
 }
-.categoria:hover{
+.categoria-griglia .categoria:hover{
   transform:translateY(-4px);
   background:linear-gradient(145deg,#79425e,#30203d);
   box-shadow:0 0 18px rgba(229,190,112,.25)
@@ -261,6 +403,12 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
   font-weight:bold;letter-spacing:1px;cursor:pointer;transition:.2s
 }
 .azione:hover{background:linear-gradient(135deg,#a52b49,#641a37);transform:scale(1.02)}
+.azione.principale{
+  border-color:#e5c27c;
+  background:linear-gradient(135deg,#a20e20,#650614);
+  box-shadow:0 0 16px rgba(200,30,45,.4)
+}
+.azione.principale:hover{background:linear-gradient(135deg,#c1182c,#7a0718)}
 .indietro{
   display:inline-block;margin:22px auto 0;padding:11px 22px;
   border:1px solid rgba(224,192,130,.65);border-radius:30px;
@@ -283,12 +431,13 @@ footer{
 @media(max-width:650px){
   main{padding:20px 13px 145px}
   .categoria-griglia{grid-template-columns:1fr}
-  .categoria{min-height:75px}
+  .categoria-griglia .categoria{min-height:75px}
   .lista-sezioni{grid-template-columns:1fr}
   .galleria{grid-template-columns:1fr}
   .spazio-media{min-height:160px}
   .schermata{padding:22px 14px}
-  .freccia-indietro{width:42px;height:42px;font-size:22px}
+  .freccia-indietro,.pulsante-carrello{width:42px;height:42px;font-size:19px}
+  .freccia-indietro{font-size:22px}
   footer{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -309,6 +458,38 @@ footer{
 <!-- FRECCIA INDIETRO -->
 <button class="freccia-indietro" id="frecciaIndietro" type="button"
   onclick="vaiIndietro()" aria-label="Torna indietro">←</button>
+
+<!-- CARRELLO -->
+<button class="pulsante-carrello" id="pulsanteCarrello" type="button"
+  onclick="apriCarrello()" aria-label="Apri il carrello"
+  aria-expanded="false" aria-controls="pannelloCarrello">
+  🛒
+  <span class="badge-carrello vuoto" id="badgeCarrello">0</span>
+</button>
+
+<div class="velo-carrello" id="veloCarrello" onclick="chiudiCarrello()" aria-hidden="true"></div>
+
+<aside class="pannello-carrello" id="pannelloCarrello"
+  aria-label="Carrello" aria-hidden="true">
+
+  <div class="intestazione-carrello">
+    <h2>🛒 CARRELLO</h2>
+    <button class="chiudi-carrello" type="button"
+      onclick="chiudiCarrello()" aria-label="Chiudi il carrello">✕</button>
+  </div>
+
+  <div class="lista-carrello" id="listaCarrello"></div>
+
+  <div class="azioni-carrello">
+    <p class="totale-carrello" id="totaleCarrello"></p>
+    <button class="invia-ordine" id="inviaOrdine" type="button"
+      onclick="inviaOrdineCarrello()" disabled>✦ INVIA ORDINE</button>
+    <button class="svuota-carrello" type="button"
+      onclick="svuotaCarrello(true)">SVUOTA CARRELLO</button>
+  </div>
+</aside>
+
+<div class="avviso-carrello" id="avvisoCarrello" role="status" aria-live="polite"></div>
 
 <!-- ACCESSO -->
 <div class="schermata-accesso" id="schermataAccesso">
@@ -431,11 +612,14 @@ footer{
       <button class="azione" onclick="azioneMenu('VISUALIZZA PRODOTTO')">
         ✦ VISUALIZZA PRODOTTO
       </button>
+      <button class="azione principale" onclick="aggiungiAlCarrello()">
+        🛒 AGGIUNGI AL CARRELLO
+      </button>
       <button class="azione" onclick="azioneMenu('INFORMAZIONI IN PRIVATO')">
         ✦ INFORMAZIONI IN PRIVATO
       </button>
       <button class="azione" onclick="azioneMenu('ORDINA ORA')">
-        ✦ ORDINA ORA
+        ✦ ORDINA ORA SUBITO
       </button>
     </div>
   </div>
@@ -469,6 +653,10 @@ const QUANTITA_CATEGORIE = {
 let accessoAutorizzato = false;
 let aperturaTelegramInCorso = false;
 
+// Carrello: ogni voce ha id, categoria, titolo, quantita, note
+let carrello = [];
+let contatoreCarrello = 0;
+
 /* ACCESSO */
 
 function verificaPassword(evento){
@@ -482,6 +670,8 @@ function verificaPassword(evento){
     document.getElementById("schermataAccesso").classList.add("nascosta");
     campo.value = "";
     errore.textContent = "";
+
+    document.getElementById("pulsanteCarrello").classList.add("attivo");
 
     window.scrollTo({top:0, behavior:"smooth"});
 
@@ -516,6 +706,11 @@ function aggiornaFreccia(){
 function vaiIndietro(){
   if(!accessoAutorizzato) return;
 
+  if(document.getElementById("pannelloCarrello").classList.contains("aperto")){
+    chiudiCarrello();
+    return;
+  }
+
   if(document.getElementById("schermataProdotto").classList.contains("visibile")){
     tornaSezioni();
     return;
@@ -547,6 +742,11 @@ function bloccoAccesso(){
 
   categoriaCorrente = "";
   sezioneCorrente = null;
+
+  chiudiCarrello();
+  svuotaCarrello(false);
+
+  document.getElementById("pulsanteCarrello").classList.remove("attivo");
 
   aggiornaFreccia();
   window.scrollTo(0,0);
@@ -667,6 +867,156 @@ function pulisciNote(){
   const conteggio = document.getElementById("conteggioNote");
   if(campo) campo.value = "";
   if(conteggio) conteggio.textContent = "0 / 300";
+}
+
+/* CARRELLO */
+
+function avvisa(testo){
+  const avviso = document.getElementById("avvisoCarrello");
+  if(!avviso) return;
+
+  avviso.textContent = testo;
+  avviso.classList.add("visibile");
+
+  clearTimeout(avviso.timerAvviso);
+  avviso.timerAvviso = setTimeout(()=>{
+    avviso.classList.remove("visibile");
+  }, 2200);
+}
+
+function aggiungiAlCarrello(){
+  if(!accessoAutorizzato) return;
+
+  const prodotto = categorie[categoriaCorrente]?.[sezioneCorrente];
+  if(!prodotto) return;
+
+  carrello.push({
+    id: "voce-" + (++contatoreCarrello),
+    categoria: categoriaCorrente,
+    titolo: prodotto.titolo,
+    quantita: leggiQuantita(),
+    note: leggiNote()
+  });
+
+  disegnaCarrello();
+  avvisa("✦ Aggiunto al carrello");
+}
+
+function rimuoviDalCarrello(id){
+  carrello = carrello.filter(voce=> voce.id !== id);
+  disegnaCarrello();
+}
+
+function svuotaCarrello(conAvviso){
+  carrello = [];
+  disegnaCarrello();
+  if(conAvviso) avvisa("Carrello svuotato");
+}
+
+function disegnaCarrello(){
+  const lista = document.getElementById("listaCarrello");
+  const badge = document.getElementById("badgeCarrello");
+  const totale = document.getElementById("totaleCarrello");
+  const invia = document.getElementById("inviaOrdine");
+
+  if(!lista || !badge || !totale || !invia) return;
+
+  lista.innerHTML = "";
+
+  if(carrello.length === 0){
+    const vuoto = document.createElement("div");
+    vuoto.className = "carrello-vuoto";
+    vuoto.innerHTML = '<span class="icona">🕸️</span>Il carrello è vuoto.<br>Apri una scheda e aggiungi un articolo.';
+    lista.appendChild(vuoto);
+  }else{
+    carrello.forEach(voce=>{
+      const riga = document.createElement("div");
+      riga.className = "riga-carrello";
+
+      const categoria = document.createElement("span");
+      categoria.className = "categoria";
+      categoria.textContent = voce.categoria;
+
+      const titolo = document.createElement("span");
+      titolo.className = "titolo";
+      titolo.textContent = voce.titolo;
+
+      const quantita = document.createElement("span");
+      quantita.className = "quantita";
+      quantita.textContent = voce.quantita;
+
+      riga.appendChild(categoria);
+      riga.appendChild(titolo);
+      riga.appendChild(quantita);
+
+      if(voce.note){
+        const note = document.createElement("span");
+        note.className = "note";
+        note.textContent = "Note: " + voce.note;
+        riga.appendChild(note);
+      }
+
+      const rimuovi = document.createElement("button");
+      rimuovi.className = "rimuovi-riga";
+      rimuovi.type = "button";
+      rimuovi.textContent = "✕";
+      rimuovi.setAttribute("aria-label", "Rimuovi " + voce.titolo);
+      rimuovi.addEventListener("click", ()=> rimuoviDalCarrello(voce.id));
+      riga.appendChild(rimuovi);
+
+      lista.appendChild(riga);
+    });
+  }
+
+  badge.textContent = String(carrello.length);
+  badge.classList.toggle("vuoto", carrello.length === 0);
+
+  totale.textContent = carrello.length === 0
+    ? "Nessun articolo"
+    : carrello.length + (carrello.length === 1 ? " articolo nel carrello" : " articoli nel carrello");
+
+  invia.disabled = carrello.length === 0;
+}
+
+function apriCarrello(){
+  if(!accessoAutorizzato) return;
+
+  disegnaCarrello();
+  document.getElementById("pannelloCarrello").classList.add("aperto");
+  document.getElementById("pannelloCarrello").setAttribute("aria-hidden","false");
+  document.getElementById("veloCarrello").classList.add("aperto");
+  document.getElementById("pulsanteCarrello").setAttribute("aria-expanded","true");
+}
+
+function chiudiCarrello(){
+  const pannello = document.getElementById("pannelloCarrello");
+  if(!pannello || !pannello.classList.contains("aperto")) return;
+
+  pannello.classList.remove("aperto");
+  pannello.setAttribute("aria-hidden","true");
+  document.getElementById("veloCarrello").classList.remove("aperto");
+  document.getElementById("pulsanteCarrello").setAttribute("aria-expanded","false");
+}
+
+function inviaOrdineCarrello(){
+  if(!accessoAutorizzato || carrello.length === 0) return;
+
+  let messaggio = "✨ BENVENUTI MAGHETTI ✨\n\nNUOVO ORDINE\n\n";
+
+  carrello.forEach((voce, indice)=>{
+    messaggio += (indice + 1) + ") " + voce.categoria + " – " + voce.titolo + "\n";
+    messaggio += "   Quantità: " + voce.quantita + "\n";
+    if(voce.note){
+      messaggio += "   Note: " + voce.note + "\n";
+    }
+    messaggio += "\n";
+  });
+
+  messaggio += "Totale articoli: " + carrello.length + "\n\n" +
+               "Ciao! Vorrei procedere con questo ordine.\n" +
+               "Mi confermi disponibilità e totale? Grazie!";
+
+  apriChatTelegram(messaggio);
 }
 
 /* GESTIONE SCHERMATE */
@@ -826,7 +1176,6 @@ function azioneMenu(azione){
     return;
   }
 
-  // Quantità e note vengono lette qui: valgono per entrambe le azioni
   const quantita = leggiQuantita();
   const note = leggiNote();
 
@@ -901,6 +1250,7 @@ document.addEventListener("keydown", (evento)=>{
 })();
 
 preparaQuantita();
+disegnaCarrello();
 
 </script>
 </body>
