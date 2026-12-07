@@ -93,26 +93,30 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
 .video-benvenuto video{display:block;width:100%;max-height:390px;object-fit:cover}
 .sottotitolo{color:#ead9b5;font-size:19px;line-height:1.6;margin:15px auto 30px}
 
-/* FRECCIA INDIETRO */
-.freccia-indietro{
-  position:fixed;
-  top:calc(14px + env(safe-area-inset-top));
-  left:14px;
-  z-index:1500;
-  width:46px;height:46px;
-  display:none;align-items:center;justify-content:center;
-  border:1px solid #d6b36e;border-radius:50%;
-  background:rgba(20,11,27,.9);
-  backdrop-filter:blur(6px);
-  -webkit-backdrop-filter:blur(6px);
-  color:#f6d98b;font-family:inherit;font-size:24px;line-height:1;
-  cursor:pointer;
-  box-shadow:0 0 16px rgba(0,0,0,.5);
-  transition:transform .2s,background .2s
+/* BARRA CON FRECCIA (dentro la schermata) */
+.barra-alto{
+  display:flex;align-items:center;gap:12px;
+  margin:0 0 18px;padding-right:58px;text-align:left
 }
-.freccia-indietro.visibile{display:flex}
-.freccia-indietro:hover{background:#3a2338;transform:scale(1.08)}
-.freccia-indietro:active{transform:scale(.94)}
+.freccia-alto{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 15px 8px 12px;
+  border:1px solid rgba(214,179,110,.7);border-radius:30px;
+  background:linear-gradient(135deg,rgba(122,68,95,.8),rgba(30,18,42,.92));
+  color:#f6d98b;font-family:inherit;font-size:14px;
+  letter-spacing:1px;cursor:pointer;
+  box-shadow:0 0 14px rgba(220,174,85,.16);
+  transition:transform .2s,background .2s,box-shadow .2s
+}
+.freccia-alto .segno{
+  font-size:17px;line-height:1;transition:transform .2s
+}
+.freccia-alto:hover{
+  background:linear-gradient(135deg,#8a4f6b,#3a2338);
+  box-shadow:0 0 18px rgba(255,190,100,.32)
+}
+.freccia-alto:hover .segno{transform:translateX(-3px)}
+.freccia-alto:active{transform:scale(.96)}
 
 /* CARRELLO: PULSANTE */
 .pulsante-carrello{
@@ -142,6 +146,12 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
   box-shadow:0 0 8px rgba(200,30,45,.8)
 }
 .badge-carrello.vuoto{display:none}
+.badge-carrello.pulsa{animation:pulsazioneBadge .4s ease}
+@keyframes pulsazioneBadge{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.45)}
+  100%{transform:scale(1)}
+}
 
 /* CARRELLO: PANNELLO */
 .velo-carrello{
@@ -237,12 +247,20 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
 .invia-ordine:disabled{
   opacity:.45;cursor:not-allowed;box-shadow:none
 }
+.copia-ordine{
+  width:100%;padding:11px;border:1px solid rgba(224,192,130,.55);
+  border-radius:30px;background:transparent;color:#f3dcae;
+  font-family:inherit;font-size:14px;letter-spacing:1px;cursor:pointer
+}
+.copia-ordine:hover{background:rgba(255,255,255,.08)}
+.copia-ordine:disabled{opacity:.45;cursor:not-allowed}
 .svuota-carrello{
   width:100%;padding:11px;border:1px solid rgba(224,192,130,.55);
   border-radius:30px;background:transparent;color:#f3dcae;
   font-family:inherit;font-size:14px;cursor:pointer
 }
 .svuota-carrello:hover{background:rgba(255,255,255,.08)}
+.svuota-carrello:disabled{opacity:.45;cursor:not-allowed}
 
 /* AVVISO */
 .avviso-carrello{
@@ -292,7 +310,7 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
 
 /* SCHERMATE */
 .schermata{
-  display:none;width:100%;margin:30px auto;padding:25px 20px;
+  display:none;width:100%;margin:30px auto;padding:22px 20px 26px;
   border:1px solid rgba(221,185,112,.45);border-radius:22px;
   background:rgba(12,8,22,.88);box-shadow:0 0 25px rgba(0,0,0,.35);
   animation:animazione .4s ease
@@ -404,7 +422,7 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
 }
 .azione:hover{background:linear-gradient(135deg,#a52b49,#641a37);transform:scale(1.02)}
 .azione.principale{
-  border-color:#e5c27c;
+  border-color:#e5c27c;font-size:16px;
   background:linear-gradient(135deg,#a20e20,#650614);
   box-shadow:0 0 16px rgba(200,30,45,.4)
 }
@@ -435,9 +453,9 @@ footer{
   .lista-sezioni{grid-template-columns:1fr}
   .galleria{grid-template-columns:1fr}
   .spazio-media{min-height:160px}
-  .schermata{padding:22px 14px}
-  .freccia-indietro,.pulsante-carrello{width:42px;height:42px;font-size:19px}
-  .freccia-indietro{font-size:22px}
+  .schermata{padding:20px 14px 24px}
+  .barra-alto{padding-right:54px;margin-bottom:16px}
+  .pulsante-carrello{width:42px;height:42px;font-size:19px}
   footer{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -454,10 +472,6 @@ footer{
   <source src="VID_20261205_210307_281.mp4" type="video/mp4">
 </video>
 <div class="superficie-overlay"></div>
-
-<!-- FRECCIA INDIETRO -->
-<button class="freccia-indietro" id="frecciaIndietro" type="button"
-  onclick="vaiIndietro()" aria-label="Torna indietro">←</button>
 
 <!-- CARRELLO -->
 <button class="pulsante-carrello" id="pulsanteCarrello" type="button"
@@ -484,8 +498,10 @@ footer{
     <p class="totale-carrello" id="totaleCarrello"></p>
     <button class="invia-ordine" id="inviaOrdine" type="button"
       onclick="inviaOrdineCarrello()" disabled>✦ INVIA ORDINE</button>
-    <button class="svuota-carrello" type="button"
-      onclick="svuotaCarrello(true)">SVUOTA CARRELLO</button>
+    <button class="copia-ordine" id="copiaOrdine" type="button"
+      onclick="copiaOrdine()" disabled>⧉ COPIA ORDINE</button>
+    <button class="svuota-carrello" id="svuotaCarrello" type="button"
+      onclick="svuotaCarrello(true)" disabled>SVUOTA CARRELLO</button>
   </div>
 </aside>
 
@@ -538,6 +554,13 @@ footer{
 
 <!-- CATEGORIE -->
 <section class="schermata" id="schermataCategorie">
+  <div class="barra-alto">
+    <button class="freccia-alto" type="button" onclick="tornaHome()"
+      aria-label="Torna alla home">
+      <span class="segno" aria-hidden="true">←</span> Home
+    </button>
+  </div>
+
   <h2 class="titolo-sezione">IL NOSTRO MENÙ ✨</h2>
   <p class="descrizione-intro">Scegli una categoria per entrare nella sua schermata.</p>
 
@@ -546,20 +569,31 @@ footer{
     <button class="categoria" onclick="apriCategoria('WEEDA')">✧ WEEDA ✧</button>
     <button class="categoria" onclick="apriCategoria('HASI')">✧ HASI ✧</button>
   </div>
-
-  <button class="indietro" onclick="tornaHome()">← TORNA ALLA HOME</button>
 </section>
 
 <!-- SEZIONI -->
 <section class="schermata" id="schermataSezioni">
+  <div class="barra-alto">
+    <button class="freccia-alto" type="button" onclick="tornaCategorie()"
+      aria-label="Torna alle categorie">
+      <span class="segno" aria-hidden="true">←</span> Categorie
+    </button>
+  </div>
+
   <h2 class="titolo-sezione" id="titoloCategoria"></h2>
   <p class="descrizione-intro">Scegli una delle sezioni disponibili per visualizzare la scheda.</p>
   <div class="lista-sezioni" id="listaSezioni"></div>
-  <button class="indietro" onclick="tornaCategorie()">← TORNA ALLE CATEGORIE</button>
 </section>
 
 <!-- PRODOTTO -->
 <section class="schermata" id="schermataProdotto">
+  <div class="barra-alto">
+    <button class="freccia-alto" type="button" onclick="tornaSezioni()"
+      aria-label="Torna alle sezioni">
+      <span class="segno" aria-hidden="true">←</span> Sezioni
+    </button>
+  </div>
+
   <div class="scheda-prodotto">
     <h3 id="titoloProdotto"></h3>
     <p class="descrizione-prodotto" id="descrizioneProdotto"></p>
@@ -609,22 +643,14 @@ footer{
     </div>
 
     <div class="azioni-prodotto">
-      <button class="azione" onclick="azioneMenu('VISUALIZZA PRODOTTO')">
-        ✦ VISUALIZZA PRODOTTO
-      </button>
       <button class="azione principale" onclick="aggiungiAlCarrello()">
         🛒 AGGIUNGI AL CARRELLO
       </button>
-      <button class="azione" onclick="azioneMenu('INFORMAZIONI IN PRIVATO')">
-        ✦ INFORMAZIONI IN PRIVATO
-      </button>
-      <button class="azione" onclick="azioneMenu('ORDINA ORA')">
-        ✦ ORDINA ORA SUBITO
+      <button class="azione" onclick="visualizzaProdotto()">
+        ✦ VISUALIZZA PRODOTTO
       </button>
     </div>
   </div>
-
-  <button class="indietro" onclick="tornaSezioni()">← TORNA ALLE SEZIONI</button>
 </section>
 
 </main>
@@ -689,19 +715,7 @@ function mostraPassword(){
   campo.type = campo.type === "password" ? "text" : "password";
 }
 
-/* FRECCIA INDIETRO */
-
-function aggiornaFreccia(){
-  const freccia = document.getElementById("frecciaIndietro");
-  if(!freccia) return;
-
-  const dentroSchermata = accessoAutorizzato && schermate.some(nome=>{
-    const el = document.getElementById(nome);
-    return el && el.classList.contains("visibile");
-  });
-
-  freccia.classList.toggle("visibile", dentroSchermata);
-}
+/* NAVIGAZIONE INDIETRO */
 
 function vaiIndietro(){
   if(!accessoAutorizzato) return;
@@ -748,7 +762,6 @@ function bloccoAccesso(){
 
   document.getElementById("pulsanteCarrello").classList.remove("attivo");
 
-  aggiornaFreccia();
   window.scrollTo(0,0);
 
   document.getElementById("schermataAccesso").classList.remove("nascosta");
@@ -859,7 +872,9 @@ function leggiQuantita(){
 function leggiNote(){
   const campo = document.getElementById("noteCliente");
   if(!campo) return "";
-  return campo.value.trim().slice(0, 300);
+
+  // Le a capo vengono compattate per non spezzare la riga nell'elenco
+  return campo.value.trim().replace(/\s*\n+\s*/g, " ").slice(0, 300);
 }
 
 function pulisciNote(){
@@ -884,6 +899,15 @@ function avvisa(testo){
   }, 2200);
 }
 
+function pulsaBadge(){
+  const badge = document.getElementById("badgeCarrello");
+  if(!badge) return;
+
+  badge.classList.remove("pulsa");
+  void badge.offsetWidth;
+  badge.classList.add("pulsa");
+}
+
 function aggiungiAlCarrello(){
   if(!accessoAutorizzato) return;
 
@@ -899,15 +923,21 @@ function aggiungiAlCarrello(){
   });
 
   disegnaCarrello();
+  pulsaBadge();
   avvisa("✦ Aggiunto al carrello");
+
+  pulisciNote();
 }
 
 function rimuoviDalCarrello(id){
   carrello = carrello.filter(voce=> voce.id !== id);
   disegnaCarrello();
+  avvisa("Articolo rimosso");
 }
 
 function svuotaCarrello(conAvviso){
+  if(carrello.length === 0 && !conAvviso) return;
+
   carrello = [];
   disegnaCarrello();
   if(conAvviso) avvisa("Carrello svuotato");
@@ -918,8 +948,10 @@ function disegnaCarrello(){
   const badge = document.getElementById("badgeCarrello");
   const totale = document.getElementById("totaleCarrello");
   const invia = document.getElementById("inviaOrdine");
+  const copia = document.getElementById("copiaOrdine");
+  const svuota = document.getElementById("svuotaCarrello");
 
-  if(!lista || !badge || !totale || !invia) return;
+  if(!lista || !badge || !totale || !invia || !copia || !svuota) return;
 
   lista.innerHTML = "";
 
@@ -968,14 +1000,18 @@ function disegnaCarrello(){
     });
   }
 
-  badge.textContent = String(carrello.length);
-  badge.classList.toggle("vuoto", carrello.length === 0);
+  const vuoto = carrello.length === 0;
 
-  totale.textContent = carrello.length === 0
+  badge.textContent = String(carrello.length);
+  badge.classList.toggle("vuoto", vuoto);
+
+  totale.textContent = vuoto
     ? "Nessun articolo"
     : carrello.length + (carrello.length === 1 ? " articolo nel carrello" : " articoli nel carrello");
 
-  invia.disabled = carrello.length === 0;
+  invia.disabled = vuoto;
+  copia.disabled = vuoto;
+  svuota.disabled = vuoto;
 }
 
 function apriCarrello(){
@@ -998,25 +1034,81 @@ function chiudiCarrello(){
   document.getElementById("pulsanteCarrello").setAttribute("aria-expanded","false");
 }
 
-function inviaOrdineCarrello(){
-  if(!accessoAutorizzato || carrello.length === 0) return;
+/* COMPOSIZIONE ORDINE */
 
-  let messaggio = "✨ BENVENUTI MAGHETTI ✨\n\nNUOVO ORDINE\n\n";
+function componiOrdine(){
+  if(carrello.length === 0) return "";
+
+  const righe = [
+    "✨ BENVENUTI MAGHETTI ✨",
+    "",
+    "🛒 NUOVO ORDINE",
+    ""
+  ];
 
   carrello.forEach((voce, indice)=>{
-    messaggio += (indice + 1) + ") " + voce.categoria + " – " + voce.titolo + "\n";
-    messaggio += "   Quantità: " + voce.quantita + "\n";
+    righe.push((indice + 1) + ") " + voce.categoria);
+    righe.push("   Articolo: " + voce.titolo);
+    righe.push("   Quantità: " + voce.quantita);
     if(voce.note){
-      messaggio += "   Note: " + voce.note + "\n";
+      righe.push("   Note: " + voce.note);
     }
-    messaggio += "\n";
+    righe.push("");
   });
 
-  messaggio += "Totale articoli: " + carrello.length + "\n\n" +
-               "Ciao! Vorrei procedere con questo ordine.\n" +
-               "Mi confermi disponibilità e totale? Grazie!";
+  righe.push("Articoli totali: " + carrello.length);
+  righe.push("");
+  righe.push("— — —");
+  righe.push("");
+  righe.push("Ciao! Vorrei procedere con questo ordine.");
+  righe.push("Mi confermate disponibilità, importo totale e modalità di consegna? Grazie!");
 
-  apriChatTelegram(messaggio);
+  return righe.join("\n");
+}
+
+function inviaOrdineCarrello(){
+  if(!accessoAutorizzato) return;
+
+  const testo = componiOrdine();
+  if(!testo) return;
+
+  apriChatTelegram(testo);
+}
+
+function copiaOrdine(){
+  if(!accessoAutorizzato) return;
+
+  const testo = componiOrdine();
+  if(!testo) return;
+
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(testo)
+      .then(()=> avvisa("Ordine copiato"))
+      .catch(()=> copiaOrdineFallback(testo));
+  }else{
+    copiaOrdineFallback(testo);
+  }
+}
+
+function copiaOrdineFallback(testo){
+  const area = document.createElement("textarea");
+  area.value = testo;
+  area.setAttribute("readonly","");
+  area.style.position = "fixed";
+  area.style.top = "-1000px";
+  area.style.left = "-1000px";
+  document.body.appendChild(area);
+
+  area.select();
+
+  try{
+    document.execCommand("copy");
+    avvisa("Ordine copiato");
+  }catch(errore){
+    avvisa("Copia non riuscita");
+  }
+
+  document.body.removeChild(area);
 }
 
 /* GESTIONE SCHERMATE */
@@ -1033,8 +1125,6 @@ function mostraSchermata(id){
   if(!porta) return;
   porta.classList.add("visibile");
 
-  aggiornaFreccia();
-
   setTimeout(()=>{
     porta.scrollIntoView({behavior:"smooth", block:"start"});
   },80);
@@ -1050,14 +1140,7 @@ function apriMenu(){
   const giaAperto = menu.classList.contains("visibile");
 
   if(giaAperto){
-    schermate.forEach(nome=>{
-      const el = document.getElementById(nome);
-      if(el) el.classList.remove("visibile");
-    });
-
-    pulsante.setAttribute("aria-expanded","false");
-    aggiornaFreccia();
-    window.scrollTo({top:0, behavior:"smooth"});
+    tornaHome();
   }else{
     mostraSchermata("schermataCategorie");
     pulsante.setAttribute("aria-expanded","true");
@@ -1111,7 +1194,16 @@ function apriProdotto(indice){
   mostraSchermata("schermataProdotto");
 }
 
-/* NAVIGAZIONE INDIETRO */
+function visualizzaProdotto(){
+  if(!accessoAutorizzato) return;
+
+  document.getElementById("schermataProdotto").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+/* NAVIGAZIONE */
 
 function tornaHome(){
   if(!accessoAutorizzato) return;
@@ -1125,7 +1217,6 @@ function tornaHome(){
   categoriaCorrente = "";
   sezioneCorrente = null;
 
-  aggiornaFreccia();
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
@@ -1155,55 +1246,6 @@ function apriChatTelegram(messaggio){
   if(!nuovaFinestra){
     window.location.href = url;
   }
-}
-
-/* AZIONI DEI PULSANTI */
-
-function azioneMenu(azione){
-  if(!accessoAutorizzato) return;
-
-  const prodotto = categorie[categoriaCorrente]?.[sezioneCorrente];
-  if(!prodotto) return;
-
-  const nomeCategoria = categoriaCorrente;
-  const nomeProdotto = prodotto.titolo;
-
-  if(azione === "VISUALIZZA PRODOTTO"){
-    document.getElementById("titoloProdotto").scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-    return;
-  }
-
-  const quantita = leggiQuantita();
-  const note = leggiNote();
-
-  let messaggio =
-    "✨ BENVENUTI MAGHETTI ✨\n\n" +
-    "Categoria: " + nomeCategoria + "\n" +
-    "Sezione: " + nomeProdotto + "\n" +
-    "Quantità: " + quantita + "\n";
-
-  if(note){
-    messaggio += "Note: " + note + "\n";
-  }
-
-  messaggio += "\n";
-
-  if(azione === "INFORMAZIONI IN PRIVATO"){
-    messaggio += "Ciao! Vorrei ricevere informazioni su questo prodotto" +
-                 (quantita !== "Da concordare" ? " da " + quantita : "") +
-                 ".\nResto in attesa di un riscontro. Grazie!";
-  }
-
-  if(azione === "ORDINA ORA"){
-    messaggio += "Ciao! Vorrei ordinare questo prodotto" +
-                 (quantita !== "Da concordare" ? " nella quantità di " + quantita : "") +
-                 ".\nMi confermi disponibilità e totale? Grazie!";
-  }
-
-  apriChatTelegram(messaggio);
 }
 
 /* CONTEGGIO CARATTERI NOTE */
