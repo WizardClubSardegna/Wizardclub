@@ -93,6 +93,27 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
 .video-benvenuto video{display:block;width:100%;max-height:390px;object-fit:cover}
 .sottotitolo{color:#ead9b5;font-size:19px;line-height:1.6;margin:15px auto 30px}
 
+/* FRECCIA INDIETRO */
+.freccia-indietro{
+  position:fixed;
+  top:calc(14px + env(safe-area-inset-top));
+  left:14px;
+  z-index:1500;
+  width:46px;height:46px;
+  display:none;align-items:center;justify-content:center;
+  border:1px solid #d6b36e;border-radius:50%;
+  background:rgba(20,11,27,.9);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  color:#f6d98b;font-family:inherit;font-size:24px;line-height:1;
+  cursor:pointer;
+  box-shadow:0 0 16px rgba(0,0,0,.5);
+  transition:transform .2s,background .2s
+}
+.freccia-indietro.visibile{display:flex}
+.freccia-indietro:hover{background:#3a2338;transform:scale(1.08)}
+.freccia-indietro:active{transform:scale(.94)}
+
 /* MENU */
 .pulsante-menu{
   position:relative;display:block;width:min(280px,90%);
@@ -267,6 +288,7 @@ footer{
   .galleria{grid-template-columns:1fr}
   .spazio-media{min-height:160px}
   .schermata{padding:22px 14px}
+  .freccia-indietro{width:42px;height:42px;font-size:22px}
   footer{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -283,6 +305,10 @@ footer{
   <source src="VID_20261205_210307_281.mp4" type="video/mp4">
 </video>
 <div class="superficie-overlay"></div>
+
+<!-- FRECCIA INDIETRO -->
+<button class="freccia-indietro" id="frecciaIndietro" type="button"
+  onclick="vaiIndietro()" aria-label="Torna indietro">←</button>
 
 <!-- ACCESSO -->
 <div class="schermata-accesso" id="schermataAccesso">
@@ -473,6 +499,38 @@ function mostraPassword(){
   campo.type = campo.type === "password" ? "text" : "password";
 }
 
+/* FRECCIA INDIETRO */
+
+function aggiornaFreccia(){
+  const freccia = document.getElementById("frecciaIndietro");
+  if(!freccia) return;
+
+  const dentroSchermata = accessoAutorizzato && schermate.some(nome=>{
+    const el = document.getElementById(nome);
+    return el && el.classList.contains("visibile");
+  });
+
+  freccia.classList.toggle("visibile", dentroSchermata);
+}
+
+function vaiIndietro(){
+  if(!accessoAutorizzato) return;
+
+  if(document.getElementById("schermataProdotto").classList.contains("visibile")){
+    tornaSezioni();
+    return;
+  }
+
+  if(document.getElementById("schermataSezioni").classList.contains("visibile")){
+    tornaCategorie();
+    return;
+  }
+
+  if(document.getElementById("schermataCategorie").classList.contains("visibile")){
+    tornaHome();
+  }
+}
+
 /* BLOCCO AUTOMATICO ALL'USCITA */
 
 function bloccoAccesso(){
@@ -490,6 +548,7 @@ function bloccoAccesso(){
   categoriaCorrente = "";
   sezioneCorrente = null;
 
+  aggiornaFreccia();
   window.scrollTo(0,0);
 
   document.getElementById("schermataAccesso").classList.remove("nascosta");
@@ -624,6 +683,8 @@ function mostraSchermata(id){
   if(!porta) return;
   porta.classList.add("visibile");
 
+  aggiornaFreccia();
+
   setTimeout(()=>{
     porta.scrollIntoView({behavior:"smooth", block:"start"});
   },80);
@@ -645,6 +706,7 @@ function apriMenu(){
     });
 
     pulsante.setAttribute("aria-expanded","false");
+    aggiornaFreccia();
     window.scrollTo({top:0, behavior:"smooth"});
   }else{
     mostraSchermata("schermataCategorie");
@@ -710,11 +772,16 @@ function tornaHome(){
   });
 
   document.getElementById("pulsanteMenu").setAttribute("aria-expanded","false");
+  categoriaCorrente = "";
+  sezioneCorrente = null;
+
+  aggiornaFreccia();
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
 function tornaCategorie(){
   if(!accessoAutorizzato) return;
+  sezioneCorrente = null;
   mostraSchermata("schermataCategorie");
 }
 
@@ -750,7 +817,6 @@ function azioneMenu(azione){
 
   const nomeCategoria = categoriaCorrente;
   const nomeProdotto = prodotto.titolo;
-  const note = leggiNote();
 
   if(azione === "VISUALIZZA PRODOTTO"){
     document.getElementById("titoloProdotto").scrollIntoView({
@@ -760,11 +826,15 @@ function azioneMenu(azione){
     return;
   }
 
+  // Quantità e note vengono lette qui: valgono per entrambe le azioni
+  const quantita = leggiQuantita();
+  const note = leggiNote();
+
   let messaggio =
     "✨ BENVENUTI MAGHETTI ✨\n\n" +
     "Categoria: " + nomeCategoria + "\n" +
     "Sezione: " + nomeProdotto + "\n" +
-    "Quantità: " + leggiQuantita() + "\n";
+    "Quantità: " + quantita + "\n";
 
   if(note){
     messaggio += "Note: " + note + "\n";
@@ -773,13 +843,15 @@ function azioneMenu(azione){
   messaggio += "\n";
 
   if(azione === "INFORMAZIONI IN PRIVATO"){
-    messaggio += "Ciao! Vorrei ricevere informazioni su questo prodotto.\n" +
-                 "Resto in attesa di un riscontro. Grazie!";
+    messaggio += "Ciao! Vorrei ricevere informazioni su questo prodotto" +
+                 (quantita !== "Da concordare" ? " da " + quantita : "") +
+                 ".\nResto in attesa di un riscontro. Grazie!";
   }
 
   if(azione === "ORDINA ORA"){
-    messaggio += "Ciao! Vorrei ordinare questo prodotto.\n" +
-                 "Mi confermi disponibilità e totale? Grazie!";
+    messaggio += "Ciao! Vorrei ordinare questo prodotto" +
+                 (quantita !== "Da concordare" ? " nella quantità di " + quantita : "") +
+                 ".\nMi confermi disponibilità e totale? Grazie!";
   }
 
   apriChatTelegram(messaggio);
@@ -795,6 +867,12 @@ if(noteCliente && conteggioNote){
     conteggioNote.textContent = noteCliente.value.length + " / 300";
   });
 }
+
+/* SUPPORTO TASTO ESC */
+
+document.addEventListener("keydown", (evento)=>{
+  if(evento.key === "Escape") vaiIndietro();
+});
 
 /* NEVE SUL PULSANTE MENÙ */
 
