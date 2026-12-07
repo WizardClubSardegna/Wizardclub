@@ -224,6 +224,10 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
   background:#28172d;color:#fff0cd;
   font-family:inherit;font-size:13px;cursor:pointer
 }
+.riga-carrello .prezzo-riga{
+  display:block;margin-top:7px;font-size:13px;
+  color:#ffd9a0;letter-spacing:1px
+}
 .riga-carrello .note-riga{
   width:100%;margin-top:9px;padding:7px 10px;
   border:1px solid rgba(214,179,110,.35);border-radius:12px;
@@ -449,6 +453,10 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
   border-radius:25px;background:#28172d;color:white;
   font-family:inherit;font-size:18px;text-align:center
 }
+.prezzo-prodotto{
+  margin-top:11px;font-size:16px;color:#ffd9a0;
+  letter-spacing:1px;text-shadow:0 0 12px rgba(255,190,100,.35)
+}
 .note-prodotto textarea{
   width:100%;min-height:90px;padding:12px 14px;
   border:1px solid #d6b36e;border-radius:16px;
@@ -663,6 +671,7 @@ footer{
       <div class="quantita-prodotto" id="quantitaBaida" style="display:none;">
         <label for="sceltaQuantitaBaida">Quantità BAIDA (grammi)</label>
         <select id="sceltaQuantitaBaida"></select>
+        <p class="prezzo-prodotto" id="prezzoProdotto"></p>
       </div>
 
       <!-- QUANTITÀ WEEDA -->
@@ -720,8 +729,19 @@ const CODICE_ACCESSO = "1234";
 // Username Telegram del destinatario
 const TELEGRAM_USERNAME = "WizardClubDetail";
 
-// Quantità disponibili in grammi
+// Quantità standard, usate dalle categorie senza listino prezzi
 const QUANTITA = [1, 5, 10, 50, 100];
+
+// Listini con prezzo: grammi e prezzo in euro
+const LISTE_QUANTITA = {
+  BAIDA: [
+    { grammi: 1, prezzo: 100 },
+    { grammi: 5, prezzo: 400 },
+    { grammi: 10, prezzo: 700 },
+    { grammi: 50, prezzo: 3500 },
+    { grammi: 100, prezzo: 6000 }
+  ]
+};
 
 // Blocco e selettore della quantità per ogni categoria
 const QUANTITA_CATEGORIE = {
@@ -734,7 +754,7 @@ const QUANTITA_CATEGORIE = {
 let accessoAutorizzato = false;
 let aperturaTelegramInCorso = false;
 
-// Carrello: ogni voce è autonoma (id, categoria, titolo, quantità, nota)
+// Carrello: ogni voce è autonoma (id, categoria, titolo, quantità, prezzo, nota)
 let carrello = [];
 let contatoreCarrello = 0;
 
@@ -972,29 +992,60 @@ function creaMedia(prodotto){
   }
 }
 
-/* QUANTITÀ */
+/* QUANTITÀ E PREZZI */
 
-function creaOpzioniQuantita(selettore, valoreSelezionato){
+// Elenco delle opzioni per una categoria: usa il listino se esiste
+function opzioniQuantita(nomeCategoria){
+  const listino = LISTE_QUANTITA[nomeCategoria];
+  if(listino) return listino;
+  return QUANTITA.map(grammi=> ({ grammi: grammi, prezzo: null }));
+}
+
+// Prezzo di una quantità, oppure null se la categoria non ha listino
+function prezzoDi(nomeCategoria, grammi){
+  const listino = LISTE_QUANTITA[nomeCategoria];
+  if(!listino) return null;
+
+  const trovata = listino.find(opzione=> opzione.grammi === Number(grammi));
+  return trovata ? trovata.prezzo : null;
+}
+
+function formattaPrezzo(prezzo){
+  if(prezzo === null || prezzo === undefined) return "";
+  return prezzo.toLocaleString("it-IT") + " €";
+}
+
+function creaOpzioniQuantita(selettore, nomeCategoria, valoreSelezionato){
   const frammento = document.createDocumentFragment();
 
-  QUANTITA.forEach(grammi=>{
-    const opzione = document.createElement("option");
-    opzione.value = String(grammi);
-    opzione.textContent = grammi + " g";
-    if(valoreSelezionato && Number(valoreSelezionato) === grammi){
-      opzione.selected = true;
+  opzioniQuantita(nomeCategoria).forEach(opzione=>{
+    const voce = document.createElement("option");
+    voce.value = String(opzione.grammi);
+
+    voce.textContent = opzione.prezzo === null
+      ? opzione.grammi + " g"
+      : opzione.grammi + " g · " + formattaPrezzo(opzione.prezzo);
+
+    if(valoreSelezionato && Number(valoreSelezionato) === opzione.grammi){
+      voce.selected = true;
     }
-    frammento.appendChild(opzione);
+
+    frammento.appendChild(voce);
   });
 
   selettore.appendChild(frammento);
 }
 
 function preparaQuantita(){
-  Object.values(QUANTITA_CATEGORIE).forEach(config=>{
-    const selettore = document.getElementById(config.selettore);
-    if(!selettore || selettore.options.length) return;
-    creaOpzioniQuantita(selettore, null);
+  Object.keys(QUANTITA_CATEGORIE).forEach(nomeCategoria=>{
+    const selettore = document.getElementById(QUANTITA_CATEGORIE[nomeCategoria].selettore);
+    if(!selettore) return;
+
+    // Ricostruisce sempre il menù, così ogni categoria ha il suo listino
+    selettore.innerHTML = "";
+    creaOpzioniQuantita(selettore, nomeCategoria, null);
+
+    selettore.addEventListener("change", aggiornaPrezzoProdotto);
   });
 }
 
@@ -1005,6 +1056,25 @@ function aggiornaQuantita(){
 
     blocco.style.display = (nomeCategoria === categoriaCorrente) ? "block" : "none";
   });
+
+  aggiornaPrezzoProdotto();
+}
+
+function aggiornaPrezzoProdotto(){
+  const riquadro = document.getElementById("prezzoProdotto");
+  if(!riquadro) return;
+
+  const config = QUANTITA_CATEGORIE[categoriaCorrente];
+  if(!config) return;
+
+  const selettore = document.getElementById(config.selettore);
+  if(!selettore || !selettore.value){
+    riquadro.textContent = "";
+    return;
+  }
+
+  const prezzo = prezzoDi(categoriaCorrente, selettore.value);
+  riquadro.textContent = prezzo === null ? "" : "Prezzo: " + formattaPrezzo(prezzo);
 }
 
 // Quantità letta dal selettore della categoria indicata
@@ -1065,12 +1135,16 @@ function aggiungiAlCarrello(){
     return;
   }
 
+  const quantita = leggiQuantitaDa(prodottoAperto.categoria);
+  const grammi = quantita.replace(" g","");
+
   // I dati vengono fissati qui: non dipendono più da variabili che cambiano
   const nuovaVoce = {
     id: "voce-" + (++contatoreCarrello),
     categoria: prodottoAperto.categoria,
     titolo: prodottoAperto.titolo,
-    quantita: leggiQuantitaDa(prodottoAperto.categoria),
+    quantita: quantita,
+    prezzo: prezzoDi(prodottoAperto.categoria, grammi),
     nota: leggiNote()
   };
 
@@ -1121,13 +1195,26 @@ function creaRigaCarrello(voce){
   selettore.setAttribute("aria-label", "Quantità di " + voce.titolo);
 
   const valoreAttuale = voce.quantita.replace(" g","");
-  creaOpzioniQuantita(selettore, valoreAttuale);
+  creaOpzioniQuantita(selettore, voce.categoria, valoreAttuale);
+
+  const prezzoRiga = document.createElement("span");
+  prezzoRiga.className = "prezzo-riga";
+  prezzoRiga.textContent = voce.prezzo === null || voce.prezzo === undefined
+    ? ""
+    : formattaPrezzo(voce.prezzo);
 
   selettore.addEventListener("change", ()=>{
     const trovata = carrello.find(elemento=> elemento.id === voce.id);
     if(trovata){
       trovata.quantita = selettore.value + " g";
+      trovata.prezzo = prezzoDi(voce.categoria, selettore.value);
+
+      prezzoRiga.textContent = trovata.prezzo === null || trovata.prezzo === undefined
+        ? ""
+        : formattaPrezzo(trovata.prezzo);
+
       aggiornaMessaggio();
+      disegnaTotale();
     }
   });
 
@@ -1160,22 +1247,52 @@ function creaRigaCarrello(voce){
   riga.appendChild(categoria);
   riga.appendChild(titolo);
   riga.appendChild(rigaQuantita);
+  if(prezzoRiga.textContent) riga.appendChild(prezzoRiga);
   riga.appendChild(nota);
   riga.appendChild(rimuovi);
 
   return riga;
 }
 
+// Totale indicativo: somma solo gli articoli che hanno un prezzo
+function totaleIndicativo(){
+  return carrello.reduce((somma, voce)=>{
+    return somma + (typeof voce.prezzo === "number" ? voce.prezzo : 0);
+  }, 0);
+}
+
+function disegnaTotale(){
+  const totale = document.getElementById("totaleCarrello");
+  if(!totale) return;
+
+  const vuoto = carrello.length === 0;
+
+  if(vuoto){
+    totale.textContent = "Nessun articolo";
+    return;
+  }
+
+  const categoriePresenti = new Set(carrello.map(voce=> voce.categoria)).size;
+
+  totale.textContent =
+    carrello.length + (carrello.length === 1 ? " articolo" : " articoli") +
+    " · " + categoriePresenti + (categoriePresenti === 1 ? " categoria" : " categorie");
+
+  const somma = totaleIndicativo();
+  if(somma > 0){
+    totale.textContent += " · indicativo " + formattaPrezzo(somma);
+  }
+}
+
 function disegnaCarrello(){
   const lista = document.getElementById("listaCarrello");
   const badge = document.getElementById("badgeCarrello");
-  const totale = document.getElementById("totaleCarrello");
   const bloccoMessaggio = document.getElementById("bloccoMessaggio");
   const invia = document.getElementById("inviaOrdine");
   const copia = document.getElementById("copiaOrdine");
   const svuota = document.getElementById("svuotaCarrello");
 
-  if(!lista || !badge || !totale || !bloccoMessaggio || !invia || !copia || !svuota) return;
+  if(!lista || !badge || !bloccoMessaggio || !invia || !copia || !svuota) return;
 
   lista.innerHTML = "";
 
@@ -1195,12 +1312,7 @@ function disegnaCarrello(){
   badge.textContent = String(carrello.length);
   badge.classList.toggle("vuoto", vuoto);
 
-  const categoriePresenti = new Set(carrello.map(voce=> voce.categoria)).size;
-
-  totale.textContent = vuoto
-    ? "Nessun articolo"
-    : carrello.length + (carrello.length === 1 ? " articolo" : " articoli") +
-      " · " + categoriePresenti + (categoriePresenti === 1 ? " categoria" : " categorie");
+  disegnaTotale();
 
   bloccoMessaggio.style.display = vuoto ? "none" : "grid";
 
@@ -1249,6 +1361,8 @@ function componiOrdine(){
       if(voce.quantita === "Da concordare"){
         daConcordare = true;
         righe.push("Quantità: da definire insieme");
+      }else if(typeof voce.prezzo === "number"){
+        righe.push("Quantità: " + voce.quantita + " — " + formattaPrezzo(voce.prezzo));
       }else{
         righe.push("Quantità: " + voce.quantita);
       }
@@ -1266,12 +1380,13 @@ function componiOrdine(){
   righe.push("");
   righe.push("Totale articoli: " + carrello.length);
 
-  if(daConcordare){
-    righe.push("Per alcuni articoli la quantità è ancora da definire.");
+  const somma = totaleIndicativo();
+  if(somma > 0){
+    righe.push("Totale indicativo: " + formattaPrezzo(somma));
   }
 
-  if(conNote){
-    righe.push("Trovi le mie indicazioni nelle note qui sopra.");
+  if(daConcordare){
+    righe.push("Per alcuni articoli la quantità è ancora da definire.");
   }
 
   righe.push("");
@@ -1568,7 +1683,7 @@ document.addEventListener("keydown", (evento)=>{
   }
 })();
 
-preparaQuantità();
+preparaQuantita();
 disegnaCarrello();
 
 </script>
