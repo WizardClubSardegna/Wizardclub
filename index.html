@@ -171,12 +171,12 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
   transition:transform .3s ease
 }
 .pannello-carrello.aperto{transform:translateX(0)}
-.intestazione-carrello{
+.carrello-carrello{
   display:flex;align-items:center;justify-content:space-between;
   gap:10px;padding:18px 16px;
   border-bottom:1px solid rgba(214,179,110,.4)
 }
-.intestazione-carrello h2{
+.carrello-carrello h2{
   color:#f6d98b;font-size:20px;letter-spacing:2px;
   text-shadow:0 0 10px rgba(231,184,90,.4)
 }
@@ -361,7 +361,7 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
 
 /* CATEGORIA */
 .categoria-griglia{
-  display:grid;grid-template-columns:repeat(3,1fr);
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
   gap:16px;margin-top:20px
 }
 .categoria-griglia .categoria{
@@ -513,7 +513,7 @@ footer{
 <aside class="pannello-carrello" id="pannelloCarrello"
   aria-label="Carrello" aria-hidden="true">
 
-  <div class="intestazione-carrello">
+  <div class="carrello-carrello">
     <h2>🛒 CARRELLO</h2>
     <button class="chiudi-carrello" type="button"
       onclick="chiudiCarrello()" aria-label="Chiudi il carrello">✕</button>
@@ -533,7 +533,7 @@ footer{
       <textarea id="messaggioOrdine" class="messaggio-ordine" maxlength="2000"
         aria-describedby="suggerimentoMessaggio"></textarea>
       <span class="suggerimento-messaggio" id="suggerimentoMessaggio">
-        Creato dal carrello, puoi modificarlo prima di inviare
+        Creato dal carrello, puoi modificarlo prima di inviarlo
       </span>
     </div>
 
@@ -593,22 +593,23 @@ footer{
   </button>
 </section>
 
-<!-- CATEGORIE -->
+<!-- CATEGORIA -->
 <section class="schermata" id="schermataCategorie">
   <div class="barra-alto">
     <button class="freccia-alto" type="button" onclick="tornaHome()"
       aria-label="Torna alla home">
-      <span class="segno" aria-hidden="true">←</span> Home
+      <span class="segno" aria-hidden="true">←</span> Casa
     </button>
   </div>
 
   <h2 class="titolo-sezione">IL NOSTRO MENÙ ✨</h2>
-  <p class="descrizione-intro">Scegli una categoria per entrare nella sua schermata.</p>
+  <p class="descrizione-intro">Scegli una categoria per entrare nella tua schermata.</p>
 
   <div class="categoria-griglia">
     <button class="categoria" onclick="apriCategoria('BAIDA')">✧ BAIDA ✧</button>
     <button class="categoria" onclick="apriCategoria('WEEDA')">✧ WEEDA ✧</button>
     <button class="categoria" onclick="apriCategoria('HASI')">✧ HASI ✧</button>
+    <button class="categoria" onclick="apriCategoria('SPECIALI')">✧ SPECIALI ✧</button>
   </div>
 </section>
 
@@ -617,7 +618,7 @@ footer{
   <div class="barra-alto">
     <button class="freccia-alto" type="button" onclick="tornaCategorie()"
       aria-label="Torna alle categorie">
-      <span class="segno" aria-hidden="true">←</span> Categorie
+      <span class="segno" aria-hidden="true">←</span> Categoria
     </button>
   </div>
 
@@ -659,13 +660,19 @@ footer{
         <select id="sceltaQuantitaHasi"></select>
       </div>
 
-      <!-- NOTE -->
+      <!-- QUANTITÀ SPECIALI -->
+      <div class="quantita-prodotto" id="quantitaSpeciali" style="display:none;">
+        <label for="sceltaQuantitaSpeciali">Quantità SPECIALI (grammi)</label>
+        <select id="sceltaQuantitaSpeciali"></select>
+      </div>
+
+      <!-- NOTA -->
       <div class="note-prodotto">
-        <label for="noteCliente">Note per questo articolo</label>
+        <label for="noteCliente">Nota per questo articolo</label>
         <textarea id="noteCliente" maxlength="300"
           placeholder="Scrivi qui eventuali richieste, preferenze o dettagli…"
           aria-describedby="conteggioNote"></textarea>
-        <span class="conteggio" id="conteggioNote">0 / 300</span>
+        <span class="conteggio" id="conteggioNote">0/300</span>
       </div>
 
     </div>
@@ -714,13 +721,14 @@ const QUANTITA = [1, 5, 10, 50, 100];
 const QUANTITA_CATEGORIE = {
   BAIDA: { blocco: "quantitaBaida", selettore: "sceltaQuantitaBaida" },
   WEEDA: { blocco: "quantitaWeeda", selettore: "sceltaQuantitaWeeda" },
-  HASI:  { blocco: "quantitaHasi",  selettore: "sceltaQuantitaHasi" }
+  HASI: { blocco: "quantitaHasi", selettore: "sceltaQuantitaHasi" },
+  SPECIALI: { blocco: "quantitaSpeciali", selettore: "sceltaQuantitaSpeciali" }
 };
 
 let accessoAutorizzato = false;
 let aperturaTelegramInCorso = false;
 
-// Carrello: ogni voce è autonoma (id, categoria, titolo, quantita, note)
+// Carrello: ogni voce è autonoma (id, categoria, titolo, quantità, nota)
 let carrello = [];
 let contatoreCarrello = 0;
 
@@ -861,6 +869,17 @@ const categorie = {
       titolo: "HASI – SEZIONE 3",
       descrizione: "Questa è la terza sezione HASI. Lo spazio è predisposto per la descrizione e la galleria."
     }
+  ],
+
+  SPECIALI: [
+    {
+      titolo: "SPECIALI – SEZIONE 1",
+      descrizione: "Questa è la prima sezione SPECIALI. Qui potrai inserire la descrizione della proposta speciale, con fotografie e video."
+    },
+    {
+      titolo: "SPECIALI – SEZIONE 2",
+      descrizione: "Questa è la seconda sezione SPECIALI. Lo spazio è pronto per i dettagli, le immagini e i contenuti dedicati."
+    }
   ]
 };
 
@@ -919,7 +938,7 @@ function leggiQuantitaDa(nomeCategoria){
   return selettore.value + " g";
 }
 
-/* NOTE */
+/* NOTA */
 
 function leggiNote(){
   const campo = document.getElementById("noteCliente");
@@ -931,21 +950,21 @@ function pulisciNote(){
   const campo = document.getElementById("noteCliente");
   const conteggio = document.getElementById("conteggioNote");
   if(campo) campo.value = "";
-  if(conteggio) conteggio.textContent = "0 / 300";
+  if(conteggio) conteggio.textContent = "0/300";
 }
 
 /* CARRELLO */
 
 function avvisa(testo){
-  const avviso = document.getElementById("avvisoCarrello");
-  if(!avviso) return;
+  const el = document.getElementById("avvisoCarrello");
+  if(!el) return;
 
-  avviso.textContent = testo;
-  avviso.classList.add("visibile");
+  el.textContent = testo;
+  el.classList.add("visibile");
 
-  clearTimeout(avviso.timerAvviso);
-  avviso.timerAvviso = setTimeout(()=>{
-    avviso.classList.remove("visibile");
+  clearTimeout(el.timerAvviso);
+  el.timerAvviso = setTimeout(()=>{
+    el.classList.remove("visibile");
   }, 2200);
 }
 
@@ -972,7 +991,7 @@ function aggiungiAlCarrello(){
     categoria: prodottoAperto.categoria,
     titolo: prodottoAperto.titolo,
     quantita: leggiQuantitaDa(prodottoAperto.categoria),
-    note: leggiNote()
+    nota: leggiNote()
   };
 
   carrello.push(nuovaVoce);
@@ -987,7 +1006,7 @@ function aggiungiAlCarrello(){
 function rimuoviDalCarrello(id){
   carrello = carrello.filter(voce=> voce.id !== id);
   disegnaCarrello();
-  avvisa("Articolo rimosso");
+  avvisa("Articolo eliminato");
 }
 
 function svuotaCarrello(conAvviso){
@@ -1021,7 +1040,7 @@ function creaRigaCarrello(voce){
   selettore.className = "quantita-riga";
   selettore.setAttribute("aria-label", "Quantità di " + voce.titolo);
 
-  const valoreAttuale = voce.quantita.replace(" g", "");
+  const valoreAttuale = voce.quantita.replace(" g","");
   creaOpzioniQuantita(selettore, valoreAttuale);
 
   selettore.addEventListener("change", ()=>{
@@ -1035,18 +1054,18 @@ function creaRigaCarrello(voce){
   rigaQuantita.appendChild(etichetta);
   rigaQuantita.appendChild(selettore);
 
-  const note = document.createElement("input");
-  note.type = "text";
-  note.className = "note-riga";
-  note.maxLength = 200;
-  note.placeholder = "Note per questo articolo (facoltative)";
-  note.value = voce.note || "";
-  note.setAttribute("aria-label", "Note per " + voce.titolo);
+  const nota = document.createElement("input");
+  nota.type = "text";
+  nota.className = "note-riga";
+  nota.maxLength = 200;
+  nota.placeholder = "Nota per questo articolo (facoltativa)";
+  nota.value = voce.nota || "";
+  nota.setAttribute("aria-label", "Note per " + voce.titolo);
 
-  note.addEventListener("input", ()=>{
+  nota.addEventListener("input", ()=>{
     const trovata = carrello.find(elemento=> elemento.id === voce.id);
     if(trovata){
-      trovata.note = note.value.trim().slice(0, 200);
+      trovata.nota = nota.value.trim().slice(0, 200);
       aggiornaMessaggio();
     }
   });
@@ -1061,7 +1080,7 @@ function creaRigaCarrello(voce){
   riga.appendChild(categoria);
   riga.appendChild(titolo);
   riga.appendChild(rigaQuantita);
-  riga.appendChild(note);
+  riga.appendChild(nota);
   riga.appendChild(rimuovi);
 
   return riga;
@@ -1149,14 +1168,14 @@ function componiOrdine(){
 
       if(voce.quantita === "Da concordare"){
         daConcordare = true;
-        righe.push("   Quantità: da definire insieme");
+        righe.push("Quantità: da definire insieme");
       }else{
-        righe.push("   Quantità: " + voce.quantita);
+        righe.push("Quantità: " + voce.quantita);
       }
 
-      if(voce.note){
+      if(voce.nota){
         conNote = true;
-        righe.push("   Note: " + voce.note);
+        righe.push(" Nota: " + voce.nota);
       }
     });
 
@@ -1192,7 +1211,7 @@ function aggiornaMessaggio(){
 
 function rigeneraMessaggio(){
   aggiornaMessaggio();
-  avvisa("Riepilogo ricreato");
+  avvisa("Riepilogo ripristinato");
 }
 
 function testoOrdine(){
@@ -1270,7 +1289,7 @@ function copiaOrdineFallback(testo){
     document.execCommand("copy");
     avvisa("Messaggio copiato");
   }catch(errore){
-    avvisa("Copia non riuscita");
+    avvisa("Copia non consentita");
   }
 
   document.body.removeChild(area);
@@ -1427,12 +1446,12 @@ function apriChatTelegram(messaggio){
 
 /* CONTEGGIO CARATTERI NOTE */
 
-const noteCliente = document.getElementById("noteCliente");
+const campoNote = document.getElementById("noteCliente");
 const conteggioNote = document.getElementById("conteggioNote");
 
-if(noteCliente && conteggioNote){
-  noteCliente.addEventListener("input", ()=>{
-    conteggioNote.textContent = noteCliente.value.length + " / 300";
+if(campoNote && conteggioNote){
+  campoNote.addEventListener("input", ()=>{
+    conteggioNote.textContent = campoNote.value.length + "/300";
   });
 }
 
