@@ -93,7 +93,7 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
 .video-benvenuto video{display:block;width:100%;max-height:390px;object-fit:cover}
 .sottotitolo{color:#ead9b5;font-size:19px;line-height:1.6;margin:15px auto 30px}
 
-/* BARRA CON FRECCIA (dentro la schermata) */
+/* FRECCIA DENTRO LA SCHERMATA */
 .barra-alto{
   display:flex;align-items:center;gap:12px;
   margin:0 0 18px;padding-right:58px;text-align:left
@@ -108,9 +108,7 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
   box-shadow:0 0 14px rgba(220,174,85,.16);
   transition:transform .2s,background .2s,box-shadow .2s
 }
-.freccia-alto .segno{
-  font-size:17px;line-height:1;transition:transform .2s
-}
+.freccia-alto .segno{font-size:17px;line-height:1;transition:transform .2s}
 .freccia-alto:hover{
   background:linear-gradient(135deg,#8a4f6b,#3a2338);
   box-shadow:0 0 18px rgba(255,190,100,.32)
@@ -198,30 +196,43 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
   color:#cbbd9e;font-size:15px;line-height:1.6
 }
 .carrello-vuoto .icona{font-size:40px;display:block;margin-bottom:12px;opacity:.6}
+
+/* RIGA CARRELLO */
 .riga-carrello{
-  position:relative;padding:13px 40px 13px 14px;
+  position:relative;padding:13px 38px 13px 13px;
   border:1px solid rgba(214,179,110,.5);border-radius:14px;
   background:rgba(91,48,77,.35);text-align:left
 }
 .riga-carrello .categoria{
-  display:block;font-size:11px;letter-spacing:2px;
-  color:#c9a86a;margin-bottom:4px
+  display:inline-block;padding:2px 8px;border-radius:20px;
+  font-size:10px;letter-spacing:2px;color:#1b0f1f;
+  background:#d8b673;margin-bottom:6px;font-weight:bold
 }
 .riga-carrello .titolo{
   display:block;font-size:15px;color:#f6dda5;
-  line-height:1.4;margin-bottom:6px
+  line-height:1.4;margin-bottom:8px;word-break:break-word
 }
-.riga-carrello .quantita{
-  display:inline-block;padding:3px 10px;border-radius:20px;
+.riga-carrello .riga-quantita{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap
+}
+.riga-carrello .etichetta-mini{
+  font-size:11px;color:#c9a86a;letter-spacing:1px
+}
+.riga-carrello select.quantita-riga{
+  padding:6px 10px;border-radius:20px;
   border:1px solid rgba(214,179,110,.6);
-  font-size:13px;color:#fff0cd;background:rgba(0,0,0,.3)
+  background:#28172d;color:#fff0cd;
+  font-family:inherit;font-size:13px;cursor:pointer
 }
-.riga-carrello .note{
-  display:block;margin-top:8px;font-size:12px;
-  color:#cbbd9e;line-height:1.5;font-style:italic;word-break:break-word
+.riga-carrello .note-riga{
+  width:100%;margin-top:9px;padding:7px 10px;
+  border:1px solid rgba(214,179,110,.35);border-radius:12px;
+  background:rgba(0,0,0,.3);color:#e7d9bd;
+  font-family:inherit;font-size:12px;line-height:1.4
 }
+.riga-carrello .note-riga::placeholder{color:#8f8172}
 .rimuovi-riga{
-  position:absolute;top:11px;right:9px;
+  position:absolute;top:10px;right:8px;
   width:24px;height:24px;display:flex;align-items:center;
   justify-content:center;border:1px solid rgba(214,179,110,.5);
   border-radius:50%;background:transparent;color:#ff9b9b;
@@ -240,11 +251,20 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
   font-size:14px;color:#e7d9bd;text-align:center
 }
 .blocco-messaggio{display:grid;gap:7px}
-.etichetta-messaggio{
-  font-size:12px;letter-spacing:1px;color:#c9a86a;text-align:center
+.testata-messaggio{
+  display:flex;align-items:center;justify-content:space-between;gap:8px
 }
+.etichetta-messaggio{
+  font-size:12px;letter-spacing:1px;color:#c9a86a
+}
+.rigenera-messaggio{
+  padding:4px 10px;border:1px solid rgba(214,179,110,.5);
+  border-radius:20px;background:transparent;color:#f3dcae;
+  font-family:inherit;font-size:11px;cursor:pointer
+}
+.rigenera-messaggio:hover{background:rgba(255,255,255,.08)}
 .messaggio-ordine{
-  width:100%;min-height:118px;max-height:26vh;
+  width:100%;min-height:124px;max-height:26vh;
   padding:11px 12px;border:1px solid rgba(214,179,110,.55);
   border-radius:14px;background:#150d1d;color:#f0e3c9;
   font-family:inherit;font-size:13px;line-height:1.5;resize:vertical
@@ -462,7 +482,7 @@ footer{
   .schermata{padding:20px 14px 24px}
   .barra-alto{padding-right:54px;margin-bottom:16px}
   .pulsante-carrello{width:42px;height:42px;font-size:19px}
-  .messaggio-ordine{min-height:96px;max-height:22vh}
+  .messaggio-ordine{min-height:100px;max-height:22vh}
   footer{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -505,13 +525,15 @@ footer{
     <p class="totale-carrello" id="totaleCarrello"></p>
 
     <div class="blocco-messaggio" id="bloccoMessaggio">
-      <label class="etichetta-messaggio" for="messaggioOrdine">
-        Messaggio creato dalla tua selezione
-      </label>
-      <textarea id="messaggioOrdine" class="messaggio-ordine" maxlength="1400"
+      <div class="testata-messaggio">
+        <label class="etichetta-messaggio" for="messaggioOrdine">Riepilogo ordine</label>
+        <button class="rigenera-messaggio" id="rigeneraMessaggio" type="button"
+          onclick="rigeneraMessaggio()">↻ rigenera</button>
+      </div>
+      <textarea id="messaggioOrdine" class="messaggio-ordine" maxlength="2000"
         aria-describedby="suggerimentoMessaggio"></textarea>
       <span class="suggerimento-messaggio" id="suggerimentoMessaggio">
-        Puoi modificarlo prima di inviare
+        Creato dal carrello, puoi modificarlo prima di inviare
       </span>
     </div>
 
@@ -639,7 +661,7 @@ footer{
 
       <!-- NOTE -->
       <div class="note-prodotto">
-        <label for="noteCliente">Note per il tuo ordine</label>
+        <label for="noteCliente">Note per questo articolo</label>
         <textarea id="noteCliente" maxlength="300"
           placeholder="Scrivi qui eventuali richieste, preferenze o dettagli…"
           aria-describedby="conteggioNote"></textarea>
@@ -698,9 +720,12 @@ const QUANTITA_CATEGORIE = {
 let accessoAutorizzato = false;
 let aperturaTelegramInCorso = false;
 
-// Carrello: ogni voce ha id, categoria, titolo, quantita, note
+// Carrello: ogni voce è autonoma (id, categoria, titolo, quantita, note)
 let carrello = [];
 let contatoreCarrello = 0;
+
+// Articolo attualmente aperto: dati fissati al momento dell'apertura
+let prodottoAperto = null;
 
 /* ACCESSO */
 
@@ -775,6 +800,7 @@ function bloccoAccesso(){
 
   categoriaCorrente = "";
   sezioneCorrente = null;
+  prodottoAperto = null;
 
   chiudiCarrello();
   svuotaCarrello(false);
@@ -849,21 +875,27 @@ const schermate = [
 
 /* QUANTITÀ */
 
+function creaOpzioniQuantita(selettore, valoreSelezionato){
+  const frammento = document.createDocumentFragment();
+
+  QUANTITA.forEach(grammi=>{
+    const opzione = document.createElement("option");
+    opzione.value = String(grammi);
+    opzione.textContent = grammi + " g";
+    if(valoreSelezionato && Number(valoreSelezionato) === grammi){
+      opzione.selected = true;
+    }
+    frammento.appendChild(opzione);
+  });
+
+  selettore.appendChild(frammento);
+}
+
 function preparaQuantita(){
   Object.values(QUANTITA_CATEGORIE).forEach(config=>{
     const selettore = document.getElementById(config.selettore);
     if(!selettore || selettore.options.length) return;
-
-    const frammento = document.createDocumentFragment();
-
-    QUANTITA.forEach(grammi=>{
-      const opzione = document.createElement("option");
-      opzione.value = String(grammi);
-      opzione.textContent = grammi + " g";
-      frammento.appendChild(opzione);
-    });
-
-    selettore.appendChild(frammento);
+    creaOpzioniQuantita(selettore, null);
   });
 }
 
@@ -876,8 +908,9 @@ function aggiornaQuantita(){
   });
 }
 
-function leggiQuantita(){
-  const config = QUANTITA_CATEGORIE[categoriaCorrente];
+// Quantità letta dal selettore della categoria indicata
+function leggiQuantitaDa(nomeCategoria){
+  const config = QUANTITA_CATEGORIE[nomeCategoria];
   if(!config) return "Da concordare";
 
   const selettore = document.getElementById(config.selettore);
@@ -891,8 +924,6 @@ function leggiQuantita(){
 function leggiNote(){
   const campo = document.getElementById("noteCliente");
   if(!campo) return "";
-
-  // Gli a capo vengono compattati per non spezzare l'elenco
   return campo.value.trim().replace(/\s*\n+\s*/g, " ").slice(0, 300);
 }
 
@@ -930,22 +961,27 @@ function pulsaBadge(){
 function aggiungiAlCarrello(){
   if(!accessoAutorizzato) return;
 
-  const prodotto = categorie[categoriaCorrente]?.[sezioneCorrente];
-  if(!prodotto) return;
+  if(!prodottoAperto){
+    avvisa("Apri prima una scheda");
+    return;
+  }
 
-  carrello.push({
+  // I dati vengono fissati qui: non dipendono più da variabili che cambiano
+  const nuovaVoce = {
     id: "voce-" + (++contatoreCarrello),
-    categoria: categoriaCorrente,
-    titolo: prodotto.titolo,
-    quantita: leggiQuantita(),
+    categoria: prodottoAperto.categoria,
+    titolo: prodottoAperto.titolo,
+    quantita: leggiQuantitaDa(prodottoAperto.categoria),
     note: leggiNote()
-  });
+  };
 
-  disegnaCarrello();
-  pulsaBadge();
-  avvisa("✦ Aggiunto al carrello");
+  carrello.push(nuovaVoce);
 
   pulisciNote();
+  disegnaCarrello();
+  pulsaBadge();
+
+  avvisa("✦ " + nuovaVoce.categoria + " aggiunto");
 }
 
 function rimuoviDalCarrello(id){
@@ -960,6 +996,75 @@ function svuotaCarrello(conAvviso){
   carrello = [];
   disegnaCarrello();
   if(conAvviso) avvisa("Carrello svuotato");
+}
+
+function creaRigaCarrello(voce){
+  const riga = document.createElement("div");
+  riga.className = "riga-carrello";
+
+  const categoria = document.createElement("span");
+  categoria.className = "categoria";
+  categoria.textContent = voce.categoria;
+
+  const titolo = document.createElement("span");
+  titolo.className = "titolo";
+  titolo.textContent = voce.titolo;
+
+  const rigaQuantita = document.createElement("div");
+  rigaQuantita.className = "riga-quantita";
+
+  const etichetta = document.createElement("span");
+  etichetta.className = "etichetta-mini";
+  etichetta.textContent = "QUANTITÀ";
+
+  const selettore = document.createElement("select");
+  selettore.className = "quantita-riga";
+  selettore.setAttribute("aria-label", "Quantità di " + voce.titolo);
+
+  const valoreAttuale = voce.quantita.replace(" g", "");
+  creaOpzioniQuantita(selettore, valoreAttuale);
+
+  selettore.addEventListener("change", ()=>{
+    const trovata = carrello.find(elemento=> elemento.id === voce.id);
+    if(trovata){
+      trovata.quantita = selettore.value + " g";
+      aggiornaMessaggio();
+    }
+  });
+
+  rigaQuantita.appendChild(etichetta);
+  rigaQuantita.appendChild(selettore);
+
+  const note = document.createElement("input");
+  note.type = "text";
+  note.className = "note-riga";
+  note.maxLength = 200;
+  note.placeholder = "Note per questo articolo (facoltative)";
+  note.value = voce.note || "";
+  note.setAttribute("aria-label", "Note per " + voce.titolo);
+
+  note.addEventListener("input", ()=>{
+    const trovata = carrello.find(elemento=> elemento.id === voce.id);
+    if(trovata){
+      trovata.note = note.value.trim().slice(0, 200);
+      aggiornaMessaggio();
+    }
+  });
+
+  const rimuovi = document.createElement("button");
+  rimuovi.className = "rimuovi-riga";
+  rimuovi.type = "button";
+  rimuovi.textContent = "✕";
+  rimuovi.setAttribute("aria-label", "Rimuovi " + voce.titolo);
+  rimuovi.addEventListener("click", ()=> rimuoviDalCarrello(voce.id));
+
+  riga.appendChild(categoria);
+  riga.appendChild(titolo);
+  riga.appendChild(rigaQuantita);
+  riga.appendChild(note);
+  riga.appendChild(rimuovi);
+
+  return riga;
 }
 
 function disegnaCarrello(){
@@ -982,41 +1087,7 @@ function disegnaCarrello(){
     lista.appendChild(vuoto);
   }else{
     carrello.forEach(voce=>{
-      const riga = document.createElement("div");
-      riga.className = "riga-carrello";
-
-      const categoria = document.createElement("span");
-      categoria.className = "categoria";
-      categoria.textContent = voce.categoria;
-
-      const titolo = document.createElement("span");
-      titolo.className = "titolo";
-      titolo.textContent = voce.titolo;
-
-      const quantita = document.createElement("span");
-      quantita.className = "quantita";
-      quantita.textContent = voce.quantita;
-
-      riga.appendChild(categoria);
-      riga.appendChild(titolo);
-      riga.appendChild(quantita);
-
-      if(voce.note){
-        const note = document.createElement("span");
-        note.className = "note";
-        note.textContent = "Note: " + voce.note;
-        riga.appendChild(note);
-      }
-
-      const rimuovi = document.createElement("button");
-      rimuovi.className = "rimuovi-riga";
-      rimuovi.type = "button";
-      rimuovi.textContent = "✕";
-      rimuovi.setAttribute("aria-label", "Rimuovi " + voce.titolo);
-      rimuovi.addEventListener("click", ()=> rimuoviDalCarrello(voce.id));
-      riga.appendChild(rimuovi);
-
-      lista.appendChild(riga);
+      lista.appendChild(creaRigaCarrello(voce));
     });
   }
 
@@ -1025,9 +1096,12 @@ function disegnaCarrello(){
   badge.textContent = String(carrello.length);
   badge.classList.toggle("vuoto", vuoto);
 
+  const categoriePresenti = new Set(carrello.map(voce=> voce.categoria)).size;
+
   totale.textContent = vuoto
     ? "Nessun articolo"
-    : carrello.length + (carrello.length === 1 ? " articolo nel carrello" : " articoli nel carrello");
+    : carrello.length + (carrello.length === 1 ? " articolo" : " articoli") +
+      " · " + categoriePresenti + (categoriePresenti === 1 ? " categoria" : " categorie");
 
   bloccoMessaggio.style.display = vuoto ? "none" : "grid";
 
@@ -1035,19 +1109,18 @@ function disegnaCarrello(){
   copia.disabled = vuoto;
   svuota.disabled = vuoto;
 
-  // Il messaggio viene rigenerato dalla selezione attuale
-  aggiornaMessaggioOrdine();
+  aggiornaMessaggio();
 }
 
-/* MESSAGGIO GENERATO DALLA SELEZIONE */
+/* MESSAGGIO COSTRUITO DAI DATI DEL CARRELLO */
 
 function componiOrdine(){
   if(carrello.length === 0) return "";
 
-  const righe = [
-    "✨ BENVENUTI MAGHETTI ✨",
-    ""
-  ];
+  const righe = [];
+
+  righe.push("✨ BENVENUTI MAGHETTI ✨");
+  righe.push("");
 
   righe.push(carrello.length === 1
     ? "🛒 Ho selezionato questo articolo:"
@@ -1055,29 +1128,44 @@ function componiOrdine(){
 
   righe.push("");
 
+  // Raggruppa per categoria, così l'ordine resta leggibile
+  const perCategoria = new Map();
+
+  carrello.forEach(voce=>{
+    if(!perCategoria.has(voce.categoria)){
+      perCategoria.set(voce.categoria, []);
+    }
+    perCategoria.get(voce.categoria).push(voce);
+  });
+
   let conNote = false;
   let daConcordare = false;
 
-  carrello.forEach((voce, indice)=>{
-    righe.push((indice + 1) + ") " + voce.categoria + " — " + voce.titolo);
+  perCategoria.forEach((voci, nomeCategoria)=>{
+    righe.push("━ " + nomeCategoria);
 
-    if(voce.quantita === "Da concordare"){
-      daConcordare = true;
-      righe.push("   Quantità: da definire insieme");
-    }else{
-      righe.push("   Quantità: " + voce.quantita);
-    }
+    voci.forEach(voce=>{
+      righe.push("• " + voce.titolo);
 
-    if(voce.note){
-      conNote = true;
-      righe.push("   Note: " + voce.note);
-    }
+      if(voce.quantita === "Da concordare"){
+        daConcordare = true;
+        righe.push("   Quantità: da definire insieme");
+      }else{
+        righe.push("   Quantità: " + voce.quantita);
+      }
+
+      if(voce.note){
+        conNote = true;
+        righe.push("   Note: " + voce.note);
+      }
+    });
 
     righe.push("");
   });
 
   righe.push("— — —");
   righe.push("");
+  righe.push("Totale articoli: " + carrello.length);
 
   if(daConcordare){
     righe.push("Per alcuni articoli la quantità è ancora da definire.");
@@ -1087,32 +1175,32 @@ function componiOrdine(){
     righe.push("Trovi le mie indicazioni nelle note qui sopra.");
   }
 
-  if(conNote || daConcordare){
-    righe.push("Mi confermate disponibilità, importo totale e modalità di consegna?");
-  }else{
-    righe.push("Mi confermate disponibilità e importo totale?");
-  }
-
-  righe.push("Grazie!");
+  righe.push("");
+  righe.push("Ciao! Vorrei procedere con questa selezione.");
+  righe.push(conNote || daConcordare
+    ? "Mi confermate disponibilità, importo totale e modalità di consegna? Grazie!"
+    : "Mi confermate disponibilità e importo totale? Grazie!");
 
   return righe.join("\n");
 }
 
-function aggiornaMessaggioOrdine(){
+function aggiornaMessaggio(){
   const campo = document.getElementById("messaggioOrdine");
   if(!campo) return;
-
   campo.value = componiOrdine();
+}
+
+function rigeneraMessaggio(){
+  aggiornaMessaggio();
+  avvisa("Riepilogo ricreato");
 }
 
 function testoOrdine(){
   const campo = document.getElementById("messaggioOrdine");
-  const scritto = campo ? campo.value.trim() : "";
+  if(!campo) return componiOrdine();
 
-  // Se il cliente ha modificato o svuotato il testo, vale quello
-  if(scritto) return scritto;
-
-  return componiOrdine();
+  const scritto = campo.value.trim();
+  return scritto || componiOrdine();
 }
 
 function apriCarrello(){
@@ -1230,6 +1318,7 @@ function apriCategoria(nome){
   if(!accessoAutorizzato || !categorie[nome]) return;
 
   categoriaCorrente = nome;
+  prodottoAperto = null;
 
   document.getElementById("titoloCategoria").textContent = "✧ " + nome + " ✧";
 
@@ -1243,7 +1332,7 @@ function apriCategoria(nome){
     pulsante.textContent = "✦ " + sezione.titolo;
 
     pulsante.addEventListener("click", ()=>{
-      apriProdotto(indice);
+      apriProdotto(nome, indice);
     });
 
     contenitore.appendChild(pulsante);
@@ -1254,13 +1343,21 @@ function apriCategoria(nome){
 
 /* APERTURA SCHEDA */
 
-function apriProdotto(indice){
+function apriProdotto(nomeCategoria, indice){
   if(!accessoAutorizzato) return;
 
-  const prodotto = categorie[categoriaCorrente]?.[indice];
+  const prodotto = categorie[nomeCategoria]?.[indice];
   if(!prodotto) return;
 
+  categoriaCorrente = nomeCategoria;
   sezioneCorrente = indice;
+
+  // Dati fissati: categoria, titolo e indice non si perdono navigando
+  prodottoAperto = {
+    categoria: nomeCategoria,
+    titolo: prodotto.titolo,
+    indice: indice
+  };
 
   document.getElementById("titoloProdotto").textContent = prodotto.titolo;
   document.getElementById("descrizioneProdotto").textContent = prodotto.descrizione;
@@ -1293,6 +1390,7 @@ function tornaHome(){
   document.getElementById("pulsanteMenu").setAttribute("aria-expanded","false");
   categoriaCorrente = "";
   sezioneCorrente = null;
+  prodottoAperto = null;
 
   window.scrollTo({top:0, behavior:"smooth"});
 }
@@ -1300,11 +1398,13 @@ function tornaHome(){
 function tornaCategorie(){
   if(!accessoAutorizzato) return;
   sezioneCorrente = null;
+  prodottoAperto = null;
   mostraSchermata("schermataCategorie");
 }
 
 function tornaSezioni(){
   if(!accessoAutorizzato) return;
+  prodottoAperto = null;
   mostraSchermata("schermataSezioni");
 }
 
