@@ -488,6 +488,13 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
   display:block;margin-top:8px;font-size:12px;
   color:#cbbd9e;text-align:right
 }
+.note-prodotto .ripristina-nota{
+  display:block;margin:10px auto 0;padding:6px 14px;
+  border:1px solid rgba(214,179,110,.5);border-radius:20px;
+  background:transparent;color:#f3dcae;
+  font-family:inherit;font-size:11px;letter-spacing:1px;cursor:pointer
+}
+.note-prodotto .ripristina-nota:hover{background:rgba(255,255,255,.08)}
 
 /* PULSANTI */
 .azioni-prodotto{display:grid;grid-template-columns:1fr;gap:12px;margin-top:25px}
@@ -510,6 +517,12 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
   box-shadow:none;cursor:not-allowed;opacity:.8
 }
 .azione.principale.soldout:hover{transform:none}
+.azione.info{
+  border-color:rgba(120,190,220,.7);
+  background:linear-gradient(135deg,#1d4a5c,#122c38);
+  box-shadow:0 0 16px rgba(80,180,220,.3)
+}
+.azione.info:hover{background:linear-gradient(135deg,#26647c,#173c4b)}
 
 /* PIÈ DI PAGINA */
 footer{
@@ -727,6 +740,9 @@ footer{
           placeholder="Scrivi qui eventuali richieste, preferenze o dettagli…"
           aria-describedby="conteggioNote"></textarea>
         <span class="conteggio" id="conteggioNote">0/300</span>
+        <button class="ripristina-nota" type="button" onclick="ripristinaNota()">
+          ↻ ripristina messaggio
+        </button>
       </div>
 
     </div>
@@ -736,6 +752,9 @@ footer{
     <div class="azioni-prodotto">
       <button class="azione principale" id="pulsanteAggiungi" onclick="aggiungiAlCarrello()">
         🛒 AGGIUNGI AL CARRELLO
+      </button>
+      <button class="azione info" id="pulsanteInfo" onclick="chiediInfo()">
+        ✉️ CHIEDI INFO IN PRIVATO
       </button>
       <button class="azione" onclick="visualizzaProdotto()">
         ✦ VISUALIZZA PRODOTTO
@@ -756,6 +775,9 @@ const CODICE_ACCESSO = "1234";
 
 // Username Telegram del destinatario
 const TELEGRAM_USERNAME = "WizardClubDetail";
+
+// Messaggio preimpostato nella nota di ogni articolo
+const NOTA_PREDEFINITA = "Per maggiori quantità e informazioni, scrivimi in privato ✍️";
 
 // Quantità standard, usate dalle categorie senza listino prezzi
 const QUANTITA = [1, 5, 10, 50, 100];
@@ -1147,17 +1169,35 @@ function leggiQuantita(){
 
 /* NOTA */
 
-function leggiNote(){
-  const campo = document.getElementById("noteCliente");
-  if(!campo) return "";
-  return campo.value.trim().replace(/\s*\n+\s*/g, " ").slice(0, 300);
-}
-
-function pulisciNote(){
+function aggiornaConteggioNote(){
   const campo = document.getElementById("noteCliente");
   const conteggio = document.getElementById("conteggioNote");
-  if(campo) campo.value = "";
-  if(conteggio) conteggio.textContent = "0/300";
+  if(campo && conteggio) conteggio.textContent = campo.value.length + "/300";
+}
+
+function impostaNota(testo){
+  const campo = document.getElementById("noteCliente");
+  if(!campo) return;
+  campo.value = testo;
+  aggiornaConteggioNote();
+}
+
+function impostaNotaPredefinita(){
+  impostaNota(NOTA_PREDEFINITA);
+}
+
+function ripristinaNota(){
+  impostaNotaPredefinita();
+  avvisa("Messaggio ripristinato");
+}
+
+// Nota scritta: se il campo è vuoto torna il messaggio preimpostato
+function leggiNote(){
+  const campo = document.getElementById("noteCliente");
+  if(!campo) return NOTA_PREDEFINITA;
+
+  const scritto = campo.value.trim().replace(/\s*\n+\s*/g, " ").slice(0, 300);
+  return scritto || NOTA_PREDEFINITA;
 }
 
 /* CARRELLO */
@@ -1213,7 +1253,7 @@ function aggiungiAlCarrello(){
 
   carrello.push(nuovaVoce);
 
-  pulisciNote();
+  impostaNotaPredefinita();
   disegnaCarrello();
   pulsaBadge();
 
@@ -1554,6 +1594,44 @@ function copiaOrdineFallback(testo){
   document.body.removeChild(area);
 }
 
+/* MESSAGGIO DI RICHIESTA INFO */
+
+function componiRichiestaInfo(){
+  if(!prodottoAperto) return "";
+
+  const righe = [];
+
+  righe.push("✨ BENVENUTI MAGHETTI ✨");
+  righe.push("");
+  righe.push("Ciao! Ti scrivo per l'articolo:");
+  righe.push("• " + prodottoAperto.titolo + " (" + prodottoAperto.categoria + ")");
+
+  const quantita = leggiQuantita();
+  if(quantita && quantita !== "Da concordare"){
+    const prezzo = prezzoDi(prodottoAperto.listino, quantita.replace(" g",""));
+    righe.push("Quantità: " + quantita + (prezzo === null ? "" : " — " + formattaPrezzo(prezzo)));
+  }
+
+  if(prodottoAperto.soldOut){
+    righe.push("Al momento risulta sold out.");
+  }
+
+  righe.push("");
+  righe.push(leggiNote());
+
+  return righe.join("\n");
+}
+
+function chiediInfo(){
+  if(!accessoAutorizzato || !prodottoAperto){
+    avvisa("Apri prima una scheda");
+    return;
+  }
+
+  apriChatTelegram(componiRichiestaInfo());
+  avvisa("Apro la chat Telegram");
+}
+
 /* GESTIONE SCHERMATE */
 
 function mostraSchermata(id){
@@ -1677,7 +1755,7 @@ function apriProdotto(nomeCategoria, indice){
 
   creaMedia(prodotto);
   aggiornaQuantita();
-  pulisciNote();
+  impostaNotaPredefinita();
 
   mostraSchermata("schermataProdotto");
 }
@@ -1745,13 +1823,7 @@ function apriChatTelegram(messaggio){
 /* CONTEGGIO CARATTERI NOTE */
 
 const campoNote = document.getElementById("noteCliente");
-const conteggioNote = document.getElementById("conteggioNote");
-
-if(campoNote && conteggioNote){
-  campoNote.addEventListener("input", ()=>{
-    conteggioNote.textContent = campoNote.value.length + "/300";
-  });
-}
+if(campoNote) campoNote.addEventListener("input", aggiornaConteggioNote);
 
 /* SUPPORTO TASTO ESC */
 
