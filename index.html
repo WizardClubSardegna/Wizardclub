@@ -394,12 +394,31 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
   cursor:pointer;transition:.25s
 }
 .voce-sezione:hover{background:rgba(119,70,91,.85);transform:translateY(-3px)}
+.voce-sezione.soldout{
+  border-color:rgba(200,70,70,.75);
+  background:rgba(58,26,34,.8)
+}
+.voce-sezione.soldout:hover{background:rgba(88,34,44,.9)}
+.voce-sezione .etichetta-soldout{
+  display:block;margin-top:9px;font-family:Arial,sans-serif;
+  font-size:11px;font-weight:bold;letter-spacing:3px;
+  color:#ff9e9e;text-shadow:0 0 10px rgba(220,40,40,.6)
+}
 
 /* PRODOTTO */
 .scheda-prodotto{max-width:780px;margin:auto;text-align:left}
 .scheda-prodotto h3{
   text-align:center;color:#f3d48f;font-size:28px;margin-bottom:15px
 }
+.stato-soldout{
+  display:block;width:fit-content;margin:0 auto 16px;
+  padding:6px 18px;border:1px solid rgba(220,70,70,.8);
+  border-radius:20px;background:rgba(120,20,30,.5);
+  color:#ffb0b0;font-family:Arial,sans-serif;
+  font-size:12px;font-weight:bold;letter-spacing:4px;
+  text-shadow:0 0 10px rgba(255,70,70,.6)
+}
+.stato-soldout[hidden]{display:none}
 .descrizione-prodotto{
   color:#e9dcc3;line-height:1.8;text-align:center;margin-bottom:22px
 }
@@ -485,6 +504,12 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
   box-shadow:0 0 16px rgba(200,30,45,.4)
 }
 .azione.principale:hover{background:linear-gradient(135deg,#c1182c,#7a0718)}
+.azione.principale.soldout{
+  border-color:rgba(220,80,80,.8);
+  background:linear-gradient(135deg,#5a1420,#31101a);
+  box-shadow:none;cursor:not-allowed;opacity:.8
+}
+.azione.principale.soldout:hover{transform:none}
 
 /* PIÈ DI PAGINA */
 footer{
@@ -664,6 +689,7 @@ footer{
 
   <div class="scheda-prodotto">
     <h3 id="titoloProdotto"></h3>
+    <span class="stato-soldout" id="statoSoldout" hidden>✦ SOLD OUT ✦</span>
     <p class="descrizione-prodotto" id="descrizioneProdotto"></p>
 
     <div class="riquadro-opzioni">
@@ -708,7 +734,7 @@ footer{
     <div class="galleria" id="galleria"></div>
 
     <div class="azioni-prodotto">
-      <button class="azione principale" onclick="aggiungiAlCarrello()">
+      <button class="azione principale" id="pulsanteAggiungi" onclick="aggiungiAlCarrello()">
         🛒 AGGIUNGI AL CARRELLO
       </button>
       <button class="azione" onclick="visualizzaProdotto()">
@@ -880,28 +906,29 @@ const categorie = {
 
   WEEDA: [
     {
-      titolo: "WEEDA – SEZIONE 1",
+      titolo: "WEEDA SARDA",
       descrizione: "Un fiore dal profilo compatto e ben formato, coltivato con cura e lasciato essiccare lentamente per conservarne l'aroma. Le cime si presentano dense, di un verde intenso percorso da riflessi ambrati, con un profumo avvolgente che unisce note speziate e un accenno agrumato. Ogni esemplare è selezionato a mano, uno per uno: è un fiore da gustare con calma, dal profumo alla consistenza.",
       video: "VID_20261207_131559_085.mp4"
     },
     {
-      titolo: "WEEDA – SEZIONE 2",
-      descrizione: "Questa è la seconda sezione WEEDA. Lo spazio è pronto per la descrizione e per i contenuti multimediali."
+      titolo: "CALI SPAGNA",
+      descrizione: "Il fiore arriva direttamente dalla California spagnola: cime scolpite, struttura solida e una resa aromatica decisa, tra note terrose e sentori di legno dolce. Coltivato con attenzione maniacale e rifinito a mano, è un fiore dalla presenza forte, pensato per chi cerca carattere e personalità in ogni dettaglio.",
+      soldOut: true
     }
   ],
 
   HASI: [
     {
-      titolo: "HASI – SEZIONE 1",
-      descrizione: "Questa è la prima sezione HASI. Qui potrai inserire la descrizione e i relativi contenuti."
+      titolo: "DRY",
+      descrizione: "L'hashish dry si ottiene lavorando a secco le cime, senza acqua: il risultato è un blocco morbido e profumato, ricco di resina e dal profilo aromatico pieno. Una lavorazione tradizionale, capace di restituire in pieno il carattere della materia di partenza."
     },
     {
-      titolo: "HASI – SEZIONE 2",
-      descrizione: "Questa è la seconda sezione HASI. Qui potrai aggiungere le informazioni, le fotografie e i video."
+      titolo: "FROZEN",
+      descrizione: "L'hashish frozen nasce da cime fresche, lavorate subito dopo il raccolto e mantenute a bassa temperatura. Il freddo conserva intatti i profumi più delicati e volatili: ne esce un fumo pulito, aromatico e di grande finezza, per un assaggio davvero distintivo."
     },
     {
-      titolo: "HASI – SEZIONE 3",
-      descrizione: "Questa è la terza sezione HASI. Lo spazio è predisposto per la descrizione e la galleria."
+      titolo: "FILTRATO",
+      descrizione: "L'hashish filtrato è il frutto di una setacciatura fine e ripetuta, che elimina le impurità e trattiene solo il meglio della resina. Il blocco è compatto e omogeneo, la combustione lenta e regolare: una scelta da intenditori, attenta alla pulizia del gusto."
     }
   ],
 
@@ -910,6 +937,10 @@ const categorie = {
       titolo: "PIATELLA",
       descrizione: "La piatella è un estratto compatto e cremoso, ricavato dalla resina delle cime e lasciato maturare a lungo a freddo. Al tatto è morbida e si scalda facilmente tra le dita, liberando un profilo aromatico ampio, tra note dolci e sentori speziati. Prodotta in piccole quantità e conservata al fresco, è pensata per chi cerca un estratto curato nei dettagli.",
       video: "VID_20261207_131603_445.mp4"
+    },
+    {
+      titolo: "ICE-O-LATOR",
+      descrizione: "L'ice-o-lator è un estratto ottenuto con ghiaccio e acqua, agitando delicatamente le cime per staccare i tricomi senza rovinarli. Il passaggio in sacchi a maglia sempre più fine restituisce una resina purissima, che poi viene essiccata e pressata. Un estratto dalla resa aromatica intensa e dalla texture morbida, dedicato a chi cerca il massimo della selezione."
     }
   ]
 };
@@ -1139,6 +1170,11 @@ function aggiungiAlCarrello(){
 
   if(!prodottoAperto){
     avvisa("Apri prima una scheda");
+    return;
+  }
+
+  if(prodottoAperto.soldOut){
+    avvisa("✦ Articolo sold out");
     return;
   }
 
@@ -1550,7 +1586,19 @@ function apriCategoria(nome){
     const pulsante = document.createElement("button");
     pulsante.className = "voce-sezione";
     pulsante.type = "button";
-    pulsante.textContent = "✦ " + sezione.titolo;
+
+    const etichettaTitolo = document.createElement("span");
+    etichettaTitolo.textContent = "✦ " + sezione.titolo;
+    pulsante.appendChild(etichettaTitolo);
+
+    if(sezione.soldOut){
+      pulsante.classList.add("soldout");
+
+      const etichettaSoldOut = document.createElement("span");
+      etichettaSoldOut.className = "etichetta-soldout";
+      etichettaSoldOut.textContent = "SOLD OUT";
+      pulsante.appendChild(etichettaSoldOut);
+    }
 
     pulsante.addEventListener("click", ()=>{
       apriProdotto(nome, indice);
@@ -1577,11 +1625,31 @@ function apriProdotto(nomeCategoria, indice){
   prodottoAperto = {
     categoria: nomeCategoria,
     titolo: prodotto.titolo,
-    indice: indice
+    indice: indice,
+    soldOut: Boolean(prodotto.soldOut)
   };
 
   document.getElementById("titoloProdotto").textContent = prodotto.titolo;
   document.getElementById("descrizioneProdotto").textContent = prodotto.descrizione;
+
+  const stato = document.getElementById("statoSoldout");
+  const pulsanteAggiungi = document.getElementById("pulsanteAggiungi");
+
+  if(prodottoAperto.soldOut){
+    if(stato) stato.hidden = false;
+    if(pulsanteAggiungi){
+      pulsanteAggiungi.disabled = true;
+      pulsanteAggiungi.classList.add("soldout");
+      pulsanteAggiungi.textContent = "✦ SOLD OUT";
+    }
+  }else{
+    if(stato) stato.hidden = true;
+    if(pulsanteAggiungi){
+      pulsanteAggiungi.disabled = false;
+      pulsanteAggiungi.classList.remove("soldout");
+      pulsanteAggiungi.textContent = "🛒 AGGIUNGI AL CARRELLO";
+    }
+  }
 
   creaMedia(prodotto);
   aggiornaQuantita();
