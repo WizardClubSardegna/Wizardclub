@@ -731,6 +731,13 @@ const CODICE_ACCESSO = "1234";
 // Username Telegram del destinatario
 const TELEGRAM_USERNAME = "WizardClubDetail";
 
+/* VIDEO DELLA PIATELLA
+   Metti qui il nome esatto del file che sta nella stessa cartella dell'HTML */
+const VIDEO_PIATELLA = "VID_20261207_131559_085.mp4";
+
+/* VIDEO DELLA WEEDA - SEZIONE 1 */
+const VIDEO_WEEDA = "VID_20261207_131559_085.mp4";
+
 // Quantità standard, usate dalle categorie senza listino prezzi
 const QUANTITA = [1, 5, 10, 50, 100];
 
@@ -882,7 +889,7 @@ const categorie = {
     {
       titolo: "WEEDA – SEZIONE 1",
       descrizione: "Un fiore dal profilo compatto e ben formato, coltivato con cura e lasciato essiccare lentamente per conservarne l'aroma. Le cime si presentano dense, di un verde intenso percorso da riflessi ambrati, con un profumo avvolgente che unisce note speziate e un accenno agrumato. Ogni esemplare è selezionato a mano, uno per uno: è un fiore da gustare con calma, dal profumo alla consistenza.",
-      video: "VID_20261207_131559_085.mp4"
+      video: VIDEO_WEEDA
     },
     {
       titolo: "WEEDA – SEZIONE 2",
@@ -909,7 +916,7 @@ const categorie = {
     {
       titolo: "PIATELLA",
       descrizione: "La piatella è un estratto compatto e cremoso, ricavato dalla resina delle cime e lasciato maturare a lungo a freddo. Al tatto è morbida e si scalda facilmente tra le dita, liberando un profilo aromatico ampio, tra note dolci e sentori speziati. Prodotta in piccole quantità e conservata al fresco, è pensata per chi cerca un estratto curato nei dettagli.",
-      video: "VID_20261207_131559_085.mp4"
+      video: VIDEO_PIATELLA
     }
   ]
 };
@@ -1685,6 +1692,7 @@ document.addEventListener("keydown", (evento)=>{
     fiocco.style.setProperty("--vento1", (Math.random() * 14 - 7).toFixed(1) + "px");
     fiocco.style.setProperty("--vento2", (Math.random() * 20 - 10).toFixed(1) + "px");
     fiocco.style.setProperty("--vento3", (Math.random() * 26 - 13).toFixed(1) + "px");
+    fiocco.setAttribute("data-vento4", "");
     fiocco.style.setProperty("--vento4", (Math.random() * 32 - 16).toFixed(1) + "px");
     contenitore.appendChild(fiocco);
   }
