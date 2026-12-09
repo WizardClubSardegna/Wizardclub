@@ -772,6 +772,11 @@ const LISTE_QUANTITA = {
     { grammi: 1, prezzo: 30 },
     { grammi: 5, prezzo: 120 },
     { grammi: 10, prezzo: 200 }
+  ],
+  ICE_O_LATOR: [
+    { grammi: 1, prezzo: 20 },
+    { grammi: 5, prezzo: 100 },
+    { grammi: 10, prezzo: 180 }
   ]
 };
 
@@ -786,12 +791,15 @@ const QUANTITA_CATEGORIE = {
 let accessoAutorizzato = false;
 let aperturaTelegramInCorso = false;
 
-// Carrello: ogni voce è autonoma (id, categoria, titolo, quantità, prezzo, nota)
+// Carrello: ogni voce è autonoma (id, categoria, listino, titolo, quantità, prezzo, nota)
 let carrello = [];
 let contatoreCarrello = 0;
 
 // Articolo attualmente aperto: dati fissati al momento dell'apertura
 let prodottoAperto = null;
+
+// Listino da usare nella scheda aperta (categoria, oppure listino dedicato)
+let listinoCorrente = "";
 
 /* ACCESSO */
 
@@ -867,6 +875,7 @@ function bloccoAccesso(){
   categoriaCorrente = "";
   sezioneCorrente = null;
   prodottoAperto = null;
+  listinoCorrente = "";
 
   chiudiCarrello();
   svuotaCarrello(false);
@@ -939,7 +948,8 @@ const categorie = {
     },
     {
       titolo: "ICE-O-LATOR",
-      descrizione: "L'ice-o-lator è un estratto ottenuto con ghiaccio e acqua, agitando delicatamente le cime per staccare i tricomi senza rovinarli. Il passaggio in sacchi a maglia sempre più fine restituisce una resina purissima, che poi viene essiccata e pressata. Un estratto dalla resa aromatica intensa e dalla texture morbida, dedicato a chi cerca il massimo della selezione."
+      descrizione: "L'ice-o-lator è un estratto ottenuto con ghiaccio e acqua, agitando delicatamente le cime per staccare i tricomi senza rovinarli. Il passaggio in sacchi a maglia sempre più fine restituisce una resina purissima, che poi viene essiccata e pressata. Un estratto dalla resa aromatica intensa e dalla texture morbida, dedicato a chi cerca il massimo della selezione.",
+      listino: "ICE_O_LATOR"
     }
   ]
 };
@@ -1028,16 +1038,16 @@ function creaMedia(prodotto){
 
 /* QUANTITÀ E PREZZI */
 
-// Elenco delle opzioni per una categoria: usa il listino se esiste
-function opzioniQuantita(nomeCategoria){
-  const listino = LISTE_QUANTITA[nomeCategoria];
+// Elenco delle opzioni per un listino: usa il listino se esiste
+function opzioniQuantita(chiaveListino){
+  const listino = LISTE_QUANTITA[chiaveListino];
   if(listino) return listino;
   return QUANTITA.map(grammi=> ({ grammi: grammi, prezzo: null }));
 }
 
-// Prezzo di una quantità, oppure null se la categoria non ha listino
-function prezzoDi(nomeCategoria, grammi){
-  const listino = LISTE_QUANTITA[nomeCategoria];
+// Prezzo di una quantità, oppure null se il listino non esiste
+function prezzoDi(chiaveListino, grammi){
+  const listino = LISTE_QUANTITA[chiaveListino];
   if(!listino) return null;
 
   const trovata = listino.find(opzione=> opzione.grammi === Number(grammi));
@@ -1049,10 +1059,10 @@ function formattaPrezzo(prezzo){
   return prezzo.toLocaleString("it-IT") + " €";
 }
 
-function creaOpzioniQuantita(selettore, nomeCategoria, valoreSelezionato){
+function creaOpzioniQuantita(selettore, chiaveListino, valoreSelezionato){
   const frammento = document.createDocumentFragment();
 
-  opzioniQuantita(nomeCategoria).forEach(opzione=>{
+  opzioniQuantita(chiaveListino).forEach(opzione=>{
     const voce = document.createElement("option");
     voce.value = String(opzione.grammi);
 
@@ -1091,6 +1101,16 @@ function aggiornaQuantita(){
     blocco.style.display = (nomeCategoria === categoriaCorrente) ? "block" : "none";
   });
 
+  // Il selettore della scheda si ricostruisce sul listino dell'articolo aperto
+  const config = QUANTITA_CATEGORIE[categoriaCorrente];
+  if(config){
+    const selettore = document.getElementById(config.selettore);
+    if(selettore){
+      selettore.innerHTML = "";
+      creaOpzioniQuantita(selettore, listinoCorrente, null);
+    }
+  }
+
   aggiornaPrezzoProdotto();
 }
 
@@ -1099,7 +1119,7 @@ function aggiornaPrezzoProdotto(){
   if(!riquadro) return;
 
   const config = QUANTITA_CATEGORIE[categoriaCorrente];
-  if(!config){
+  if(!config || !listinoCorrente){
     riquadro.textContent = "";
     return;
   }
@@ -1110,13 +1130,13 @@ function aggiornaPrezzoProdotto(){
     return;
   }
 
-  const prezzo = prezzoDi(categoriaCorrente, selettore.value);
+  const prezzo = prezzoDi(listinoCorrente, selettore.value);
   riquadro.textContent = prezzo === null ? "" : "Prezzo: " + formattaPrezzo(prezzo);
 }
 
-// Quantità letta dal selettore della categoria indicata
-function leggiQuantitaDa(nomeCategoria){
-  const config = QUANTITA_CATEGORIE[nomeCategoria];
+// Quantità letta dal selettore dell'articolo aperto
+function leggiQuantita(){
+  const config = QUANTITA_CATEGORIE[categoriaCorrente];
   if(!config) return "Da concordare";
 
   const selettore = document.getElementById(config.selettore);
@@ -1177,16 +1197,17 @@ function aggiungiAlCarrello(){
     return;
   }
 
-  const quantita = leggiQuantitaDa(prodottoAperto.categoria);
+  const quantita = leggiQuantita();
   const grammi = quantita.replace(" g","");
 
   // I dati vengono fissati qui: non dipendono più da variabili che cambiano
   const nuovaVoce = {
     id: "voce-" + (++contatoreCarrello),
     categoria: prodottoAperto.categoria,
+    listino: prodottoAperto.listino,
     titolo: prodottoAperto.titolo,
     quantita: quantita,
-    prezzo: prezzoDi(prodottoAperto.categoria, grammi),
+    prezzo: prezzoDi(prodottoAperto.listino, grammi),
     nota: leggiNote()
   };
 
@@ -1237,7 +1258,8 @@ function creaRigaCarrello(voce){
   selettore.setAttribute("aria-label", "Quantità di " + voce.titolo);
 
   const valoreAttuale = voce.quantita.replace(" g","");
-  creaOpzioniQuantita(selettore, voce.categoria, valoreAttuale);
+  const chiaveListino = voce.listino || voce.categoria;
+  creaOpzioniQuantita(selettore, chiaveListino, valoreAttuale);
 
   const prezzoRiga = document.createElement("span");
   prezzoRiga.className = "prezzo-riga";
@@ -1249,7 +1271,7 @@ function creaRigaCarrello(voce){
     const trovata = carrello.find(elemento=> elemento.id === voce.id);
     if(trovata){
       trovata.quantita = selettore.value + " g";
-      trovata.prezzo = prezzoDi(voce.categoria, selettore.value);
+      trovata.prezzo = prezzoDi(chiaveListino, selettore.value);
 
       prezzoRiga.textContent = trovata.prezzo === null || trovata.prezzo === undefined
         ? ""
@@ -1574,6 +1596,7 @@ function apriCategoria(nome){
   if(!accessoAutorizzato || !categorie[nome]) return;
 
   categoriaCorrente = nome;
+  listinoCorrente = nome;
   prodottoAperto = null;
 
   document.getElementById("titoloCategoria").textContent = "✧ " + nome + " ✧";
@@ -1619,10 +1642,12 @@ function apriProdotto(nomeCategoria, indice){
 
   categoriaCorrente = nomeCategoria;
   sezioneCorrente = indice;
+  listinoCorrente = prodotto.listino || nomeCategoria;
 
-  // Dati fissati: categoria, titolo e indice non si perdono navigando
+  // Dati fissati: categoria, listino, titolo e indice non si perdono navigando
   prodottoAperto = {
     categoria: nomeCategoria,
+    listino: listinoCorrente,
     titolo: prodotto.titolo,
     indice: indice,
     soldOut: Boolean(prodotto.soldOut)
@@ -1680,6 +1705,7 @@ function tornaHome(){
   categoriaCorrente = "";
   sezioneCorrente = null;
   prodottoAperto = null;
+  listinoCorrente = "";
 
   window.scrollTo({top:0, behavior:"smooth"});
 }
@@ -1688,12 +1714,14 @@ function tornaCategorie(){
   if(!accessoAutorizzato) return;
   sezioneCorrente = null;
   prodottoAperto = null;
+  listinoCorrente = categoriaCorrente;
   mostraSchermata("schermataCategorie");
 }
 
 function tornaSezioni(){
   if(!accessoAutorizzato) return;
   prodottoAperto = null;
+  listinoCorrente = categoriaCorrente;
   mostraSchermata("schermataSezioni");
 }
 
