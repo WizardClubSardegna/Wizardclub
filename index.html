@@ -454,8 +454,9 @@ main{width:100%;max-width:1050px;margin:auto;padding:35px 20px 140px;text-align:
   font-family:inherit;font-size:18px;text-align:center
 }
 .prezzo-prodotto{
-  margin-top:11px;font-size:16px;color:#ffd9a0;
-  letter-spacing:1px;text-shadow:0 0 12px rgba(255,190,100,.35)
+  margin:14px auto 0;font-size:17px;color:#ffd9a0;
+  letter-spacing:1px;text-align:center;
+  text-shadow:0 0 12px rgba(255,190,100,.35)
 }
 .note-prodotto textarea{
   width:100%;min-height:90px;padding:12px 14px;
@@ -671,7 +672,6 @@ footer{
       <div class="quantita-prodotto" id="quantitaBaida" style="display:none;">
         <label for="sceltaQuantitaBaida">Quantità BAIDA (grammi)</label>
         <select id="sceltaQuantitaBaida"></select>
-        <p class="prezzo-prodotto" id="prezzoProdotto"></p>
       </div>
 
       <!-- QUANTITÀ WEEDA -->
@@ -691,6 +691,8 @@ footer{
         <label for="sceltaQuantitaSpeciali">Quantità SPECIALI (grammi)</label>
         <select id="sceltaQuantitaSpeciali"></select>
       </div>
+
+      <p class="prezzo-prodotto" id="prezzoProdotto"></p>
 
       <!-- NOTA -->
       <div class="note-prodotto">
@@ -740,6 +742,11 @@ const LISTE_QUANTITA = {
     { grammi: 10, prezzo: 700 },
     { grammi: 50, prezzo: 3500 },
     { grammi: 100, prezzo: 6000 }
+  ],
+  SPECIALI: [
+    { grammi: 1, prezzo: 30 },
+    { grammi: 5, prezzo: 120 },
+    { grammi: 10, prezzo: 200 }
   ]
 };
 
@@ -900,12 +907,9 @@ const categorie = {
 
   SPECIALI: [
     {
-      titolo: "SPECIALI – SEZIONE 1",
-      descrizione: "Questa è la prima sezione SPECIALI. Qui potrai inserire la descrizione della proposta speciale, con fotografie e video."
-    },
-    {
-      titolo: "SPECIALI – SEZIONE 2",
-      descrizione: "Questa è la seconda sezione SPECIALI. Lo spazio è pronto per i dettagli, le immagini e i contenuti dedicati."
+      titolo: "PIATELLA",
+      descrizione: "La piatella è un estratto compatto e cremoso, ricavato dalla resina delle cime e lasciato maturare a lungo a freddo. Al tatto è morbida e si scalda facilmente tra le dita, liberando un profilo aromatico ampio, tra note dolci e sentori speziati. Prodotta in piccole quantità e conservata al fresco, è pensata per chi cerca un estratto curato nei dettagli.",
+      video: "VID_20261207_131559_085.mp4"
     }
   ]
 };
@@ -1065,7 +1069,10 @@ function aggiornaPrezzoProdotto(){
   if(!riquadro) return;
 
   const config = QUANTITA_CATEGORIE[categoriaCorrente];
-  if(!config) return;
+  if(!config){
+    riquadro.textContent = "";
+    return;
+  }
 
   const selettore = document.getElementById(config.selettore);
   if(!selettore || !selettore.value){
