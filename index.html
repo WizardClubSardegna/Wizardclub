@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090611">
 <title>Benvenuti Maghetti</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -769,14 +770,30 @@ footer{
 
 <script>
 
+/* TELEGRAM MINI APP SDK */
+const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+if (tg) {
+  tg.ready();
+  tg.expand();
+}
+
+function getTelegramUser() {
+  const u = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+  if (!u) return null;
+  return {
+    id: u.id || null,
+    username: u.username || "",
+    firstName: u.first_name || "",
+    lastName: u.last_name || ""
+  };
+}
+
 /* CONFIGURAZIONE */
 
 const CODICE_ACCESSO = "1234";
 
 // Username Telegram del destinatario
 const TELEGRAM_USERNAME = "WizardClubDetail";
-const TELEGRAM_USERNAME_1 = "WizardClubSardinia";
-const TELEGRAM_USERNAME_2 = "wizardsardiniapink";
 
 // Messaggio preimpostato nella nota di ogni articolo
 const NOTA_PREDEFINITA = "Per maggiori quantità e informazioni, scrivimi in privato ✍️";
@@ -806,7 +823,7 @@ const LISTE_QUANTITA = {
 
 // Blocco e selettore della quantità per ogni categoria
 const QUANTITA_CATEGORIE = {
-  BAIDA: { blocco: "quantitaBaida", selettore: "sceltaQuantitaBaida" },.
+  BAIDA: { blocco: "quantitaBaida", selettore: "sceltaQuantitaBaida" },
   WEEDA: { blocco: "quantitaWeeda", selettore: "sceltaQuantitaWeeda" },
   HASI: { blocco: "quantitaHasi", selettore: "sceltaQuantitaHasi" },
   SPECIALI: { blocco: "quantitaSpeciali", selettore: "sceltaQuantitaSpeciali" }
@@ -815,14 +832,10 @@ const QUANTITA_CATEGORIE = {
 let accessoAutorizzato = false;
 let aperturaTelegramInCorso = false;
 
-// Carrello: ogni voce è autonoma (id, categoria, listino, titolo, quantità, prezzo, nota)
 let carrello = [];
 let contatoreCarrello = 0;
 
-// Articolo attualmente aperto: dati fissati al momento dell'apertura
 let prodottoAperto = null;
-
-// Listino da usare nella scheda aperta (categoria, oppure listino dedicato)
 let listinoCorrente = "";
 
 /* ACCESSO */
@@ -932,7 +945,7 @@ const categorie = {
   BAIDA: [
     {
       titolo: "BAIDA",
-      descrizione: "L arcobaleno nesce qui. A scaglie perlata e odora di vernice."
+      descrizione: "L'arcobaleno nasce qui. A scaglie perlate e odora di vernice."
     }
   ],
 
@@ -1062,14 +1075,12 @@ function creaMedia(prodotto){
 
 /* QUANTITÀ E PREZZI */
 
-// Elenco delle opzioni per un listino: usa il listino se esiste
 function opzioniQuantita(chiaveListino){
   const listino = LISTE_QUANTITA[chiaveListino];
   if(listino) return listino;
   return QUANTITA.map(grammi=> ({ grammi: grammi, prezzo: null }));
 }
 
-// Prezzo di una quantità, oppure null se il listino non esiste
 function prezzoDi(chiaveListino, grammi){
   const listino = LISTE_QUANTITA[chiaveListino];
   if(!listino) return null;
@@ -1109,7 +1120,6 @@ function preparaQuantita(){
     const selettore = document.getElementById(QUANTITA_CATEGORIE[nomeCategoria].selettore);
     if(!selettore) return;
 
-    // Ricostruisce sempre il menù, così ogni categoria ha il suo listino
     selettore.innerHTML = "";
     creaOpzioniQuantita(selettore, nomeCategoria, null);
 
@@ -1125,7 +1135,6 @@ function aggiornaQuantita(){
     blocco.style.display = (nomeCategoria === categoriaCorrente) ? "block" : "none";
   });
 
-  // Il selettore della scheda si ricostruisce sul listino dell'articolo aperto
   const config = QUANTITA_CATEGORIE[categoriaCorrente];
   if(config){
     const selettore = document.getElementById(config.selettore);
@@ -1158,7 +1167,6 @@ function aggiornaPrezzoProdotto(){
   riquadro.textContent = prezzo === null ? "" : "Prezzo: " + formattaPrezzo(prezzo);
 }
 
-// Quantità letta dal selettore dell'articolo aperto
 function leggiQuantita(){
   const config = QUANTITA_CATEGORIE[categoriaCorrente];
   if(!config) return "Da concordare";
@@ -1193,7 +1201,6 @@ function ripristinaNota(){
   avvisa("Messaggio ripristinato");
 }
 
-// Nota scritta: se il campo è vuoto torna il messaggio preimpostato
 function leggiNote(){
   const campo = document.getElementById("noteCliente");
   if(!campo) return NOTA_PREDEFINITA;
@@ -1242,7 +1249,6 @@ function aggiungiAlCarrello(){
   const quantita = leggiQuantita();
   const grammi = quantita.replace(" g","");
 
-  // I dati vengono fissati qui: non dipendono più da variabili che cambiano
   const nuovaVoce = {
     id: "voce-" + (++contatoreCarrello),
     categoria: prodottoAperto.categoria,
@@ -1360,7 +1366,6 @@ function creaRigaCarrello(voce){
   return riga;
 }
 
-// Totale indicativo: somma solo gli articoli che hanno un prezzo
 function totaleIndicativo(){
   return carrello.reduce((somma, voce)=>{
     return somma + (typeof voce.prezzo === "number" ? voce.prezzo : 0);
@@ -1445,7 +1450,6 @@ function componiOrdine(){
 
   righe.push("");
 
-  // Raggruppa per categoria, così l'ordine resta leggibile
   const perCategoria = new Map();
 
   carrello.forEach(voce=>{
@@ -1543,6 +1547,25 @@ function chiudiCarrello(){
   document.getElementById("pulsanteCarrello").setAttribute("aria-expanded","false");
 }
 
+/* SALVATAGGIO SU BACKEND / MONGODB */
+
+async function salvaOrdineSuBackend(testoMessaggio) {
+  try {
+    await fetch("/api/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        items: carrello,
+        totalIndicativo: totaleIndicativo(),
+        message: testoMessaggio,
+        telegramUser: getTelegramUser()
+      })
+    });
+  } catch (err) {
+    // Non blocca l'apertura di Telegram in caso di rete instabile
+  }
+}
+
 /* INVIO E COPIA */
 
 function inviaOrdineCarrello(){
@@ -1554,6 +1577,7 @@ function inviaOrdineCarrello(){
     return;
   }
 
+  salvaOrdineSuBackend(testo);
   apriChatTelegram(testo);
 }
 
@@ -1724,7 +1748,6 @@ function apriProdotto(nomeCategoria, indice){
   sezioneCorrente = indice;
   listinoCorrente = prodotto.listino || nomeCategoria;
 
-  // Dati fissati: categoria, listino, titolo e indice non si perdono navigando
   prodottoAperto = {
     categoria: nomeCategoria,
     listino: listinoCorrente,
@@ -1811,12 +1834,14 @@ function apriChatTelegram(messaggio){
   const testo = encodeURIComponent(messaggio);
   const url = "https://t.me/" + TELEGRAM_USERNAME + "?text=" + testo;
 
-  // Evita di bloccare la miniapp quando si passa a Telegram
   aperturaTelegramInCorso = true;
 
-  const nuovaFinestra = window.open(url, "_blank");
+  if (tg && typeof tg.openTelegramLink === "function") {
+    tg.openTelegramLink(url);
+    return;
+  }
 
-  // Se il browser non consente una nuova finestra, apre Telegram nella stessa
+  const nuovaFinestra = window.open(url, "_blank");
   if(!nuovaFinestra){
     window.location.href = url;
   }
