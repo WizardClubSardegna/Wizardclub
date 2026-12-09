@@ -791,17 +791,10 @@ function getTelegramUser() {
 /* CONFIGURAZIONE */
 
 const CODICE_ACCESSO = "1234";
-
-// Username Telegram del destinatario
 const TELEGRAM_USERNAME = "WizardClubDetail";
-
-// Messaggio preimpostato nella nota di ogni articolo
 const NOTA_PREDEFINITA = "Per maggiori quantità e informazioni, scrivimi in privato ✍️";
-
-// Quantità standard, usate dalle categorie senza listino prezzi
 const QUANTITA = [1, 5, 10, 50, 100];
 
-// Listini con prezzo: grammi e prezzo in euro
 const LISTE_QUANTITA = {
   BAIDA: [
     { grammi: 1, prezzo: 100 },
@@ -821,7 +814,6 @@ const LISTE_QUANTITA = {
   ]
 };
 
-// Blocco e selettore della quantità per ogni categoria
 const QUANTITA_CATEGORIE = {
   BAIDA: { blocco: "quantitaBaida", selettore: "sceltaQuantitaBaida" },
   WEEDA: { blocco: "quantitaWeeda", selettore: "sceltaQuantitaWeeda" },
@@ -1554,6 +1546,7 @@ async function salvaOrdineSuBackend(testoMessaggio) {
     await fetch("/api/orders", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      keepalive: true,
       body: JSON.stringify({
         items: carrello,
         totalIndicativo: totaleIndicativo(),
